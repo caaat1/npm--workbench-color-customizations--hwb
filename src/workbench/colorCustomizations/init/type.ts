@@ -233,6 +233,18 @@ export type WorkbenchColorCustomizationsInit = {
     readonly background?: Hwb
   }
 
+  readonly agentsActivityBar?: {
+    /**
+     * Background color of the docked Session Activity Bar in the Agents window.
+     */
+    readonly background?: Hwb
+
+    /**
+     * Border color of the docked Session Activity Bar in the Agents window.
+     */
+    readonly border?: Hwb
+  }
+
   readonly agentsBadge?: {
     /**
      * Background color of badges in the agent sessions window.
@@ -243,6 +255,21 @@ export type WorkbenchColorCustomizationsInit = {
      * Foreground color of badges in the agent sessions window.
      */
     readonly foreground?: Hwb
+  }
+
+  readonly agentsBottomPanel?: {
+    /**
+     * Border color of the bottom panel in the agent sessions window.
+     */
+    readonly border?: Hwb
+  }
+
+  readonly agentsCard?: {
+    /**
+     * Border color of the floating content card (sessions grid and custom view
+     * grid) in the agent sessions window.
+     */
+    readonly border?: Hwb
   }
 
   readonly agentsChatInput?: {
@@ -272,6 +299,21 @@ export type WorkbenchColorCustomizationsInit = {
      * window.
      */
     readonly placeholderForeground?: Hwb
+  }
+
+  readonly agentsDetail?: {
+    /**
+     * Background color of the docked details pane in the agent sessions window.
+     */
+    readonly background?: Hwb
+  }
+
+  readonly agentSessionNeedsInput?: {
+    /**
+     * Foreground color of agent session indicators that need input, including
+     * row markers in high contrast themes.
+     */
+    readonly foreground?: Hwb
   }
 
   readonly agentSessionReadIndicator?: {
@@ -392,6 +434,14 @@ export type WorkbenchColorCustomizationsInit = {
      * Color for the speaking/active voice state indicator.
      */
     readonly speakingForeground?: Hwb
+  }
+
+  readonly agentsWindowGraphic?: {
+    /**
+     * Orange used for a project and for code in the graphic that explains the
+     * Agents window on the Welcome page.
+     */
+    readonly orange?: Hwb
   }
 
   readonly badge?: {
@@ -586,31 +636,64 @@ export type WorkbenchColorCustomizationsInit = {
     readonly checkpointSeparator?: Hwb
 
     /**
+     * Accent color of the glow shown on the microphone while dictation is
+     * listening.
+     */
+    readonly dictationActiveMicGlow?: Hwb
+
+    /**
      * The foreground color of a chat edited file in the edited file list.
      */
     readonly editedFileForeground?: Hwb
 
     /**
-     * First color stop of the animated chat input border shown while a request
-     * is in flight.
+     * Background color of the current search match in a chat transcript.
      *
      * Needs transparency: an opaque value hides what lies under it.
+     */
+    readonly findMatchBackground?: Hwb
+
+    /**
+     * Background color of the other search matches in a chat transcript. The
+     * color must not be opaque so as not to hide underlying content.
+     *
+     * Needs transparency: an opaque value hides what lies under it.
+     */
+    readonly findMatchHighlightBackground?: Hwb
+
+    /**
+     * End color of the gradient border of the Copilot Fusion badge (discount or
+     * Recommended) in the model picker.
+     */
+    readonly fusionBadgeGradientEnd?: Hwb
+
+    /**
+     * Start color of the gradient border of the Copilot Fusion badge (discount
+     * or Recommended) in the model picker.
+     */
+    readonly fusionBadgeGradientStart?: Hwb
+
+    /**
+     * Accent color of the animated chat input border shown while a request is
+     * in flight.
      */
     readonly inputWorkingBorderColor1?: Hwb
 
     /**
-     * Secondary accent color used by other animated chat input affordances. Not
-     * used by the in-flight chat input border.
+     * Unused secondary chat input accent color.
      *
-     * Needs transparency: an opaque value hides what lies under it.
+     * @deprecated This color is no longer used. Use
+     * 'chat.inputWorkingBorderColor1' to customize the animated chat input
+     * border.
      */
     readonly inputWorkingBorderColor2?: Hwb
 
     /**
-     * Tertiary accent color used by other animated chat input affordances. Not
-     * used by the in-flight chat input border.
+     * Unused tertiary chat input accent color.
      *
-     * Needs transparency: an opaque value hides what lies under it.
+     * @deprecated This color is no longer used. Use
+     * 'chat.inputWorkingBorderColor1' to customize the animated chat input
+     * border.
      */
     readonly inputWorkingBorderColor3?: Hwb
 
@@ -627,6 +710,11 @@ export type WorkbenchColorCustomizationsInit = {
      * Needs transparency: an opaque value hides what lies under it.
      */
     readonly linesRemovedForeground?: Hwb
+
+    /**
+     * Foreground color for MCP server compatibility warnings.
+     */
+    readonly mcpCompatibilityWarningForeground?: Hwb
 
     /**
      * The background color of a chat request.
@@ -660,6 +748,21 @@ export type WorkbenchColorCustomizationsInit = {
     readonly requestCodeBorder?: Hwb
 
     /**
+     * Border color of a Chat Editor with a request in progress.
+     */
+    readonly 'sessionStateIndicator.inProgressBorder'?: Hwb
+
+    /**
+     * Border color of a Chat Editor that needs attention.
+     */
+    readonly 'sessionStateIndicator.needsInputBorder'?: Hwb
+
+    /**
+     * Border color of a Chat Editor with an unvisited completion.
+     */
+    readonly 'sessionStateIndicator.unvisitedBorder'?: Hwb
+
+    /**
      * The background color of a chat slash command.
      */
     readonly slashCommandBackground?: Hwb
@@ -670,11 +773,51 @@ export type WorkbenchColorCustomizationsInit = {
     readonly slashCommandForeground?: Hwb
 
     /**
+     * The background color of status elements in chat.
+     */
+    readonly statusBackground?: Hwb
+
+    /**
      * Shimmer highlight for thinking/working labels.
+     */
+    readonly thinkingShimmer?: Hwb
+
+    /**
+     * Base accent for the connected Voice Mode ambient glow.
      *
      * Needs transparency: an opaque value hides what lies under it.
      */
-    readonly thinkingShimmer?: Hwb
+    readonly voiceGlowBaseColor?: Hwb
+
+    /**
+     * Accent color of the Voice Mode glow while connected, including listening
+     * and speaking. Derived from chat.voiceGlowBaseColor when unset.
+     *
+     * Needs transparency: an opaque value hides what lies under it.
+     */
+    readonly voiceListeningGlow?: Hwb
+
+    /**
+     * Unused speaking accent color.
+     *
+     * Needs transparency: an opaque value hides what lies under it.
+     *
+     * @deprecated This color is no longer used. Use 'chat.voiceListeningGlow'
+     * to customize the connected Voice Mode glow.
+     */
+    readonly voiceSpeakingGlow?: Hwb
+
+    /**
+     * Foreground color of the Insiders VS Code icon in the chat working
+     * progress indicator.
+     */
+    readonly workingProgressInsidersIconForeground?: Hwb
+
+    /**
+     * Foreground color of the Stable VS Code icon in the chat working progress
+     * indicator.
+     */
+    readonly workingProgressStableIconForeground?: Hwb
   }
 
   readonly checkbox?: {
@@ -773,6 +916,38 @@ export type WorkbenchColorCustomizationsInit = {
      * Icon color for unresolved comments.
      */
     readonly unresolvedIcon?: Hwb
+  }
+
+  readonly confetti?: {
+    /**
+     * The first color used in confetti animations.
+     */
+    readonly color1?: Hwb
+
+    /**
+     * The second color used in confetti animations.
+     */
+    readonly color2?: Hwb
+
+    /**
+     * The third color used in confetti animations.
+     */
+    readonly color3?: Hwb
+
+    /**
+     * The fourth color used in confetti animations.
+     */
+    readonly color4?: Hwb
+
+    /**
+     * The fifth color used in confetti animations.
+     */
+    readonly color5?: Hwb
+
+    /**
+     * The sixth color used in confetti animations.
+     */
+    readonly color6?: Hwb
   }
 
   readonly debugConsole?: {
@@ -1117,6 +1292,11 @@ export type WorkbenchColorCustomizationsInit = {
      * Editor background color.
      */
     readonly background?: Hwb
+
+    /**
+     * Border color of the editor surface in the modern layout.
+     */
+    readonly border?: Hwb
 
     /**
      * The border color for an IME composition.
@@ -1553,6 +1733,13 @@ export type WorkbenchColorCustomizationsInit = {
     readonly rangeBackground?: Hwb
 
     /**
+     * Color of the outline around the code that a floating comment thread is
+     * about, and of the line connecting the thread to that code, when the
+     * thread is neither resolved nor unresolved.
+     */
+    readonly rangeBorder?: Hwb
+
+    /**
      * Background color for comment reply input box.
      */
     readonly replyInputBackground?: Hwb
@@ -1668,6 +1855,12 @@ export type WorkbenchColorCustomizationsInit = {
      * containers of editors.
      */
     readonly border?: Hwb
+
+    /**
+     * Background color of connected tabs in editor group title headers. Editor
+     * groups are the containers of editors.
+     */
+    readonly connectedTabsBackground?: Hwb
 
     /**
      * Background color of the editor group title header when
@@ -2374,6 +2567,14 @@ export type WorkbenchColorCustomizationsInit = {
      * overridden by a widget.
      */
     readonly resizeBorder?: Hwb
+  }
+
+  readonly editorWordWrapIndicator?: {
+    /**
+     * Color of the indicator shown at the end of a soft wrapped line in the
+     * editor.
+     */
+    readonly foreground?: Hwb
   }
 
   readonly extensionBadge?: {
@@ -3248,7 +3449,8 @@ export type WorkbenchColorCustomizationsInit = {
     readonly errorHighlight?: Hwb
 
     /**
-     * Minimap marker color for find matches.
+     * Minimap marker color for find matches. In light and dark themes, the
+     * default uses the overview ruler search match color at 80% opacity.
      *
      * Needs transparency: an opaque value hides what lies under it.
      */
@@ -3317,6 +3519,203 @@ export type WorkbenchColorCustomizationsInit = {
      * Minimap slider background color when hovering.
      */
     readonly hoverBackground?: Hwb
+  }
+
+  readonly modernActivityBar?: {
+    /**
+     * Background color of active Activity bar items in the default side
+     * position when the modern UI is enabled.
+     *
+     * @deprecated 'modernActivityBar.activeBackground' is deprecated. Use
+     * 'modernActivityBarItem.activeBackground' instead.
+     */
+    readonly activeBackground?: Hwb
+
+    /**
+     * Foreground color of active Activity bar items in the default side
+     * position when the modern UI is enabled.
+     *
+     * @deprecated 'modernActivityBar.activeForeground' is deprecated. Use
+     * 'modernActivityBarItem.activeForeground' instead.
+     */
+    readonly activeForeground?: Hwb
+
+    /**
+     * Background color of the Activity bar in the default side position when
+     * the modern UI is enabled.
+     */
+    readonly background?: Hwb
+
+    /**
+     * Border color of the Activity bar in the default side position when the
+     * modern UI is enabled.
+     */
+    readonly border?: Hwb
+
+    /**
+     * Background color of Activity bar items in the default side position when
+     * hovering and the modern UI is enabled.
+     *
+     * @deprecated 'modernActivityBar.hoverBackground' is deprecated. Use
+     * 'modernActivityBarItem.hoverBackground' instead.
+     */
+    readonly hoverBackground?: Hwb
+
+    /**
+     * Foreground color of Activity bar items in the default side position when
+     * hovering and the modern UI is enabled.
+     *
+     * @deprecated 'modernActivityBar.hoverForeground' is deprecated. Use
+     * 'modernActivityBarItem.hoverForeground' instead.
+     */
+    readonly hoverForeground?: Hwb
+
+    /**
+     * Background color of the Activity bar in an inactive window when it is in
+     * the default side position and the modern UI is enabled.
+     */
+    readonly inactiveBackground?: Hwb
+  }
+
+  readonly modernActivityBarItem?: {
+    /**
+     * Background color of active Activity bar items in the default side
+     * position when the modern UI is enabled.
+     */
+    readonly activeBackground?: Hwb
+
+    /**
+     * Foreground color of active Activity bar items in the default side
+     * position when the modern UI is enabled.
+     */
+    readonly activeForeground?: Hwb
+
+    /**
+     * Background color of Activity bar items in the default side position when
+     * hovering and the modern UI is enabled.
+     */
+    readonly hoverBackground?: Hwb
+
+    /**
+     * Foreground color of Activity bar items in the default side position when
+     * hovering and the modern UI is enabled.
+     */
+    readonly hoverForeground?: Hwb
+  }
+
+  readonly modernEditorTab?: {
+    /**
+     * Opaque background color of tab actions on active editor tabs when the
+     * modern tab style is enabled.
+     */
+    readonly activeActionBackground?: Hwb
+
+    /**
+     * Background color of active editor tabs when the modern tab style is
+     * enabled.
+     */
+    readonly activeBackground?: Hwb
+
+    /**
+     * Foreground color of active editor tabs when the modern tab style is
+     * enabled.
+     */
+    readonly activeForeground?: Hwb
+
+    /**
+     * Opaque background color of tab actions on active editor tabs when
+     * hovering and the modern tab style is enabled.
+     */
+    readonly activeHoverActionBackground?: Hwb
+
+    /**
+     * Background color of active editor tabs when hovering and the modern tab
+     * style is enabled.
+     */
+    readonly activeHoverBackground?: Hwb
+
+    /**
+     * Opaque background color of tab actions on editor tabs when hovering and
+     * the modern tab style is enabled.
+     */
+    readonly hoverActionBackground?: Hwb
+
+    /**
+     * Background color of editor tabs when hovering and the modern tab style is
+     * enabled.
+     */
+    readonly hoverBackground?: Hwb
+
+    /**
+     * Foreground color of editor tabs when hovering and the modern tab style is
+     * enabled.
+     */
+    readonly hoverForeground?: Hwb
+
+    /**
+     * Background color of inactive editor tabs when the modern tab style is
+     * enabled.
+     */
+    readonly inactiveBackground?: Hwb
+
+    /**
+     * Opaque background color of tab actions on selected editor tabs when the
+     * modern tab style is enabled.
+     */
+    readonly selectedActionBackground?: Hwb
+  }
+
+  readonly modernPanel?: {
+    /**
+     * Border color of the panel surface when the modern UI is enabled.
+     */
+    readonly border?: Hwb
+  }
+
+  readonly modernSash?: {
+    /**
+     * Color of the grip handles marking the resizable boundaries between
+     * workbench parts when the modern UI is enabled.
+     */
+    readonly gripForeground?: Hwb
+  }
+
+  readonly modernTab?: {
+    /**
+     * Background color of active tabs when the modern tab style is enabled.
+     */
+    readonly activeBackground?: Hwb
+
+    /**
+     * Foreground color of active tabs when the modern tab style is enabled.
+     */
+    readonly activeForeground?: Hwb
+
+    /**
+     * Background color of tabs when hovering and the modern tab style is
+     * enabled.
+     */
+    readonly hoverBackground?: Hwb
+
+    /**
+     * Foreground color of tabs when hovering and the modern tab style is
+     * enabled.
+     */
+    readonly hoverForeground?: Hwb
+  }
+
+  readonly modernUI?: {
+    /**
+     * Background color of the shell visible around floating workbench surfaces
+     * when the window is inactive and the modern UI is enabled.
+     */
+    readonly inactiveShellBackground?: Hwb
+
+    /**
+     * Background color of the shell visible around floating workbench surfaces
+     * when the modern UI is enabled.
+     */
+    readonly shellBackground?: Hwb
   }
 
   readonly multiDiffEditor?: {
@@ -4199,7 +4598,8 @@ export type WorkbenchColorCustomizationsInit = {
 
   readonly sideBar?: {
     /**
-     * The background color of unchanged blocks in the diff editor.
+     * Side bar background color. The side bar is the container for views like
+     * explorer and search.
      */
     readonly background?: Hwb
 
@@ -4355,6 +4755,13 @@ export type WorkbenchColorCustomizationsInit = {
      * status bar is shown in the bottom of the window.
      */
     readonly foreground?: Hwb
+
+    /**
+     * Status bar background color when a workspace or folder is opened and the
+     * window is inactive. Debugging and other background overrides take
+     * precedence. If not set, the current status bar background is used.
+     */
+    readonly inactiveBackground?: Hwb
 
     /**
      * Status bar background color when no folder is opened. The status bar is
@@ -4531,6 +4938,26 @@ export type WorkbenchColorCustomizationsInit = {
      * The status bar is shown in the bottom of the window.
      */
     readonly warningHoverForeground?: Hwb
+  }
+
+  readonly surface?: {
+    /**
+     * Background color of framed container surfaces ("cards"), such as the
+     * floating workbench panels in the modern layout.
+     */
+    readonly background?: Hwb
+
+    /**
+     * Border color of framed container surfaces ("cards"), such as the floating
+     * workbench panels in the modern layout.
+     */
+    readonly border?: Hwb
+
+    /**
+     * Foreground color of framed container surfaces ("cards"), such as the
+     * floating workbench panels in the modern layout.
+     */
+    readonly foreground?: Hwb
   }
 
   readonly symbolIcon?: {
@@ -4771,11 +5198,16 @@ export type WorkbenchColorCustomizationsInit = {
     readonly activeModifiedBorder?: Hwb
 
     /**
-     * Border to separate tabs from each other. Tabs are the containers for
-     * editors in the editor area. Multiple tabs can be opened in one editor
-     * group. There can be multiple editor groups.
+     * Border around tabs. Tabs are the containers for editors in the editor
+     * area. Multiple tabs can be opened in one editor group. There can be
+     * multiple editor groups.
      */
     readonly border?: Hwb
+
+    /**
+     * Color of dividers between tabs.
+     */
+    readonly divider?: Hwb
 
     /**
      * Border between tabs to indicate that a tab can be inserted between two
@@ -4807,7 +5239,9 @@ export type WorkbenchColorCustomizationsInit = {
     readonly hoverForeground?: Hwb
 
     /**
-     * Background color for the inline edit gutter indicator.
+     * Inactive tab background color in an active group. Tabs are the containers
+     * for editors in the editor area. Multiple tabs can be opened in one editor
+     * group. There can be multiple editor groups.
      */
     readonly inactiveBackground?: Hwb
 

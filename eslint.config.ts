@@ -98,16 +98,16 @@ const decision: Decision[] = [
   },
   {
     decided,
-    entry: extendRuleEntry(readKeyNameCasingEntry(), {
-      ignore: [String.raw`^\(base\)$`],
-    }),
+    entry: 'off',
     files: ['registry/data.json'],
     kind: 'relaxation',
-    lesson: 'exempt the one name the format reserves, not the file',
+    lesson:
+      'a naming rule governs the names the house chooses, not the names ' +
+      'it has to quote',
     reason:
-      '(base) is the registry’s reserved group for colour IDs without a ' +
-      'dot; the parentheses keep it apart from any camelCase group VS Code ' +
-      'may add',
+      'every key in the registry is a group name VS Code chose (modernUI ' +
+      'among them), and the one the house added, (base), is set apart ' +
+      'by its parentheses',
     rule: ruleKeyNameCasing,
   },
   {

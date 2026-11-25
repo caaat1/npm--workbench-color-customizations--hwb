@@ -155,6 +155,12 @@
       "name": "border"
     }
   ],
+  "agentSessionNeedsInput": [
+    {
+      "description": "Foreground color of agent session indicators that need input, including row markers in high contrast themes.",
+      "name": "foreground"
+    }
+  ],
   "agentSessionReadIndicator": [
     {
       "description": "Foreground color for the read indicator in an agent session.",
@@ -185,6 +191,16 @@
       "name": "background"
     }
   ],
+  "agentsActivityBar": [
+    {
+      "description": "Background color of the docked Session Activity Bar in the Agents window.",
+      "name": "background"
+    },
+    {
+      "description": "Border color of the docked Session Activity Bar in the Agents window.",
+      "name": "border"
+    }
+  ],
   "agentsBadge": [
     {
       "description": "Background color of badges in the agent sessions window.",
@@ -193,6 +209,18 @@
     {
       "description": "Foreground color of badges in the agent sessions window.",
       "name": "foreground"
+    }
+  ],
+  "agentsBottomPanel": [
+    {
+      "description": "Border color of the bottom panel in the agent sessions window.",
+      "name": "border"
+    }
+  ],
+  "agentsCard": [
+    {
+      "description": "Border color of the floating content card (sessions grid and custom view grid) in the agent sessions window.",
+      "name": "border"
     }
   ],
   "agentsChatInput": [
@@ -215,6 +243,12 @@
     {
       "description": "Placeholder text color in the chat input field in the agent sessions window.",
       "name": "placeholderForeground"
+    }
+  ],
+  "agentsDetail": [
+    {
+      "description": "Background color of the docked details pane in the agent sessions window.",
+      "name": "background"
     }
   ],
   "agentsGradient": [
@@ -283,6 +317,12 @@
     {
       "description": "Color for the speaking/active voice state indicator",
       "name": "speakingForeground"
+    }
+  ],
+  "agentsWindowGraphic": [
+    {
+      "description": "Orange used for a project and for code in the graphic that explains the Agents window on the Welcome page.",
+      "name": "orange"
     }
   ],
   "badge": [
@@ -439,23 +479,46 @@
       "name": "checkpointSeparator"
     },
     {
+      "description": "Accent color of the glow shown on the microphone while dictation is listening.",
+      "name": "dictationActiveMicGlow"
+    },
+    {
       "description": "The foreground color of a chat edited file in the edited file list.",
       "name": "editedFileForeground"
     },
     {
-      "description": "First color stop of the animated chat input border shown while a request is in flight.",
-      "name": "inputWorkingBorderColor1",
+      "defaultAlpha": "aa",
+      "description": "Background color of the current search match in a chat transcript.",
+      "name": "findMatchBackground",
       "needsTransparency": true
     },
     {
-      "description": "Secondary accent color used by other animated chat input affordances. Not used by the in-flight chat input border.",
-      "name": "inputWorkingBorderColor2",
+      "defaultAlpha": "55",
+      "description": "Background color of the other search matches in a chat transcript. The color must not be opaque so as not to hide underlying content.",
+      "name": "findMatchHighlightBackground",
       "needsTransparency": true
     },
     {
-      "description": "Tertiary accent color used by other animated chat input affordances. Not used by the in-flight chat input border.",
-      "name": "inputWorkingBorderColor3",
-      "needsTransparency": true
+      "description": "End color of the gradient border of the Copilot Fusion badge (discount or Recommended) in the model picker.",
+      "name": "fusionBadgeGradientEnd"
+    },
+    {
+      "description": "Start color of the gradient border of the Copilot Fusion badge (discount or Recommended) in the model picker.",
+      "name": "fusionBadgeGradientStart"
+    },
+    {
+      "description": "Accent color of the animated chat input border shown while a request is in flight.",
+      "name": "inputWorkingBorderColor1"
+    },
+    {
+      "deprecationMessage": "This color is no longer used. Use 'chat.inputWorkingBorderColor1' to customize the animated chat input border.",
+      "description": "Unused secondary chat input accent color.",
+      "name": "inputWorkingBorderColor2"
+    },
+    {
+      "deprecationMessage": "This color is no longer used. Use 'chat.inputWorkingBorderColor1' to customize the animated chat input border.",
+      "description": "Unused tertiary chat input accent color.",
+      "name": "inputWorkingBorderColor3"
     },
     {
       "description": "Foreground color of lines added in chat code block pill.",
@@ -466,6 +529,10 @@
       "description": "Foreground color of lines removed in chat code block pill.",
       "name": "linesRemovedForeground",
       "needsTransparency": true
+    },
+    {
+      "description": "Foreground color for MCP server compatibility warnings.",
+      "name": "mcpCompatibilityWarningForeground"
     },
     {
       "description": "The background color of a chat request.",
@@ -492,6 +559,18 @@
       "needsTransparency": true
     },
     {
+      "description": "Border color of a Chat Editor with a request in progress.",
+      "name": "sessionStateIndicator.inProgressBorder"
+    },
+    {
+      "description": "Border color of a Chat Editor that needs attention.",
+      "name": "sessionStateIndicator.needsInputBorder"
+    },
+    {
+      "description": "Border color of a Chat Editor with an unvisited completion.",
+      "name": "sessionStateIndicator.unvisitedBorder"
+    },
+    {
       "description": "The background color of a chat slash command.",
       "name": "slashCommandBackground"
     },
@@ -500,9 +579,36 @@
       "name": "slashCommandForeground"
     },
     {
+      "description": "The background color of status elements in chat.",
+      "name": "statusBackground"
+    },
+    {
       "description": "Shimmer highlight for thinking/working labels.",
-      "name": "thinkingShimmer",
+      "name": "thinkingShimmer"
+    },
+    {
+      "description": "Base accent for the connected Voice Mode ambient glow.",
+      "name": "voiceGlowBaseColor",
       "needsTransparency": true
+    },
+    {
+      "description": "Accent color of the Voice Mode glow while connected, including listening and speaking. Derived from chat.voiceGlowBaseColor when unset.",
+      "name": "voiceListeningGlow",
+      "needsTransparency": true
+    },
+    {
+      "deprecationMessage": "This color is no longer used. Use 'chat.voiceListeningGlow' to customize the connected Voice Mode glow.",
+      "description": "Unused speaking accent color.",
+      "name": "voiceSpeakingGlow",
+      "needsTransparency": true
+    },
+    {
+      "description": "Foreground color of the Insiders VS Code icon in the chat working progress indicator.",
+      "name": "workingProgressInsidersIconForeground"
+    },
+    {
+      "description": "Foreground color of the Stable VS Code icon in the chat working progress indicator.",
+      "name": "workingProgressStableIconForeground"
     }
   ],
   "checkbox": [
@@ -582,6 +688,32 @@
     {
       "description": "Icon color for unresolved comments.",
       "name": "unresolvedIcon"
+    }
+  ],
+  "confetti": [
+    {
+      "description": "The first color used in confetti animations.",
+      "name": "color1"
+    },
+    {
+      "description": "The second color used in confetti animations.",
+      "name": "color2"
+    },
+    {
+      "description": "The third color used in confetti animations.",
+      "name": "color3"
+    },
+    {
+      "description": "The fourth color used in confetti animations.",
+      "name": "color4"
+    },
+    {
+      "description": "The fifth color used in confetti animations.",
+      "name": "color5"
+    },
+    {
+      "description": "The sixth color used in confetti animations.",
+      "name": "color6"
     }
   ],
   "debugConsole": [
@@ -848,6 +980,10 @@
     {
       "description": "Editor background color.",
       "name": "background"
+    },
+    {
+      "description": "Border color of the editor surface in the modern layout.",
+      "name": "border"
     },
     {
       "description": "The border color for an IME composition.",
@@ -1169,6 +1305,10 @@
       "name": "rangeBackground"
     },
     {
+      "description": "Color of the outline around the code that a floating comment thread is about, and of the line connecting the thread to that code, when the thread is neither resolved nor unresolved.",
+      "name": "rangeBorder"
+    },
+    {
       "description": "Background color for comment reply input box.",
       "name": "replyInputBackground"
     },
@@ -1254,6 +1394,10 @@
     {
       "description": "Border color of the editor group title header. Editor groups are the containers of editors.",
       "name": "border"
+    },
+    {
+      "description": "Background color of connected tabs in editor group title headers. Editor groups are the containers of editors.",
+      "name": "connectedTabsBackground"
     },
     {
       "description": "Background color of the editor group title header when (`\"workbench.editor.showTabs\": \"single\"`). Editor groups are the containers of editors.",
@@ -1801,6 +1945,12 @@
     {
       "description": "Border color of the resize bar of editor widgets. The color is only used if the widget chooses to have a resize border and if the color is not overridden by a widget.",
       "name": "resizeBorder"
+    }
+  ],
+  "editorWordWrapIndicator": [
+    {
+      "description": "Color of the indicator shown at the end of a soft wrapped line in the editor.",
+      "name": "foreground"
     }
   ],
   "extensionBadge": [
@@ -2471,7 +2621,7 @@
       "name": "errorHighlight"
     },
     {
-      "description": "Minimap marker color for find matches.",
+      "description": "Minimap marker color for find matches. In light and dark themes, the default uses the overview ruler search match color at 80% opacity.",
       "name": "findMatchHighlight",
       "needsTransparency": true
     },
@@ -2524,6 +2674,140 @@
     {
       "description": "Minimap slider background color when hovering.",
       "name": "hoverBackground"
+    }
+  ],
+  "modernActivityBar": [
+    {
+      "deprecationMessage": "'modernActivityBar.activeBackground' is deprecated. Use 'modernActivityBarItem.activeBackground' instead.",
+      "description": "Background color of active Activity bar items in the default side position when the modern UI is enabled.",
+      "name": "activeBackground"
+    },
+    {
+      "deprecationMessage": "'modernActivityBar.activeForeground' is deprecated. Use 'modernActivityBarItem.activeForeground' instead.",
+      "description": "Foreground color of active Activity bar items in the default side position when the modern UI is enabled.",
+      "name": "activeForeground"
+    },
+    {
+      "description": "Background color of the Activity bar in the default side position when the modern UI is enabled.",
+      "name": "background"
+    },
+    {
+      "description": "Border color of the Activity bar in the default side position when the modern UI is enabled.",
+      "name": "border"
+    },
+    {
+      "deprecationMessage": "'modernActivityBar.hoverBackground' is deprecated. Use 'modernActivityBarItem.hoverBackground' instead.",
+      "description": "Background color of Activity bar items in the default side position when hovering and the modern UI is enabled.",
+      "name": "hoverBackground"
+    },
+    {
+      "deprecationMessage": "'modernActivityBar.hoverForeground' is deprecated. Use 'modernActivityBarItem.hoverForeground' instead.",
+      "description": "Foreground color of Activity bar items in the default side position when hovering and the modern UI is enabled.",
+      "name": "hoverForeground"
+    },
+    {
+      "description": "Background color of the Activity bar in an inactive window when it is in the default side position and the modern UI is enabled.",
+      "name": "inactiveBackground"
+    }
+  ],
+  "modernActivityBarItem": [
+    {
+      "description": "Background color of active Activity bar items in the default side position when the modern UI is enabled.",
+      "name": "activeBackground"
+    },
+    {
+      "description": "Foreground color of active Activity bar items in the default side position when the modern UI is enabled.",
+      "name": "activeForeground"
+    },
+    {
+      "description": "Background color of Activity bar items in the default side position when hovering and the modern UI is enabled.",
+      "name": "hoverBackground"
+    },
+    {
+      "description": "Foreground color of Activity bar items in the default side position when hovering and the modern UI is enabled.",
+      "name": "hoverForeground"
+    }
+  ],
+  "modernEditorTab": [
+    {
+      "description": "Opaque background color of tab actions on active editor tabs when the modern tab style is enabled.",
+      "name": "activeActionBackground"
+    },
+    {
+      "description": "Background color of active editor tabs when the modern tab style is enabled.",
+      "name": "activeBackground"
+    },
+    {
+      "description": "Foreground color of active editor tabs when the modern tab style is enabled.",
+      "name": "activeForeground"
+    },
+    {
+      "description": "Opaque background color of tab actions on active editor tabs when hovering and the modern tab style is enabled.",
+      "name": "activeHoverActionBackground"
+    },
+    {
+      "description": "Background color of active editor tabs when hovering and the modern tab style is enabled.",
+      "name": "activeHoverBackground"
+    },
+    {
+      "description": "Opaque background color of tab actions on editor tabs when hovering and the modern tab style is enabled.",
+      "name": "hoverActionBackground"
+    },
+    {
+      "description": "Background color of editor tabs when hovering and the modern tab style is enabled.",
+      "name": "hoverBackground"
+    },
+    {
+      "description": "Foreground color of editor tabs when hovering and the modern tab style is enabled.",
+      "name": "hoverForeground"
+    },
+    {
+      "description": "Background color of inactive editor tabs when the modern tab style is enabled.",
+      "name": "inactiveBackground"
+    },
+    {
+      "description": "Opaque background color of tab actions on selected editor tabs when the modern tab style is enabled.",
+      "name": "selectedActionBackground"
+    }
+  ],
+  "modernPanel": [
+    {
+      "description": "Border color of the panel surface when the modern UI is enabled.",
+      "name": "border"
+    }
+  ],
+  "modernSash": [
+    {
+      "description": "Color of the grip handles marking the resizable boundaries between workbench parts when the modern UI is enabled.",
+      "name": "gripForeground"
+    }
+  ],
+  "modernTab": [
+    {
+      "description": "Background color of active tabs when the modern tab style is enabled.",
+      "name": "activeBackground"
+    },
+    {
+      "description": "Foreground color of active tabs when the modern tab style is enabled.",
+      "name": "activeForeground"
+    },
+    {
+      "description": "Background color of tabs when hovering and the modern tab style is enabled.",
+      "name": "hoverBackground"
+    },
+    {
+      "description": "Foreground color of tabs when hovering and the modern tab style is enabled.",
+      "name": "hoverForeground"
+    }
+  ],
+  "modernUI": [
+    {
+      "description": "Background color of the shell visible around floating workbench surfaces when the window is inactive and the modern UI is enabled.",
+      "name": "inactiveShellBackground"
+    },
+    {
+      "description": "Background color of the shell visible around floating workbench surfaces when the modern UI is enabled.",
+      "name": "shellBackground"
     }
   ],
   "multiDiffEditor": [
@@ -3210,7 +3494,7 @@
   ],
   "sideBar": [
     {
-      "description": "The background color of unchanged blocks in the diff editor.",
+      "description": "Side bar background color. The side bar is the container for views like explorer and search.",
       "name": "background"
     },
     {
@@ -3318,6 +3602,10 @@
     {
       "description": "Status bar foreground color when a workspace or folder is opened. The status bar is shown in the bottom of the window.",
       "name": "foreground"
+    },
+    {
+      "description": "Status bar background color when a workspace or folder is opened and the window is inactive. Debugging and other background overrides take precedence. If not set, the current status bar background is used.",
+      "name": "inactiveBackground"
     },
     {
       "description": "Status bar background color when no folder is opened. The status bar is shown in the bottom of the window.",
@@ -3432,6 +3720,20 @@
     {
       "description": "Status bar warning items foreground color when hovering. Warning items stand out from other status bar entries to indicate warning conditions. The status bar is shown in the bottom of the window.",
       "name": "warningHoverForeground"
+    }
+  ],
+  "surface": [
+    {
+      "description": "Background color of framed container surfaces (\"cards\"), such as the floating workbench panels in the modern layout.",
+      "name": "background"
+    },
+    {
+      "description": "Border color of framed container surfaces (\"cards\"), such as the floating workbench panels in the modern layout.",
+      "name": "border"
+    },
+    {
+      "description": "Foreground color of framed container surfaces (\"cards\"), such as the floating workbench panels in the modern layout.",
+      "name": "foreground"
     }
   ],
   "symbolIcon": [
@@ -3590,8 +3892,12 @@
       "name": "activeModifiedBorder"
     },
     {
-      "description": "Border to separate tabs from each other. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups.",
+      "description": "Border around tabs. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups.",
       "name": "border"
+    },
+    {
+      "description": "Color of dividers between tabs.",
+      "name": "divider"
     },
     {
       "description": "Border between tabs to indicate that a tab can be inserted between two tabs. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups.",
@@ -3610,7 +3916,7 @@
       "name": "hoverForeground"
     },
     {
-      "description": "Background color for the inline edit gutter indicator.",
+      "description": "Inactive tab background color in an active group. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups.",
       "name": "inactiveBackground"
     },
     {
