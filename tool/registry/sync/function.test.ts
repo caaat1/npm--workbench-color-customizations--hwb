@@ -24,11 +24,29 @@ await test('the committed type matches the registry it is made from', async () =
   assert.equal(isStale, false)
 })
 
-await test('the type is written where the lint records expect it', async () => {
-  const { pathType } = await syncRegistryType({ isDryRun: true })
+await test('both files are written where the lint records expect them', async () => {
+  const { pathTable, pathType } = await syncRegistryType({ isDryRun: true })
   const root = path.join(import.meta.dirname, '../../..')
-  const relative = path.relative(root, pathType).split(path.sep).join('/')
-  assert.equal(relative, registryGenerateTarget)
+  function readRelative(file: string): string {
+    return path.relative(root, file).split(path.sep).join('/')
+  }
+  assert.deepEqual(
+    { table: readRelative(pathTable), type: readRelative(pathType) },
+    registryGenerateTarget
+  )
+})
+
+await test('a stale table is reported and rewritten too', async () => {
+  const { pathTable } = await syncRegistryType({ isDryRun: true })
+  const original = await readFile(pathTable, 'utf8')
+  try {
+    await writeFile(pathTable, `${original}// stale\n`)
+    const { isStale } = await syncRegistryType({ isDryRun: false })
+    assert.equal(isStale, true)
+    assert.equal(await readFile(pathTable, 'utf8'), original)
+  } finally {
+    await writeFile(pathTable, original)
+  }
 })
 
 await test('a stale type is reported, and rewritten unless dry', async () => {

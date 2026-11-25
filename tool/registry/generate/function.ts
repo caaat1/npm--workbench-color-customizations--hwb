@@ -1,13 +1,13 @@
 import type { RegistryEntry } from '../entry/type.ts'
 import type { RegistryGroup } from '../group/type.ts'
 import type { Registry } from '../type.ts'
+import { writeTypescriptKey } from '../../typescript/key/write/function.ts'
 
 const groupBase = '(base)'
 const lineWidth = 80
 const indentWidth = 2
 const depthGroup = 1
 const depthMember = 2
-const patternIdentifier = /^[$A-Z_a-z][\w$]*$/v
 const patternKeywordPrefix = /^(?:class|new)[\d$A-Z_]/v
 const patternSentenceEnd = /[!.?]$/v
 const patternUnicode = /\bunicode\b/gv
@@ -21,13 +21,6 @@ const header = [
   '',
   'export type WorkbenchColorCustomizationsInit = {',
 ]
-
-function writeKey(name: string): string {
-  if (patternIdentifier.test(name)) {
-    return name
-  }
-  return `'${name}'`
-}
 
 function wrap(text: string, width: number): readonly string[] {
   let lines: readonly string[] = []
@@ -131,7 +124,7 @@ function writeMembers(
       .map((entry) => [
         ...writeJsdoc(entry, indent),
         ...writeDisable(entry, indent),
-        `${indent}readonly ${writeKey(entry.name)}?: Hwb`,
+        `${indent}readonly ${writeTypescriptKey(entry.name)}?: Hwb`,
       ])
   )
 }
@@ -139,7 +132,7 @@ function writeMembers(
 function writeGroup([group, entries]: RegistryGroup): string[] {
   const indent = writeIndent(depthGroup)
   return [
-    `${indent}readonly ${writeKey(group)}?: {`,
+    `${indent}readonly ${writeTypescriptKey(group)}?: {`,
     ...writeMembers(entries, depthMember),
     `${indent}}`,
   ]

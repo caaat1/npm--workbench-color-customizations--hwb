@@ -1,4 +1,5 @@
 import { compareText } from '../../text/compare/function.ts'
+import { writeRegistryId } from '../id/write/function.ts'
 import type { Registry } from '../type.ts'
 
 import type { RegistryCompare } from './type.ts'
@@ -8,20 +9,11 @@ type RegistryCompareOptions = {
   readonly before: Registry
 }
 
-const groupBase = '(base)'
-
-function writeId(group: string, name: string): string {
-  if (group === groupBase) {
-    return name
-  }
-  return `${group}.${name}`
-}
-
 function listEntry(registry: Registry): ReadonlyMap<string, string> {
   return new Map(
     registry.flatMap(([group, entries]) =>
       entries.map((entry) => [
-        writeId(group, entry.name),
+        writeRegistryId({ group, name: entry.name }),
         JSON.stringify(entry),
       ])
     )

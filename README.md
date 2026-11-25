@@ -6,14 +6,41 @@ colours `Hwb` values checked when they are made, its keys checked against
 VS Code's colour registry, and `settings.json` is written from it.
 
 ```ts
+import { Hwb, WorkbenchColorCustomizations } from '@fibber/hwb-workbench'
+
 export const colorCustomizations = new WorkbenchColorCustomizations({
+  chat: {
+    findMatchBackground: new Hwb(85, 7.45, 84.31).withAlpha(0.5),
+  },
   sideBar: {
     background: new Hwb(85, 9.45, 79.87),
   },
 })
+
+colorCustomizations.toSettings()
+// { 'chat.findMatchBackground': '#1f281380', 'sideBar.background': '#283318ff' }
 ```
 
-Work in progress: the skeleton only, so far.
+- `new Hwb(hue, whiteness, blackness)` takes CSS's order and ranges (hue
+  0 to below 360, whiteness and blackness 0 to 100, together at most
+  100), at the precision a hex colour holds; `withAlpha` gives a copy
+  with an alpha from 0 to 1.
+- The palette's keys are VS Code's colour IDs: the group, then the rest
+  of the ID as one key (`checkbox: { 'disabled.background': … }`), the
+  few IDs without a dot at the top. The editor shows VS Code's
+  description of each, and marks the deprecated ones.
+- The constructor refuses a key VS Code does not know, a value that is
+  no `Hwb`, and an opaque colour where VS Code needs transparency,
+  listing every problem in one `AggregateError`.
+- `toSettings()` (and `toJSON()`) gives the frozen `settings.json` form:
+  full IDs, sorted, `#rrggbbaa`.
+
+The colour IDs come from an installed VS Code: `npm run refresh` mines
+its bundle (`--dry-run` to only report, `--vscode=<folder>` for another
+install), rewrites `registry/data.json` and regenerates the types.
+
+Work in progress: writing `settings.json`, derivation helpers and the
+skill come next.
 
 ## License
 

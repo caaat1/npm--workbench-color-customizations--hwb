@@ -5,6 +5,8 @@ import {
   buildProject,
   extendRuleEntry,
   pluginJsonLayer,
+  pluginTypescriptEslintFile,
+  pluginTypescriptEslintLayer,
 } from '@fibber/eslint-config-taut'
 import type { Linter } from 'eslint'
 
@@ -13,6 +15,18 @@ import { registryGenerateTarget } from './tool/registry/generate/target/const.ts
 
 const decided = '2026-11-25'
 const ruleKeyNameCasing = 'unicorn/key-name-casing'
+const ruleReadonlyParameter =
+  '@typescript-eslint/prefer-readonly-parameter-types'
+
+function readReadonlyParameterEntry(): Linter.RuleEntry {
+  const found = pluginTypescriptEslintLayer.decision.find(
+    ({ kind, rule }) => rule === ruleReadonlyParameter && kind === 'relaxation'
+  )
+  if (found?.kind !== 'relaxation') {
+    throw new Error(`${ruleReadonlyParameter}: taut decides no relaxation`)
+  }
+  return found.entry
+}
 
 function readKeyNameCasingEntry(): Linter.RuleEntry {
   const [, value] =
@@ -29,7 +43,7 @@ const decision: Decision[] = [
   {
     decided,
     entry: 'off',
-    files: [registryGenerateTarget],
+    files: [registryGenerateTarget.type],
     kind: 'relaxation',
     lesson:
       'an example shows how to call or build a thing; a list of optional ' +
@@ -43,7 +57,7 @@ const decision: Decision[] = [
   {
     decided,
     entry: 'off',
-    files: [registryGenerateTarget],
+    files: [registryGenerateTarget.type],
     kind: 'relaxation',
     lesson:
       'when two rules cannot both hold, keep the one the reader meets; ' +
@@ -57,21 +71,38 @@ const decision: Decision[] = [
   {
     decided,
     entry: 'off',
-    files: [registryGenerateTarget],
+    files: [registryGenerateTarget.table, registryGenerateTarget.type],
     kind: 'relaxation',
     lesson:
       'a size limit keeps a file readable by a person; a generated mirror ' +
       'is read through its source',
     reason:
-      'the generated type mirrors the registry, 941 keys in one file; a ' +
-      'split by group needs an index of 203 imports, past max-dependencies ' +
-      'and max-lines both, and a split by tens means nothing',
+      'the generated type and table mirror the registry, one colour per ' +
+      'entry, over a thousand in each file; a split by group needs an ' +
+      'index of some 200 imports, past max-dependencies and max-lines both, ' +
+      'and a split by tens means nothing',
     rule: 'max-lines',
   },
   {
     decided,
+    entry: extendRuleEntry(readReadonlyParameterEntry(), {
+      allow: [{ from: 'file', name: 'Hwb', path: 'src/hwb/class.ts' }],
+    }),
+    files: [...pluginTypescriptEslintFile],
+    kind: 'relaxation',
+    lesson:
+      'a rule that cannot see immutability is told where it is, by name, ' +
+      'not by loosening what it counts',
+    reason:
+      'Hwb is frozen, its fields are readonly and its methods return new ' +
+      'colours, but taut counts any class with methods as mutable; the ' +
+      'palette input is made of Hwb by design',
+    rule: ruleReadonlyParameter,
+  },
+  {
+    decided,
     entry: 'off',
-    files: [registryGenerateTarget],
+    files: [registryGenerateTarget.type],
     kind: 'relaxation',
     lesson:
       'a prose rule judges the house’s prose; quoted text keeps its ' +
@@ -85,7 +116,7 @@ const decision: Decision[] = [
   {
     decided,
     entry: 'off',
-    files: [registryGenerateTarget],
+    files: [registryGenerateTarget.type],
     kind: 'relaxation',
     lesson:
       'a prose rule judges the house’s prose; quoted text keeps its ' +
