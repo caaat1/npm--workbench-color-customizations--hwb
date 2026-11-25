@@ -48,8 +48,8 @@ await test('no install, or two, asks for the folder', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'hwb-vscode-'))
   function writeMessage(count: number): string {
     return (
-      `${root} holds ${String(count)} VS Code installs; set ` +
-      'VSCODE_INSTALL_DIR to the folder that holds resources/app'
+      `${root} holds ${String(count)} VS Code installs; name ` +
+      'the folder that holds resources/app'
     )
   }
   await assert.rejects(readVscodeInstall({ root }), {

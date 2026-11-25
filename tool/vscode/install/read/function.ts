@@ -35,8 +35,8 @@ async function findApp(root: string): Promise<string> {
   const [app] = found
   if (app === undefined || found.length > 1) {
     throw new Error(
-      `${root} holds ${String(found.length)} VS Code installs; set ` +
-        'VSCODE_INSTALL_DIR to the folder that holds resources/app'
+      `${root} holds ${String(found.length)} VS Code installs; name ` +
+        'the folder that holds resources/app'
     )
   }
   return app
