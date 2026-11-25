@@ -31,8 +31,43 @@ type Rgba = Rgb & {
   readonly alpha: number
 }
 
+type HwbChannels = {
+  readonly blackness: number
+  readonly hue: number
+  readonly whiteness: number
+}
+
 function roundTo(value: number, decimals: number): number {
   return Number(value.toFixed(decimals))
+}
+
+function assertStep(step: number, label: string): void {
+  if (!Number.isFinite(step)) {
+    throw new RangeError(`${label} ${String(step)} is not a finite step`)
+  }
+}
+
+function settleHue(hue: number): number {
+  const turned = ((hue % hueTurn) + hueTurn) % hueTurn
+  return roundTo(turned, precisionHue) % hueTurn
+}
+
+function clampPercent(value: number): number {
+  return roundTo(Math.min(percentMax, Math.max(0, value)), precisionPercent)
+}
+
+function settle({ blackness, hue, whiteness }: HwbChannels): HwbChannels {
+  const white = clampPercent(whiteness)
+  const black = clampPercent(blackness)
+  if (white + black <= percentMax) {
+    return { blackness: black, hue: settleHue(hue), whiteness: white }
+  }
+  const grey = roundTo((white / (white + black)) * percentMax, precisionPercent)
+  return {
+    blackness: roundTo(percentMax - grey, precisionPercent),
+    hue: settleHue(hue),
+    whiteness: grey,
+  }
 }
 
 function assertChannel({ decimals, label, max, value }: Channel): void {
@@ -185,6 +220,16 @@ export class Hwb {
     return colour.withAlpha(roundTo(alpha, precisionAlpha))
   }
 
+  public blacken(points: number): Hwb {
+    assertStep(points, 'blacken')
+    return this.#derive({ ...this.#read(), blackness: this.blackness + points })
+  }
+
+  public rotate(degrees: number): Hwb {
+    assertStep(degrees, 'rotate')
+    return this.#derive({ ...this.#read(), hue: this.hue + degrees })
+  }
+
   public toHex(): string {
     const white = this.whiteness / percentMax
     const black = this.blackness / percentMax
@@ -203,6 +248,11 @@ export class Hwb {
     return `hwb(${base} / ${String(this.#alpha)})`
   }
 
+  public whiten(points: number): Hwb {
+    assertStep(points, 'whiten')
+    return this.#derive({ ...this.#read(), whiteness: this.whiteness + points })
+  }
+
   public withAlpha(alpha: number): Hwb {
     assertChannel({
       decimals: precisionAlpha,
@@ -213,5 +263,20 @@ export class Hwb {
     const next = new Hwb(this.hue, this.whiteness, this.blackness)
     next.#alpha = alpha
     return next
+  }
+
+  #derive(channels: HwbChannels): Hwb {
+    const { blackness, hue, whiteness } = settle(channels)
+    const next = new Hwb(hue, whiteness, blackness)
+    next.#alpha = this.#alpha
+    return next
+  }
+
+  #read(): HwbChannels {
+    return {
+      blackness: this.blackness,
+      hue: this.hue,
+      whiteness: this.whiteness,
+    }
   }
 }

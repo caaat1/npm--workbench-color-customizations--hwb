@@ -6,7 +6,10 @@ export declare class Hwb {
     constructor(hue: number, whiteness: number, blackness: number);
     get alpha(): number;
     static fromHex(hex: string): Hwb;
+    blacken(points: number): Hwb;
+    rotate(degrees: number): Hwb;
     toHex(): string;
     toString(): string;
+    whiten(points: number): Hwb;
     withAlpha(alpha: number): Hwb;
 }

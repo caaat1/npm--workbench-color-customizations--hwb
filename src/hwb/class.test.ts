@@ -126,3 +126,72 @@ await test('fromHex takes only #rrggbb and #rrggbbaa', () => {
     assert.throws(() => Hwb.fromHex(bad), SyntaxError, bad)
   }
 })
+
+await test('rotate turns the hue and wraps round 360', () => {
+  const colour = new Hwb(350, 10, 20)
+  assert.equal(colour.rotate(20).toString(), 'hwb(10 10% 20%)')
+  assert.equal(colour.rotate(-370).toString(), 'hwb(340 10% 20%)')
+  assert.equal(colour.rotate(720).toString(), 'hwb(350 10% 20%)')
+  const nearTurn = new Hwb(359.9, 0, 0)
+  const nearZero = new Hwb(0.1, 0, 0)
+  assert.equal(nearTurn.rotate(0.06).hue, 0)
+  assert.equal(nearZero.rotate(0.2).hue, 0.3)
+})
+
+await test('whiten and blacken add points, a negative step takes away', () => {
+  const colour = new Hwb(85, 7.44, 84.31)
+  assert.equal(colour.whiten(5).toString(), 'hwb(85 12.44% 84.31%)')
+  assert.equal(colour.blacken(-4.31).toString(), 'hwb(85 7.44% 80%)')
+  assert.equal(colour.whiten(-10).toString(), 'hwb(85 0% 84.31%)')
+  const faint = new Hwb(0, 0.1, 0)
+  assert.equal(faint.whiten(0.2).whiteness, 0.3)
+})
+
+await test('a step past the ranges settles as CSS renders it', () => {
+  const light = new Hwb(0, 80, 20)
+  const olive = new Hwb(85, 7.44, 84.31)
+  const grey = new Hwb(0, 50, 50)
+  const red = new Hwb(0, 0, 0)
+  assert.equal(light.whiten(30).toString(), 'hwb(0 83.33% 16.67%)')
+  assert.equal(olive.blacken(20).toString(), 'hwb(85 6.92% 93.08%)')
+  assert.equal(grey.whiten(-80).toString(), 'hwb(0 0% 50%)')
+  assert.equal(red.blacken(150).toString(), 'hwb(0 0% 100%)')
+})
+
+await test('a derivation keeps the alpha and leaves the colour alone', () => {
+  const opaque = new Hwb(85, 7.44, 84.31)
+  const colour = opaque.withAlpha(0.5)
+  for (const next of [colour.whiten(5), colour.blacken(5), colour.rotate(5)]) {
+    assert.equal(next.alpha, 0.5)
+  }
+  assert.equal(colour.toString(), 'hwb(85 7.44% 84.31% / 0.5)')
+})
+
+await test('a step that is no finite number is refused', () => {
+  const colour = new Hwb(0, 0, 0)
+  assert.throws(() => colour.whiten(NaN), {
+    message: 'whiten NaN is not a finite step',
+    name: 'RangeError',
+  })
+  assert.throws(() => colour.blacken(Infinity), {
+    message: 'blacken Infinity is not a finite step',
+  })
+  assert.throws(() => colour.rotate(-Infinity), {
+    message: 'rotate -Infinity is not a finite step',
+  })
+})
+
+await test('any derivation of any colour gives a valid colour', () => {
+  const random = minstd(20_261_125)
+  function draw(scale: number): number {
+    return (random.next().value - 0.5) * scale
+  }
+  for (let index = 0; index < 5000; index += 1) {
+    const colour = Hwb.fromHex(
+      `#${Array.from({ length: 3 }, () => writeByte(random.next().value)).join('')}`
+    )
+    const next = colour.whiten(draw(150)).blacken(draw(150)).rotate(draw(1000))
+    assert.ok(next.whiteness + next.blackness <= 100, next.toString())
+    assert.match(next.toHex(), /^#[\da-f]{8}$/v)
+  }
+})

@@ -25,6 +25,11 @@ colorCustomizations.toSettings()
   0 to below 360, whiteness and blackness 0 to 100, together at most
   100), at the precision a hex colour holds; `withAlpha` gives a copy
   with an alpha from 0 to 1.
+- `rotate(degrees)`, `whiten(points)` and `blacken(points)` derive a new
+  colour (a negative step takes away), keeping the alpha: a step past the
+  ranges settles as CSS renders it, each channel clamped to 0 to 100 and
+  a whiteness and blackness past 100 written as their grey. So
+  `base.whiten(15).rotate(180)` reads as the plan it is.
 - The palette's keys are VS Code's colour IDs: the group, then the rest
   of the ID as one key (`checkbox: { 'disabled.background': … }`), the
   few IDs without a dot at the top. The editor shows VS Code's
@@ -53,7 +58,7 @@ npx hwb-workbench check   # exit 1, listing the IDs, when the two differ
 `workbench.colorCustomizations` value changes; every comment and other
 setting in `settings.json` stays as it was.
 
-Work in progress: derivation helpers and the skill come next.
+Work in progress: the skill comes next.
 
 ## License
 

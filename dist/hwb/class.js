@@ -1,3 +1,4 @@
+var _a;
 const hueTurn = 360;
 const hueSector = 60;
 const sectorCount = hueTurn / hueSector;
@@ -15,6 +16,31 @@ const precisionAlpha = 3;
 const patternHexDigit = /^[\da-f]+$/iv;
 function roundTo(value, decimals) {
     return Number(value.toFixed(decimals));
+}
+function assertStep(step, label) {
+    if (!Number.isFinite(step)) {
+        throw new RangeError(`${label} ${String(step)} is not a finite step`);
+    }
+}
+function settleHue(hue) {
+    const turned = ((hue % hueTurn) + hueTurn) % hueTurn;
+    return roundTo(turned, precisionHue) % hueTurn;
+}
+function clampPercent(value) {
+    return roundTo(Math.min(percentMax, Math.max(0, value)), precisionPercent);
+}
+function settle({ blackness, hue, whiteness }) {
+    const white = clampPercent(whiteness);
+    const black = clampPercent(blackness);
+    if (white + black <= percentMax) {
+        return { blackness: black, hue: settleHue(hue), whiteness: white };
+    }
+    const grey = roundTo((white / (white + black)) * percentMax, precisionPercent);
+    return {
+        blackness: roundTo(percentMax - grey, precisionPercent),
+        hue: settleHue(hue),
+        whiteness: grey,
+    };
 }
 function assertChannel({ decimals, label, max, value }) {
     if (!Number.isFinite(value) || value < 0 || value > max) {
@@ -136,8 +162,16 @@ export class Hwb {
     static fromHex(hex) {
         const { alpha, blue, green, red } = readHex(hex);
         const channels = { blue, green, red };
-        const colour = new Hwb(readHueRounded(channels), roundTo(Math.min(red, green, blue) * percentMax, precisionPercent), roundTo((1 - Math.max(red, green, blue)) * percentMax, precisionPercent));
+        const colour = new _a(readHueRounded(channels), roundTo(Math.min(red, green, blue) * percentMax, precisionPercent), roundTo((1 - Math.max(red, green, blue)) * percentMax, precisionPercent));
         return colour.withAlpha(roundTo(alpha, precisionAlpha));
+    }
+    blacken(points) {
+        assertStep(points, 'blacken');
+        return this.#derive({ ...this.#read(), blackness: this.blackness + points });
+    }
+    rotate(degrees) {
+        assertStep(degrees, 'rotate');
+        return this.#derive({ ...this.#read(), hue: this.hue + degrees });
     }
     toHex() {
         const white = this.whiteness / percentMax;
@@ -154,6 +188,10 @@ export class Hwb {
         }
         return `hwb(${base} / ${String(this.#alpha)})`;
     }
+    whiten(points) {
+        assertStep(points, 'whiten');
+        return this.#derive({ ...this.#read(), whiteness: this.whiteness + points });
+    }
     withAlpha(alpha) {
         assertChannel({
             decimals: precisionAlpha,
@@ -161,8 +199,22 @@ export class Hwb {
             max: 1,
             value: alpha,
         });
-        const next = new Hwb(this.hue, this.whiteness, this.blackness);
+        const next = new _a(this.hue, this.whiteness, this.blackness);
         next.#alpha = alpha;
         return next;
     }
+    #derive(channels) {
+        const { blackness, hue, whiteness } = settle(channels);
+        const next = new _a(hue, whiteness, blackness);
+        next.#alpha = this.#alpha;
+        return next;
+    }
+    #read() {
+        return {
+            blackness: this.blackness,
+            hue: this.hue,
+            whiteness: this.whiteness,
+        };
+    }
 }
+_a = Hwb;
