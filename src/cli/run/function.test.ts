@@ -103,7 +103,7 @@ await test('a changed or a removed colour alone is drift', async () => {
   assert.deepEqual(codes, [0, 1, 1])
 })
 
-await test('a command other than write or check shows the usage', async () => {
+await test('a command other than init, write or check shows the usage', async () => {
   const cwd = await makeWorkspace()
   const runs = await Promise.all(
     [[], ['paint'], ['write', 'check']].map(
@@ -112,7 +112,7 @@ await test('a command other than write or check shows the usage', async () => {
   )
   for (const run of runs) {
     assert.equal(run.code, 2)
-    assert.ok(run.output.startsWith('usage: hwb-workbench write|check'))
+    assert.ok(run.output.startsWith('usage: hwb-workbench init|write|check'))
   }
 })
 

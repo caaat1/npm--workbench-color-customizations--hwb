@@ -50,9 +50,14 @@ Put the palette at `.vscode/settings/workbench.colorCustomizations.ts`,
 exporting it as `colorCustomizations`, then run in the workspace root:
 
 ```sh
+npx hwb-workbench init    # write the palette from settings.json's colours
 npx hwb-workbench write   # rewrite the colour block of .vscode/settings.json
 npx hwb-workbench check   # exit 1, listing the IDs, when the two differ
 ```
+
+`init` never overwrites a palette; read back from hex, a colour's hue can
+differ from the value it was first written with by a tenth of a degree,
+which gives the same hex.
 
 `--palette=<file>` names another palette module. Only the
 `workbench.colorCustomizations` value changes; every comment and other

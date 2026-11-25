@@ -1,8 +1,10 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
 
+import { runInit } from '../init/function.ts'
 import { readPalette } from '../../palette/read/function.ts'
+import { readSettingsFile } from '../../settings/file/read/function.ts'
 import { compareSettings } from '../../settings/compare/function.ts'
 import { writeSettingsCompareSummary } from '../../settings/compare/summary/write/function.ts'
 import type { SettingsCompare } from '../../settings/compare/type.ts'
@@ -29,27 +31,19 @@ type CliCommandReadOptions = {
   readonly palette: string
 }
 
+type CliCommandRunOptions = {
+  readonly command: 'check' | 'init' | 'write'
+  readonly cwd: string
+  readonly palette: string
+}
+
 const paletteDefault = '.vscode/settings/workbench.colorCustomizations.ts'
-const settingsEmpty = '{}\n'
 const usage =
-  'usage: hwb-workbench write|check [--palette=<file>]\n' +
+  'usage: hwb-workbench init|write|check [--palette=<file>]\n' +
   `  the palette defaults to ${paletteDefault}\n`
 
 function isDrift({ added, changed, removed }: SettingsCompare): boolean {
   return added.length + changed.length + removed.length > 0
-}
-
-async function readText(file: string): Promise<string> {
-  try {
-    /* eslint-disable-next-line security/detect-non-literal-fs-filename --
-       the developer's own workspace settings, found from its root */
-    return await readFile(file, 'utf8')
-  } catch (error) {
-    if (Reflect.get(new Object(error), 'code') === 'ENOENT') {
-      return settingsEmpty
-    }
-    throw new Error(`${file} cannot be read`, { cause: error })
-  }
 }
 
 async function readCommandOptions({
@@ -58,7 +52,7 @@ async function readCommandOptions({
 }: CliCommandReadOptions): Promise<CliCommandOptions> {
   const colours = await readPalette(path.resolve(cwd, palette))
   const file = path.join(cwd, '.vscode', 'settings.json')
-  const text = await readText(file)
+  const text = await readSettingsFile(file)
   const settings = colours.toSettings()
   return {
     compare: compareSettings({
@@ -103,6 +97,21 @@ async function runWrite(options: CliCommandOptions): Promise<CliRun> {
   return { code: 0, output: `settings.json written (${count}):\n${summary}` }
 }
 
+async function runCommand({
+  command,
+  cwd,
+  palette,
+}: CliCommandRunOptions): Promise<CliRun> {
+  if (command === 'init') {
+    return await runInit({ cwd, palette })
+  }
+  const options = await readCommandOptions({ cwd, palette })
+  if (command === 'check') {
+    return runCheck(options)
+  }
+  return await runWrite(options)
+}
+
 export async function runCli({ argv, cwd }: CliRunOptions): Promise<CliRun> {
   const { positionals, values } = parseArgs({
     allowPositionals: true,
@@ -110,15 +119,10 @@ export async function runCli({ argv, cwd }: CliRunOptions): Promise<CliRun> {
     options: { palette: { default: paletteDefault, type: 'string' } },
   })
   const [command] = positionals
-  if (
-    positionals.length !== 1 ||
-    (command !== 'check' && command !== 'write')
-  ) {
+  const isKnown =
+    command === 'check' || command === 'init' || command === 'write'
+  if (!isKnown || positionals.length !== 1) {
     return { code: 2, output: usage }
   }
-  const options = await readCommandOptions({ cwd, palette: values.palette })
-  if (command === 'check') {
-    return runCheck(options)
-  }
-  return await runWrite(options)
+  return await runCommand({ command, cwd, palette: values.palette })
 }

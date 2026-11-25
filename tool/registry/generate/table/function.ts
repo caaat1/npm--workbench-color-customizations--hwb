@@ -1,5 +1,5 @@
 import { compareText } from '../../../../src/text/compare/function.ts'
-import { writeTypescriptKey } from '../../../typescript/key/write/function.ts'
+import { writeTypescriptKey } from '../../../../src/typescript/key/write/function.ts'
 import { writeRegistryId } from '../../id/write/function.ts'
 import type { Registry } from '../../type.ts'
 

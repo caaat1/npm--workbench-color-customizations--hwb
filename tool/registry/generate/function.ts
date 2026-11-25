@@ -1,7 +1,7 @@
 import type { RegistryEntry } from '../entry/type.ts'
 import type { RegistryGroup } from '../group/type.ts'
 import type { Registry } from '../type.ts'
-import { writeTypescriptKey } from '../../typescript/key/write/function.ts'
+import { writeTypescriptKey } from '../../../src/typescript/key/write/function.ts'
 
 const groupBase = '(base)'
 const lineWidth = 80
