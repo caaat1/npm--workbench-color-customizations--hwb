@@ -1,4 +1,4 @@
-import { compareText } from '../../text/compare/function.ts'
+import { compareText } from '../../../src/text/compare/function.ts'
 import type { VscodeInstall } from '../../vscode/install/type.ts'
 import { readVscodeName } from '../../vscode/name/read/function.ts'
 import type { RegistryMined } from '../mined/type.ts'

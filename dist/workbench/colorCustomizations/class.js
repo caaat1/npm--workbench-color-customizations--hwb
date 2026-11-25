@@ -1,4 +1,5 @@
 import { Hwb } from "../../hwb/class.js";
+import { compareText } from "../../text/compare/function.js";
 import { workbenchColorCustomizationsRegistry } from "./registry/const.js";
 function isGroup(value) {
     return typeof value === 'object' && value?.constructor === Object;
@@ -32,10 +33,7 @@ function isValid(colour) {
     return value instanceof Hwb;
 }
 function compareId([left], [right]) {
-    if (left < right) {
-        return -1;
-    }
-    return Number(left > right);
+    return compareText(left, right);
 }
 export class WorkbenchColorCustomizations {
     #settings;

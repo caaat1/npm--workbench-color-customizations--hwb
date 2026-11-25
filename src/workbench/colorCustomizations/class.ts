@@ -1,4 +1,5 @@
 import { Hwb } from '../../hwb/class.ts'
+import { compareText } from '../../text/compare/function.ts'
 
 import type { WorkbenchColorCustomizationsInit } from './init/type.ts'
 import { workbenchColorCustomizationsRegistry } from './registry/const.ts'
@@ -43,10 +44,7 @@ function isValid(colour: Colour): colour is ColourValid {
 }
 
 function compareId([left]: ColourValid, [right]: ColourValid): number {
-  if (left < right) {
-    return -1
-  }
-  return Number(left > right)
+  return compareText(left, right)
 }
 
 export class WorkbenchColorCustomizations {

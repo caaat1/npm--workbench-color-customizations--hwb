@@ -1,4 +1,4 @@
-import { compareText } from '../../text/compare/function.ts'
+import { compareText } from '../../../src/text/compare/function.ts'
 import type { RegistryMined } from '../mined/type.ts'
 
 type RegistryLeaf = Readonly<Record<string, string | true | undefined>>

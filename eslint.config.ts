@@ -5,6 +5,7 @@ import {
   buildProject,
   extendRuleEntry,
   pluginJsonLayer,
+  pluginNNamespace,
   pluginTypescriptEslintFile,
   pluginTypescriptEslintLayer,
 } from '@fibber/eslint-config-taut'
@@ -171,7 +172,24 @@ const taut: Project = buildProject({
   layer: buildLayerList({ engines: packageJson.engines.node }),
 })
 
-const config: Linter.Config[] = [{ ignores: ['dist/'] }, ...taut.config]
+const config: Linter.Config[] = [
+  { ignores: ['dist/'] },
+  ...taut.config,
+  {
+    name: 'hwb-workbench/bin',
+    settings: {
+      [pluginNNamespace]: {
+        convertPath: [
+          {
+            exclude: ['src/**/*.test.ts'],
+            include: ['src/**/*.ts'],
+            replace: [String.raw`^src/(.+)\.ts$`, 'dist/$1.js'],
+          },
+        ],
+      },
+    },
+  },
+]
 
 export { taut }
 export default config

@@ -1,7 +1,13 @@
 {
   "author": "Konstantin Golov",
+  "bin": {
+    "hwb-workbench": "dist/cli/script.js"
+  },
   "bugs": {
     "url": "https://github.com/caaat1/hwb-workbench/issues"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1"
   },
   "description": "A typed source of truth for VS Code's workbench.colorCustomizations: HWB colours, keys checked against VS Code's colour registry.",
   "devDependencies": {

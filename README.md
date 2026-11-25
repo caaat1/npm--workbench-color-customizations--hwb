@@ -39,8 +39,21 @@ The colour IDs come from an installed VS Code: `npm run refresh` mines
 its bundle (`--dry-run` to only report, `--vscode=<folder>` for another
 install), rewrites `registry/data.json` and regenerates the types.
 
-Work in progress: writing `settings.json`, derivation helpers and the
-skill come next.
+## Writing settings.json
+
+Put the palette at `.vscode/settings/workbench.colorCustomizations.ts`,
+exporting it as `colorCustomizations`, then run in the workspace root:
+
+```sh
+npx hwb-workbench write   # rewrite the colour block of .vscode/settings.json
+npx hwb-workbench check   # exit 1, listing the IDs, when the two differ
+```
+
+`--palette=<file>` names another palette module. Only the
+`workbench.colorCustomizations` value changes; every comment and other
+setting in `settings.json` stays as it was.
+
+Work in progress: derivation helpers and the skill come next.
 
 ## License
 
