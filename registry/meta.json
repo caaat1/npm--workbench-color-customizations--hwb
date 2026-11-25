@@ -1,0 +1,9 @@
+{
+  "change": ["groups sorted by key, case-sensitively"],
+  "lastVerified": "2026-07-26",
+  "source": {
+    "commit": "cb3fdd1823fc45db93c70bb025f343c865731704",
+    "path": "color/registry.json",
+    "repository": "workbench-color-customization"
+  }
+}
