@@ -4,6 +4,7 @@ import { paletteSpecifier } from "../../palette/specifier/const.js";
 import { writePalette } from "../../palette/write/function.js";
 import { readSettingsFile } from "../../settings/file/read/function.js";
 import { readSettings } from "../../settings/read/function.js";
+import { writeCount } from "../../text/count/write/function.js";
 async function writeNew(file, text) {
     /* eslint-disable-next-line security/detect-non-literal-fs-filename --
        the developer's own palette module, named from the workspace root */
@@ -32,6 +33,9 @@ export async function runInit({ cwd, palette, }) {
             output: `${palette} already exists; init writes a new palette only\n`,
         };
     }
-    const count = String(Object.keys(settings).length);
-    return { code: 0, output: `${palette} written (${count} colours)\n` };
+    const count = writeCount({
+        count: Object.keys(settings).length,
+        noun: 'colour',
+    });
+    return { code: 0, output: `${palette} written (${count})\n` };
 }

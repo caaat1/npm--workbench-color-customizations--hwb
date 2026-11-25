@@ -1,5 +1,6 @@
 import { Hwb } from "../../hwb/class.js";
 import { compareText } from "../../text/compare/function.js";
+import { writeCount } from "../../text/count/write/function.js";
 import { workbenchColorCustomizationsRegistry } from "./registry/const.js";
 function isGroup(value) {
     return typeof value === 'object' && value?.constructor === Object;
@@ -42,8 +43,10 @@ export class WorkbenchColorCustomizations {
         const problems = colours.flatMap((colour) => checkColour(colour));
         if (problems.length > 0) {
             throw new AggregateError(problems.map((problem) => new TypeError(problem)), [
-                `the colour customizations have ${String(problems.length)} ` +
-                    'problems:',
+                `the colour customizations have ${writeCount({
+                    count: problems.length,
+                    noun: 'problem',
+                })}:`,
                 ...problems.map((problem) => `  ${problem}`),
             ].join('\n'));
         }

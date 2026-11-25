@@ -2,13 +2,11 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
 
+import { readCliCommand } from '../command/read/function.ts'
+import type { CliCommand } from '../command/type.ts'
 import { runInit } from '../init/function.ts'
-import { readPalette } from '../../palette/read/function.ts'
-import { readSettingsFile } from '../../settings/file/read/function.ts'
-import { compareSettings } from '../../settings/compare/function.ts'
 import { writeSettingsCompareSummary } from '../../settings/compare/summary/write/function.ts'
 import type { SettingsCompare } from '../../settings/compare/type.ts'
-import { readSettings } from '../../settings/read/function.ts'
 import { writeSettings } from '../../settings/write/function.ts'
 
 import type { CliRun } from './type.ts'
@@ -16,19 +14,6 @@ import type { CliRun } from './type.ts'
 type CliRunOptions = {
   readonly argv: readonly string[]
   readonly cwd: string
-}
-
-type CliCommandOptions = {
-  readonly compare: SettingsCompare
-  readonly count: string
-  readonly file: string
-  readonly settings: Readonly<Record<string, string>>
-  readonly text: string
-}
-
-type CliCommandReadOptions = {
-  readonly cwd: string
-  readonly palette: string
 }
 
 type CliCommandRunOptions = {
@@ -46,27 +31,7 @@ function isDrift({ added, changed, removed }: SettingsCompare): boolean {
   return added.length + changed.length + removed.length > 0
 }
 
-async function readCommandOptions({
-  cwd,
-  palette,
-}: CliCommandReadOptions): Promise<CliCommandOptions> {
-  const colours = await readPalette(path.resolve(cwd, palette))
-  const file = path.join(cwd, '.vscode', 'settings.json')
-  const text = await readSettingsFile(file)
-  const settings = colours.toSettings()
-  return {
-    compare: compareSettings({
-      actual: readSettings(text),
-      expected: settings,
-    }),
-    count: `${String(Object.keys(settings).length)} colours`,
-    file,
-    settings,
-    text,
-  }
-}
-
-function runCheck({ compare, count }: CliCommandOptions): CliRun {
+function runCheck({ compare, count }: CliCommand): CliRun {
   if (!isDrift(compare)) {
     return { code: 0, output: `settings.json matches the palette (${count})\n` }
   }
@@ -77,7 +42,7 @@ function runCheck({ compare, count }: CliCommandOptions): CliRun {
   }
 }
 
-async function runWrite(options: CliCommandOptions): Promise<CliRun> {
+async function runWrite(options: CliCommand): Promise<CliRun> {
   const { compare, count, file, settings, text } = options
   if (!isDrift(compare)) {
     return {
@@ -105,7 +70,7 @@ async function runCommand({
   if (command === 'init') {
     return await runInit({ cwd, palette })
   }
-  const options = await readCommandOptions({ cwd, palette })
+  const options = await readCliCommand({ cwd, palette })
   if (command === 'check') {
     return runCheck(options)
   }

@@ -5,6 +5,7 @@ import { paletteSpecifier } from '../../palette/specifier/const.ts'
 import { writePalette } from '../../palette/write/function.ts'
 import { readSettingsFile } from '../../settings/file/read/function.ts'
 import { readSettings } from '../../settings/read/function.ts'
+import { writeCount } from '../../text/count/write/function.ts'
 import type { CliRun } from '../run/type.ts'
 
 type CliInitOptions = {
@@ -49,6 +50,9 @@ export async function runInit({
       output: `${palette} already exists; init writes a new palette only\n`,
     }
   }
-  const count = String(Object.keys(settings).length)
-  return { code: 0, output: `${palette} written (${count} colours)\n` }
+  const count = writeCount({
+    count: Object.keys(settings).length,
+    noun: 'colour',
+  })
+  return { code: 0, output: `${palette} written (${count})\n` }
 }

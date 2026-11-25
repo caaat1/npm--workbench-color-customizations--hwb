@@ -1,34 +1,15 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
+import { readCliCommand } from "../command/read/function.js";
 import { runInit } from "../init/function.js";
-import { readPalette } from "../../palette/read/function.js";
-import { readSettingsFile } from "../../settings/file/read/function.js";
-import { compareSettings } from "../../settings/compare/function.js";
 import { writeSettingsCompareSummary } from "../../settings/compare/summary/write/function.js";
-import { readSettings } from "../../settings/read/function.js";
 import { writeSettings } from "../../settings/write/function.js";
 const paletteDefault = '.vscode/settings/workbench.colorCustomizations.ts';
 const usage = 'usage: hwb-workbench init|write|check [--palette=<file>]\n' +
     `  the palette defaults to ${paletteDefault}\n`;
 function isDrift({ added, changed, removed }) {
     return added.length + changed.length + removed.length > 0;
-}
-async function readCommandOptions({ cwd, palette, }) {
-    const colours = await readPalette(path.resolve(cwd, palette));
-    const file = path.join(cwd, '.vscode', 'settings.json');
-    const text = await readSettingsFile(file);
-    const settings = colours.toSettings();
-    return {
-        compare: compareSettings({
-            actual: readSettings(text),
-            expected: settings,
-        }),
-        count: `${String(Object.keys(settings).length)} colours`,
-        file,
-        settings,
-        text,
-    };
 }
 function runCheck({ compare, count }) {
     if (!isDrift(compare)) {
@@ -61,7 +42,7 @@ async function runCommand({ command, cwd, palette, }) {
     if (command === 'init') {
         return await runInit({ cwd, palette });
     }
-    const options = await readCommandOptions({ cwd, palette });
+    const options = await readCliCommand({ cwd, palette });
     if (command === 'check') {
         return runCheck(options);
     }

@@ -1,6 +1,7 @@
 import { expandHex } from '../../hex/expand/function.ts'
 import { Hwb } from '../../hwb/class.ts'
 import { compareText } from '../../text/compare/function.ts'
+import { writeCount } from '../../text/count/write/function.ts'
 import { writeTypescriptKey } from '../../typescript/key/write/function.ts'
 import { WorkbenchColorCustomizations } from '../../workbench/colorCustomizations/class.ts'
 
@@ -41,11 +42,11 @@ function readColours(
     }
   })
   if (problems.length > 0) {
-    const count = String(problems.length)
+    const count = writeCount({ count: problems.length, noun: 'colour' })
     throw new AggregateError(
       problems.map((problem) => new TypeError(problem)),
       [
-        `settings.json has ${count} colours init cannot read:`,
+        `settings.json has ${count} init cannot read:`,
         ...problems.map((problem) => `  ${problem}`),
       ].join('\n')
     )

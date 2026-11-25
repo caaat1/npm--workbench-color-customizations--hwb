@@ -1,5 +1,6 @@
 import { Hwb } from '../../hwb/class.ts'
 import { compareText } from '../../text/compare/function.ts'
+import { writeCount } from '../../text/count/write/function.ts'
 
 import type { WorkbenchColorCustomizationsInit } from './init/type.ts'
 import { workbenchColorCustomizationsRegistry } from './registry/const.ts'
@@ -57,8 +58,10 @@ export class WorkbenchColorCustomizations {
       throw new AggregateError(
         problems.map((problem) => new TypeError(problem)),
         [
-          `the colour customizations have ${String(problems.length)} ` +
-            'problems:',
+          `the colour customizations have ${writeCount({
+            count: problems.length,
+            noun: 'problem',
+          })}:`,
           ...problems.map((problem) => `  ${problem}`),
         ].join('\n')
       )
