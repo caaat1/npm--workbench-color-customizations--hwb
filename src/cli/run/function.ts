@@ -5,6 +5,7 @@ import { parseArgs } from 'node:util'
 import { readCliCommand } from '../command/read/function.ts'
 import type { CliCommand } from '../command/type.ts'
 import { runInit } from '../init/function.ts'
+import { palettePath } from '../../palette/path/const.ts'
 import { writeSettingsCompareSummary } from '../../settings/compare/summary/write/function.ts'
 import type { SettingsCompare } from '../../settings/compare/type.ts'
 import { writeSettings } from '../../settings/write/function.ts'
@@ -22,7 +23,7 @@ type CliCommandRunOptions = {
   readonly palette: string
 }
 
-const paletteDefault = '.vscode/settings/workbench.colorCustomizations.ts'
+const paletteDefault = palettePath
 const usage =
   'usage: hwb-workbench init|write|check [--palette=<file>]\n' +
   `  the palette defaults to ${paletteDefault}\n`

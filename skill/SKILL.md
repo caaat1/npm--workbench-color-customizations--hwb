@@ -74,7 +74,9 @@ difference (`base.whiten(Δw).blacken(Δb)`, `rotate(Δh)` where the hue
 differs). Write both differences even when one looks small: a darker
 colour usually has less whiteness as well as more blackness, and a
 `blacken` alone that pushes whiteness plus blackness past 100 settles
-into a grey without any error. Keep differences to two decimals and
+into a grey without any error. Apply the step that takes away first
+(`chrome.blacken(-49.63).whiten(70.74)`, not the reverse): each step
+settles on its own, so adding first can pass 100 on the way. Keep differences to two decimals and
 hues to one, and the result is the same `Hwb`, so `check` stays clean:
 run it to prove that nothing moved. Ask before merging colours that differ visibly; two values
 a byte apart may be one intent or two.
@@ -93,7 +95,15 @@ a byte apart may be one intent or two.
    - Otherwise `npx hwb-workbench init`.
      Then reshape into bases if the user wants that (they usually do).
 3. Add the palette file to the project's `tsconfig` `include`, so the
-   typed lint sees it, and run the project's lint on it.
+   typed lint sees it, and give the export its type
+   (`export const colorCustomizations: WorkbenchColorCustomizations = …`,
+   which `isolatedDeclarations` asks for). A palette is data written as
+   code, so three taut rules don't fit it (magic numbers, top-level side
+   effects, a devDependency imported); the package carries their
+   records: in the project's `eslint.config.ts`,
+   `decision: [...buildPaletteDecision()]` from
+   `@fibber/hwb-workbench/taut` (`{ files }` for a palette elsewhere).
+   Then run the project's lint and `taut-check`.
 4. `npx hwb-workbench check`: it should report no change. A change here
    means a value was copied wrong; fix the palette, not settings.json.
 5. Ask before retiring what the palette replaces: the token file, its

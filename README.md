@@ -63,6 +63,25 @@ which gives the same hex.
 `workbench.colorCustomizations` value changes; every comment and other
 setting in `settings.json` stays as it was.
 
+## Linting a palette with taut
+
+A palette is data written as code, so three of taut's rules don't fit it:
+magic numbers (the numbers are the colours), top-level side effects (the
+module builds its one value at load) and a devDependency imported (only
+the developer's command loads it). The package carries their records:
+
+```ts
+import { buildPaletteDecision } from '@fibber/hwb-workbench/taut'
+
+const taut: Project = buildProject({
+  decision: [...buildPaletteDecision()],
+  layer: buildLayerList({ engines: packageJson.engines.node }),
+})
+```
+
+`buildPaletteDecision({ files })` scopes them to a palette elsewhere.
+taut is an optional peer: projects linted otherwise never load this entry.
+
 ## The skill
 
 `skill/` holds a Claude Code skill that drives the package from

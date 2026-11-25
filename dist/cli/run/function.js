@@ -3,9 +3,10 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { readCliCommand } from "../command/read/function.js";
 import { runInit } from "../init/function.js";
+import { palettePath } from "../../palette/path/const.js";
 import { writeSettingsCompareSummary } from "../../settings/compare/summary/write/function.js";
 import { writeSettings } from "../../settings/write/function.js";
-const paletteDefault = '.vscode/settings/workbench.colorCustomizations.ts';
+const paletteDefault = palettePath;
 const usage = 'usage: hwb-workbench init|write|check [--palette=<file>]\n' +
     `  the palette defaults to ${paletteDefault}\n`;
 function isDrift({ added, changed, removed }) {

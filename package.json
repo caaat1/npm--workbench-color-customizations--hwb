@@ -25,6 +25,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./taut": {
+      "types": "./dist/palette/decision/build/function.d.ts",
+      "default": "./dist/palette/decision/build/function.js"
     }
   },
   "files": [
@@ -48,6 +52,14 @@
     "katex": "0.19.1",
     "minimatch": "^11.0.1"
   },
+  "peerDependencies": {
+    "@fibber/eslint-config-taut": "*"
+  },
+  "peerDependenciesMeta": {
+    "@fibber/eslint-config-taut": {
+      "optional": true
+    }
+  },
   "private": true,
   "repository": {
     "type": "git",
@@ -63,5 +75,5 @@
     "type-check": "tsc -p tsconfig.json"
   },
   "type": "module",
-  "version": "0.1.0"
+  "version": "0.1.1"
 }
