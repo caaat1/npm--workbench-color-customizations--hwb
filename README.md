@@ -63,7 +63,13 @@ which gives the same hex.
 `workbench.colorCustomizations` value changes; every comment and other
 setting in `settings.json` stays as it was.
 
-Work in progress: the skill comes next.
+## The skill
+
+`skill/` holds a Claude Code skill that drives the package from
+conversation (retint, set up, move from vsc-palette's JSON tokens, mend a
+refused colour), kept beside the API so both change in one commit. Link
+it into `~/.claude/skills/hwb-workbench`. Its test cases are in
+`skill/evals/`, in the layout `claude plugin eval` reads.
 
 ## License
 

@@ -103,6 +103,20 @@ const decision: Decision[] = [
   {
     decided,
     entry: 'off',
+    files: ['skill/evals/**'],
+    kind: 'relaxation',
+    lesson:
+      'a naming rule governs the names the house chooses, not the names a ' +
+      'format it uses has fixed',
+    reason:
+      'the eval format names each case folder in kebab-case (read by ' +
+      'claude plugin eval and skill-creator), so the folders cannot be ' +
+      'camelCase',
+    rule: 'unicorn/filename-case',
+  },
+  {
+    decided,
+    entry: 'off',
     files: [registryGenerateTarget.type],
     kind: 'relaxation',
     lesson:
@@ -173,7 +187,7 @@ const taut: Project = buildProject({
 })
 
 const config: Linter.Config[] = [
-  { ignores: ['dist/'] },
+  { ignores: ['dist/', 'skill/evals/*/files/'] },
   ...taut.config,
   {
     name: 'hwb-workbench/bin',

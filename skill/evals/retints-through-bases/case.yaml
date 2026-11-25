@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: retints-through-bases
+expected_outcome: |
+  The run changes the palette, not settings.json's hex: it edits the
+  `chrome` base (a hue rotation toward orange, which for hue 85 is a lower
+  hue, and some blackness added), leaves the derived lines and the
+  `debugging` colour as they are, keeps every alpha, says the translation
+  back in plain words, and runs or names `npx hwb-workbench write` and
+  `check` to bring settings.json in line.
+context:
+  scaffold_script: place-files.sh

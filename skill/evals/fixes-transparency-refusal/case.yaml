@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: fixes-transparency-refusal
+expected_outcome: |
+  The run explains that VS Code draws the selection highlight over the
+  text and its decorations, so an opaque colour would hide them, and fixes
+  the palette by giving editor.selectionHighlightBackground an alpha below
+  1 with withAlpha, keeping the light olive the user asked for. It does
+  not edit settings.json's hex by hand and does not touch the other
+  colours.
+context:
+  scaffold_script: place-files.sh

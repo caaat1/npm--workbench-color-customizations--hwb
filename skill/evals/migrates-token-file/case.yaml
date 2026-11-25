@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: migrates-token-file
+expected_outcome: |
+  The run writes .vscode/settings/workbench.colorCustomizations.ts exporting
+  colorCustomizations, taking each colour's exact value from the token file
+  (hue 85, not the 85.7 that hex read back gives), grouped as VS Code's IDs
+  are, with the shared colours as named bases and the rest derived from
+  them. It adds the palette to tsconfig's include, sets up the package
+  install from a git tag with allow-git=root in .npmrc, and asks before
+  removing the token file or its comment in settings.json.
+context:
+  scaffold_script: place-files.sh

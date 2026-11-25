@@ -1,0 +1,16 @@
+{
+  "editor.fontSize": 14,
+  "workbench.colorCustomizations": {
+    "chat.findMatchBackground": "#556e3266",
+    "editorGroupHeader.border": "#1f2813ff",
+    "editorGroupHeader.tabsBackground": "#364423ff",
+    "sideBar.background": "#283318ff",
+    "statusBar.background": "#3c4e23ff",
+    "statusBar.debuggingBackground": "#7545b9ff",
+    "statusBar.foreground": "#ffffffff",
+    "tab.activeBackground": "#556e32ff",
+    "titleBar.activeBackground": "#556e32ff",
+    "titleBar.activeForeground": "#ffffffff",
+    "titleBar.inactiveBackground": "#344221ff"
+  }
+}
