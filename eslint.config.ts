@@ -12,7 +12,7 @@ const taut: Project = buildProject({
   layer: buildLayerList({ engines: packageJson.engines.node }),
 })
 
-const config: Linter.Config[] = [...taut.config]
+const config: Linter.Config[] = [{ ignores: ['dist/'] }, ...taut.config]
 
 export { taut }
 export default config
