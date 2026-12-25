@@ -12,7 +12,7 @@ The palette of a VS Code workspace lives in a TypeScript module, by default
 block is generated: change the palette, never the hex.
 
 The package is **`@fibber/hwb-workbench`**: local folder
-`creative/coding/hwb-workbench/`, repo `caaat1/hwb-workbench` (private).
+`creative/coding/hwb-workbench/`, repo `caaat1/hwb-workbench` (public).
 This skill lives in that repo's `skill/` folder, so the skill and the API
 change in the same commit. When they disagree, the package's source and
 `README.md` win; fix the skill.
