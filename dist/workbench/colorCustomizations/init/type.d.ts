@@ -254,6 +254,33 @@ export type WorkbenchColorCustomizationsInit = {
          */
         readonly placeholderForeground?: Hwb;
     };
+    readonly agentsCIBanner?: {
+        /**
+         * Border color of the banner shown above the chat input when a pull request
+         * has failing checks. Its background is a tint of this color.
+         */
+        readonly border?: Hwb;
+        /**
+         * Background color of the primary action, such as Fix Checks, in the banner
+         * shown when a pull request has failing checks.
+         */
+        readonly buttonBackground?: Hwb;
+        /**
+         * Foreground color of the primary action, such as Fix Checks, in the banner
+         * shown when a pull request has failing checks.
+         */
+        readonly buttonForeground?: Hwb;
+        /**
+         * Background color of the primary action, such as Fix Checks, when hovered
+         * in the banner shown when a pull request has failing checks.
+         */
+        readonly buttonHoverBackground?: Hwb;
+        /**
+         * Icon color of the banner shown above the chat input when a pull request
+         * has failing checks.
+         */
+        readonly iconForeground?: Hwb;
+    };
     readonly agentsDetail?: {
         /**
          * Background color of the docked details pane in the agent sessions window.
@@ -1112,8 +1139,6 @@ export type WorkbenchColorCustomizationsInit = {
         readonly findMatchHighlightBorder?: Hwb;
         /**
          * Foreground color of the other search matches.
-         *
-         * Needs transparency: an opaque value hides what lies under it.
          */
         readonly findMatchHighlightForeground?: Hwb;
         /**
@@ -1551,8 +1576,8 @@ export type WorkbenchColorCustomizationsInit = {
          */
         readonly border?: Hwb;
         /**
-         * Background color of connected tabs in editor group title headers. Editor
-         * groups are the containers of editors.
+         * Background color of connected tab strips in editor group and pane headers
+         * when the modern UI is enabled.
          */
         readonly connectedTabsBackground?: Hwb;
         /**
@@ -1662,6 +1687,11 @@ export type WorkbenchColorCustomizationsInit = {
          * Foreground color of the active item in the parameter hint.
          */
         readonly highlightForeground?: Hwb;
+        /**
+         * Foreground color of links in hovers. When not set, the text link colors
+         * are used.
+         */
+        readonly linkForeground?: Hwb;
         /**
          * Background color of the editor hover status bar.
          */
@@ -1882,6 +1912,11 @@ export type WorkbenchColorCustomizationsInit = {
          * Overview ruler marker color for added content.
          */
         readonly addedForeground?: Hwb;
+        /**
+         * Editor overview ruler decoration color for agent feedback. This color
+         * should be opaque.
+         */
+        readonly agentFeedbackForeground?: Hwb;
         /**
          * Background color of the editor overview ruler.
          */
@@ -3068,6 +3103,23 @@ export type WorkbenchColorCustomizationsInit = {
          */
         readonly gripForeground?: Hwb;
     };
+    readonly modernSideBar?: {
+        /**
+         * Background color of the primary and secondary side bar surfaces when the
+         * modern UI is enabled.
+         */
+        readonly background?: Hwb;
+        /**
+         * Border color of the primary and secondary side bar surfaces when the
+         * modern UI is enabled.
+         */
+        readonly border?: Hwb;
+        /**
+         * Foreground color of the primary and secondary side bar surfaces when the
+         * modern UI is enabled.
+         */
+        readonly foreground?: Hwb;
+    };
     readonly modernTab?: {
         /**
          * Background color of active tabs when the modern tab style is enabled.
@@ -3401,6 +3453,10 @@ export type WorkbenchColorCustomizationsInit = {
          * output and integrated terminal.
          */
         readonly border?: Hwb;
+        /**
+         * Border color of connected panel tabs when the modern UI is enabled.
+         */
+        readonly connectedTabsBorder?: Hwb;
         /**
          * Title color for the inactive panel. Panels are shown below the editor
          * area and contain views like output and integrated terminal.
@@ -3909,6 +3965,11 @@ export type WorkbenchColorCustomizationsInit = {
          * views. The side bar is the container for views like explorer and search.
          */
         readonly border?: Hwb;
+        /**
+         * Border color of connected tabs in the primary and secondary side bars
+         * when the modern UI is enabled.
+         */
+        readonly connectedTabsBorder?: Hwb;
         /**
          * Side bar title foreground color. The side bar is the container for views
          * like explorer and search.

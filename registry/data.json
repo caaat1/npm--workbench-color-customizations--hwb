@@ -217,6 +217,28 @@
       "name": "border"
     }
   ],
+  "agentsCIBanner": [
+    {
+      "description": "Border color of the banner shown above the chat input when a pull request has failing checks. Its background is a tint of this color.",
+      "name": "border"
+    },
+    {
+      "description": "Background color of the primary action, such as Fix Checks, in the banner shown when a pull request has failing checks.",
+      "name": "buttonBackground"
+    },
+    {
+      "description": "Foreground color of the primary action, such as Fix Checks, in the banner shown when a pull request has failing checks.",
+      "name": "buttonForeground"
+    },
+    {
+      "description": "Background color of the primary action, such as Fix Checks, when hovered in the banner shown when a pull request has failing checks.",
+      "name": "buttonHoverBackground"
+    },
+    {
+      "description": "Icon color of the banner shown above the chat input when a pull request has failing checks.",
+      "name": "iconForeground"
+    }
+  ],
   "agentsCard": [
     {
       "description": "Border color of the floating content card (sessions grid and custom view grid) in the agent sessions window.",
@@ -1013,8 +1035,7 @@
     },
     {
       "description": "Foreground color of the other search matches.",
-      "name": "findMatchHighlightForeground",
-      "needsTransparency": true
+      "name": "findMatchHighlightForeground"
     },
     {
       "defaultAlpha": "66",
@@ -1396,7 +1417,7 @@
       "name": "border"
     },
     {
-      "description": "Background color of connected tabs in editor group title headers. Editor groups are the containers of editors.",
+      "description": "Background color of connected tab strips in editor group and pane headers when the modern UI is enabled.",
       "name": "connectedTabsBackground"
     },
     {
@@ -1496,6 +1517,10 @@
     {
       "description": "Foreground color of the active item in the parameter hint.",
       "name": "highlightForeground"
+    },
+    {
+      "description": "Foreground color of links in hovers. When not set, the text link colors are used.",
+      "name": "linkForeground"
     },
     {
       "description": "Background color of the editor hover status bar.",
@@ -1705,6 +1730,10 @@
     {
       "description": "Overview ruler marker color for added content.",
       "name": "addedForeground"
+    },
+    {
+      "description": "Editor overview ruler decoration color for agent feedback. This color should be opaque.",
+      "name": "agentFeedbackForeground"
     },
     {
       "description": "Background color of the editor overview ruler.",
@@ -2782,6 +2811,20 @@
       "name": "gripForeground"
     }
   ],
+  "modernSideBar": [
+    {
+      "description": "Background color of the primary and secondary side bar surfaces when the modern UI is enabled.",
+      "name": "background"
+    },
+    {
+      "description": "Border color of the primary and secondary side bar surfaces when the modern UI is enabled.",
+      "name": "border"
+    },
+    {
+      "description": "Foreground color of the primary and secondary side bar surfaces when the modern UI is enabled.",
+      "name": "foreground"
+    }
+  ],
   "modernTab": [
     {
       "description": "Background color of active tabs when the modern tab style is enabled.",
@@ -3074,6 +3117,10 @@
     {
       "description": "Panel title border color on the bottom, separating the title from the views. Panels are shown below the editor area and contain views like output and integrated terminal.",
       "name": "border"
+    },
+    {
+      "description": "Border color of connected panel tabs when the modern UI is enabled.",
+      "name": "connectedTabsBorder"
     },
     {
       "description": "Title color for the inactive panel. Panels are shown below the editor area and contain views like output and integrated terminal.",
@@ -3552,6 +3599,10 @@
     {
       "description": "Side bar title border color on the bottom, separating the title from the views. The side bar is the container for views like explorer and search.",
       "name": "border"
+    },
+    {
+      "description": "Border color of connected tabs in the primary and secondary side bars when the modern UI is enabled.",
+      "name": "connectedTabsBorder"
     },
     {
       "description": "Side bar title foreground color. The side bar is the container for views like explorer and search.",

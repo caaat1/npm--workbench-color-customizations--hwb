@@ -367,6 +367,43 @@ export const registry = [
         ],
     ],
     [
+        'agentsCIBanner',
+        [
+            {
+                description: 'Border color of the banner shown above the chat input when a pull ' +
+                    'request has failing checks. Its background is a tint of this ' +
+                    'color.',
+                name: 'border',
+                requiresTransparency: false,
+            },
+            {
+                description: 'Background color of the primary action, such as Fix Checks, in ' +
+                    'the banner shown when a pull request has failing checks.',
+                name: 'buttonBackground',
+                requiresTransparency: false,
+            },
+            {
+                description: 'Foreground color of the primary action, such as Fix Checks, in ' +
+                    'the banner shown when a pull request has failing checks.',
+                name: 'buttonForeground',
+                requiresTransparency: false,
+            },
+            {
+                description: 'Background color of the primary action, such as Fix Checks, when ' +
+                    'hovered in the banner shown when a pull request has failing ' +
+                    'checks.',
+                name: 'buttonHoverBackground',
+                requiresTransparency: false,
+            },
+            {
+                description: 'Icon color of the banner shown above the chat input when a pull ' +
+                    'request has failing checks.',
+                name: 'iconForeground',
+                requiresTransparency: false,
+            },
+        ],
+    ],
+    [
         'agentsCard',
         [
             {
@@ -1486,7 +1523,7 @@ export const registry = [
             {
                 description: 'Foreground color of the other search matches.',
                 name: 'findMatchHighlightForeground',
-                requiresTransparency: true,
+                requiresTransparency: false,
             },
             {
                 defaultAlpha: '66',
@@ -2033,8 +2070,8 @@ export const registry = [
                 requiresTransparency: false,
             },
             {
-                description: 'Background color of connected tabs in editor group title headers. ' +
-                    'Editor groups are the containers of editors.',
+                description: 'Background color of connected tab strips in editor group and pane ' +
+                    'headers when the modern UI is enabled.',
                 name: 'connectedTabsBackground',
                 requiresTransparency: false,
             },
@@ -2177,6 +2214,12 @@ export const registry = [
             {
                 description: 'Foreground color of the active item in the parameter hint.',
                 name: 'highlightForeground',
+                requiresTransparency: false,
+            },
+            {
+                description: 'Foreground color of links in hovers. When not set, the text link ' +
+                    'colors are used.',
+                name: 'linkForeground',
                 requiresTransparency: false,
             },
             {
@@ -2484,6 +2527,12 @@ export const registry = [
             {
                 description: 'Overview ruler marker color for added content.',
                 name: 'addedForeground',
+                requiresTransparency: false,
+            },
+            {
+                description: 'Editor overview ruler decoration color for agent feedback. This ' +
+                    'color should be opaque.',
+                name: 'agentFeedbackForeground',
                 requiresTransparency: false,
             },
             {
@@ -4027,6 +4076,29 @@ export const registry = [
         ],
     ],
     [
+        'modernSideBar',
+        [
+            {
+                description: 'Background color of the primary and secondary side bar surfaces ' +
+                    'when the modern UI is enabled.',
+                name: 'background',
+                requiresTransparency: false,
+            },
+            {
+                description: 'Border color of the primary and secondary side bar surfaces when ' +
+                    'the modern UI is enabled.',
+                name: 'border',
+                requiresTransparency: false,
+            },
+            {
+                description: 'Foreground color of the primary and secondary side bar surfaces ' +
+                    'when the modern UI is enabled.',
+                name: 'foreground',
+                requiresTransparency: false,
+            },
+        ],
+    ],
+    [
         'modernTab',
         [
             {
@@ -4498,6 +4570,12 @@ export const registry = [
                     'the views. Panels are shown below the editor area and contain ' +
                     'views like output and integrated terminal.',
                 name: 'border',
+                requiresTransparency: false,
+            },
+            {
+                description: 'Border color of connected panel tabs when the modern UI is ' +
+                    'enabled.',
+                name: 'connectedTabsBorder',
                 requiresTransparency: false,
             },
             {
@@ -5218,6 +5296,12 @@ export const registry = [
                     'from the views. The side bar is the container for views like ' +
                     'explorer and search.',
                 name: 'border',
+                requiresTransparency: false,
+            },
+            {
+                description: 'Border color of connected tabs in the primary and secondary side ' +
+                    'bars when the modern UI is enabled.',
+                name: 'connectedTabsBorder',
                 requiresTransparency: false,
             },
             {
