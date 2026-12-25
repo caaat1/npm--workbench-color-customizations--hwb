@@ -1,5 +1,5 @@
-export function writeSettingsProperty({ indent, key, layout: { eol, unit }, value, }) {
-    const json = JSON.stringify(value, undefined, unit);
-    const indented = json.replaceAll('\n', () => `${eol}${indent}`);
-    return `${JSON.stringify(key)}: ${indented}`;
+import { writeSettingsValue } from "../../value/write/function.js";
+export function writeSettingsProperty({ indent, key, layout, value, }) {
+    const written = writeSettingsValue({ indent, layout, value });
+    return `${JSON.stringify(key)}: ${written}`;
 }

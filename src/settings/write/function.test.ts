@@ -39,3 +39,32 @@ await test('empty settings get the block', () => {
       '    "foreground": "#ffffffff"\n  }\n}\n'
   )
 })
+
+await test('a new block leaves the comment beside the last setting', () => {
+  assert.equal(
+    writeSettings({
+      settings: { foreground: '#ffffffff' },
+      text: '{\n  "editor.fontSize": 14 // size\n}\n',
+    }),
+    '{\n  "editor.fontSize": 14, // size\n' +
+      '  "workbench.colorCustomizations": {\n' +
+      '    "foreground": "#ffffffff"\n  }\n}\n'
+  )
+})
+
+await test('a replaced block keeps the tabs and CRLF of the file', () => {
+  const text =
+    '{\r\n\t"workbench.colorCustomizations": {\r\n' +
+    '\t\t"foreground": "#000000ff"\r\n\t}, // beside\r\n\t"z": 1\r\n}\r\n'
+  assert.equal(
+    writeSettings({ settings: { foreground: '#ffffffff' }, text }),
+    text.replace('#000000ff', '#ffffffff')
+  )
+})
+
+await test('broken settings are refused, not rewritten', () => {
+  assert.throws(
+    () => writeSettings({ settings: {}, text: '{"a": }' }),
+    SyntaxError
+  )
+})

@@ -1,4 +1,5 @@
 import type { SettingsLayout } from '../../layout/type.ts'
+import { writeSettingsValue } from '../../value/write/function.ts'
 
 type SettingsPropertyWriteOptions = {
   readonly indent: string
@@ -10,10 +11,9 @@ type SettingsPropertyWriteOptions = {
 export function writeSettingsProperty({
   indent,
   key,
-  layout: { eol, unit },
+  layout,
   value,
 }: SettingsPropertyWriteOptions): string {
-  const json = JSON.stringify(value, undefined, unit)
-  const indented = json.replaceAll('\n', () => `${eol}${indent}`)
-  return `${JSON.stringify(key)}: ${indented}`
+  const written = writeSettingsValue({ indent, layout, value })
+  return `${JSON.stringify(key)}: ${written}`
 }

@@ -1,7 +1,7 @@
-import { stripComments } from 'jsonc-parser'
-
 import type { Hwb } from '../../../hwb/class.ts'
 import { spliceText } from '../../../text/splice/function.ts'
+import { addSettingsBlock } from '../../block/add/function.ts'
+import { fillSettingsEmpty } from '../../empty/fill/function.ts'
 import { settingsKey } from '../../key/const.ts'
 import { findSettingsNode } from '../../node/find/function.ts'
 import { addSettingsProperty } from '../../property/add/function.ts'
@@ -19,24 +19,12 @@ type SettingsColourAddOptions = {
   readonly text: string
 }
 
-function fillEmpty(text: string): string {
-  if (stripComments(text).trim() === '') {
-    return `{}${text}`
-  }
-  return text
-}
-
 function addColour({ hex, id, text }: SettingsColourAddOptions): string {
   const block = findSettingsNode(text, [settingsKey])
-  if (block !== undefined) {
-    return addSettingsProperty({ key: id, parent: block, text, value: hex })
+  if (block === undefined) {
+    return addSettingsBlock({ settings: { [id]: hex }, text })
   }
-  const root = findSettingsNode(text, [])
-  if (root === undefined) {
-    throw new TypeError('settings.json is not an object')
-  }
-  const value = { [id]: hex }
-  return addSettingsProperty({ key: settingsKey, parent: root, text, value })
+  return addSettingsProperty({ key: id, parent: block, text, value: hex })
 }
 
 export function writeSettingsColour({
@@ -44,7 +32,7 @@ export function writeSettingsColour({
   id,
   text,
 }: SettingsColourWriteOptions): string {
-  const filled = fillEmpty(text)
+  const filled = fillSettingsEmpty(text)
   readSettings(filled)
   const hex = colour.toHex()
   const present = findSettingsNode(filled, [settingsKey, id])

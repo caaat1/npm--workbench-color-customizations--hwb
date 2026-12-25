@@ -5,5 +5,5 @@ type SettingsPropertyWriteOptions = {
     readonly layout: SettingsLayout;
     readonly value: unknown;
 };
-export declare function writeSettingsProperty({ indent, key, layout: { eol, unit }, value, }: SettingsPropertyWriteOptions): string;
+export declare function writeSettingsProperty({ indent, key, layout, value, }: SettingsPropertyWriteOptions): string;
 export {};
