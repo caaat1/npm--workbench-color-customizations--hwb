@@ -4,7 +4,7 @@
     "hwb-workbench": "dist/cli/script.js"
   },
   "bugs": {
-    "url": "https://github.com/caaat1/hwb-workbench/issues"
+    "url": "https://github.com/caaat1/npm--workbench-color-customizations--hwb/issues"
   },
   "dependencies": {
     "jsonc-parser": "^3.3.1"
@@ -79,7 +79,7 @@
   "private": true,
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/caaat1/hwb-workbench.git"
+    "url": "git+https://github.com/caaat1/npm--workbench-color-customizations--hwb.git"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

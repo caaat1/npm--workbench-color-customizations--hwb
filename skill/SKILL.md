@@ -12,7 +12,8 @@ The palette of a VS Code workspace lives in a TypeScript module, by default
 block is generated: change the palette, never the hex.
 
 The package is **`@fibber/hwb-workbench`**: local folder
-`creative/coding/hwb-workbench/`, repo `caaat1/hwb-workbench` (public).
+`creative/coding/hwb-workbench/`, repo
+`caaat1/npm--workbench-color-customizations--hwb` (public).
 This skill lives in that repo's `skill/` folder, so the skill and the API
 change in the same commit. When they disagree, the package's source and
 `README.md` win; fix the skill.
@@ -84,9 +85,9 @@ a byte apart may be one intent or two.
 ## Set a project up
 
 1. Install the package from its latest tag
-   (`npm install --save-dev github:caaat1/hwb-workbench#vX.Y.Z`); npm 12
-   fetches git dependencies only with `allow-git=root` in the project's
-   `.npmrc`.
+   (`npm install --save-dev github:caaat1/npm--workbench-color-customizations--hwb#vX.Y.Z`);
+   npm 12 fetches git dependencies only with `allow-git=root` in the
+   project's `.npmrc`.
 2. Write the palette:
    - From vsc-palette's token file when there is one: its `hwb(…)` values
      are exact, while hex read back from settings.json drifts by a tenth
