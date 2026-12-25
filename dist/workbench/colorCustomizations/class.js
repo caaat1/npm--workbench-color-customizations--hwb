@@ -18,13 +18,14 @@ function listColour(init) {
 }
 function checkColour([id, value]) {
     const registry = workbenchColorCustomizationsRegistry;
-    if (!Object.hasOwn(registry, id)) {
+    if (!registry.has(id)) {
         return [`${id} is no VS Code colour`];
     }
     if (!(value instanceof Hwb)) {
         return [`${id} is no Hwb colour`];
     }
-    if (Reflect.get(registry, id) && value.alpha === 1) {
+    const requiresTransparency = registry.get(id) ?? false;
+    if (requiresTransparency && value.alpha === 1) {
         return [`${id} needs transparency: give it an alpha below 1`];
     }
     return [];

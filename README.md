@@ -63,6 +63,34 @@ which gives the same hex.
 `workbench.colorCustomizations` value changes; every comment and other
 setting in `settings.json` stays as it was.
 
+## Building on the package
+
+An editor or another tool can use the parts below the palette:
+
+```ts
+import { expandHex } from '@fibber/hwb-workbench/hex'
+import { palettePath } from '@fibber/hwb-workbench/palette'
+import { registry, registryMeta } from '@fibber/hwb-workbench/registry'
+import { writeSettingsColour } from '@fibber/hwb-workbench/settings'
+```
+
+- `/registry`: `registry` lists VS Code's colours by group, each with its
+  description, its deprecation and whether it needs transparency;
+  `writeRegistryId` joins a group and a name into the full ID, and
+  `registryMeta` says which VS Code they come from.
+- `/settings` works on the text of a `settings.json`: `readSettings`,
+  `compareSettings`, `writeSettings` for the whole colour block, and
+  `writeSettingsColour({ colour, id, text })` for one colour, keeping the
+  comments inside the block. It takes any ID, known to VS Code or not.
+- `/palette`: `palettePath`, where a workspace keeps its palette. Where
+  that file exists, `settings.json` is generated from it.
+- `/hex`: `expandHex` turns `#rgb` and `#rgba` into the long form that
+  `Hwb.fromHex` reads.
+
+To bundle `/settings` with esbuild for Node, set
+`mainFields: ['module', 'main']`: `jsonc-parser`'s CommonJS build does not
+survive bundling.
+
 ## Linting a palette with taut
 
 A palette is data written as code, so three of taut's rules don't fit it:

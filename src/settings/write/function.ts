@@ -1,5 +1,6 @@
 import { applyEdits, modify } from 'jsonc-parser'
 
+import { settingsFormat } from '../format/const.ts'
 import { settingsKey } from '../key/const.ts'
 
 type SettingsWriteOptions = {
@@ -7,12 +8,12 @@ type SettingsWriteOptions = {
   readonly text: string
 }
 
-const formattingOptions = { eol: '\n', insertSpaces: true, tabSize: 2 }
-
 export function writeSettings({
   settings,
   text,
 }: SettingsWriteOptions): string {
-  const edits = modify(text, [settingsKey], settings, { formattingOptions })
+  const edits = modify(text, [settingsKey], settings, {
+    formattingOptions: settingsFormat,
+  })
   return applyEdits(text, edits)
 }

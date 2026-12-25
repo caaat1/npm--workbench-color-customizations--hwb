@@ -26,6 +26,22 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./hex": {
+      "types": "./dist/hex/index.d.ts",
+      "default": "./dist/hex/index.js"
+    },
+    "./palette": {
+      "types": "./dist/palette/index.d.ts",
+      "default": "./dist/palette/index.js"
+    },
+    "./registry": {
+      "types": "./dist/registry/index.d.ts",
+      "default": "./dist/registry/index.js"
+    },
+    "./settings": {
+      "types": "./dist/settings/index.d.ts",
+      "default": "./dist/settings/index.js"
+    },
     "./taut": {
       "types": "./dist/palette/decision/build/function.d.ts",
       "default": "./dist/palette/decision/build/function.js"

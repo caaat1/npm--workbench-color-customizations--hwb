@@ -24,14 +24,20 @@ await test('the committed type matches the registry it is made from', async () =
   assert.equal(isStale, false)
 })
 
-await test('both files are written where the lint records expect them', async () => {
-  const { pathTable, pathType } = await syncRegistryType({ isDryRun: true })
+await test('the files are written where the lint records expect them', async () => {
+  const { pathMeta, pathTable, pathType } = await syncRegistryType({
+    isDryRun: true,
+  })
   const root = path.join(import.meta.dirname, '../../..')
   function readRelative(file: string): string {
     return path.relative(root, file).split(path.sep).join('/')
   }
   assert.deepEqual(
-    { table: readRelative(pathTable), type: readRelative(pathType) },
+    {
+      meta: readRelative(pathMeta),
+      table: readRelative(pathTable),
+      type: readRelative(pathType),
+    },
     registryGenerateTarget
   )
 })

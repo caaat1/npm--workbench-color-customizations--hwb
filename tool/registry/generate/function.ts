@@ -1,11 +1,12 @@
-import type { RegistryEntry } from '../entry/type.ts'
-import type { RegistryGroup } from '../group/type.ts'
-import type { Registry } from '../type.ts'
+import type { RegistryEntry } from '../../../src/registry/entry/type.ts'
+import { registryGroupBase } from '../../../src/registry/group/base/const.ts'
+import type { RegistryGroup } from '../../../src/registry/group/type.ts'
+import type { Registry } from '../../../src/registry/type.ts'
 import { writeTypescriptKey } from '../../../src/typescript/key/write/function.ts'
 
-const groupBase = '(base)'
+import { writeIndent } from './indent/write/function.ts'
+
 const lineWidth = 80
-const indentWidth = 2
 const depthGroup = 1
 const depthMember = 2
 const patternKeywordPrefix = /^(?:class|new)[\d$A-Z_]/v
@@ -109,10 +110,6 @@ function writeDisable({ name }: RegistryEntry, indent: string): string[] {
   return []
 }
 
-function writeIndent(depth: number): string {
-  return ' '.repeat(indentWidth * depth)
-}
-
 function writeMembers(
   entries: readonly RegistryEntry[],
   depth: number
@@ -139,7 +136,7 @@ function writeGroup([group, entries]: RegistryGroup): string[] {
 }
 
 function findBase(registry: Registry): readonly RegistryEntry[] {
-  const base = registry.find(([group]) => group === groupBase)
+  const base = registry.find(([group]) => group === registryGroupBase)
   if (base === undefined) {
     return []
   }
@@ -149,7 +146,7 @@ function findBase(registry: Registry): readonly RegistryEntry[] {
 
 export function generateRegistryType(registry: Registry): string {
   const groups = registry
-    .filter(([group]) => group !== groupBase)
+    .filter(([group]) => group !== registryGroupBase)
     .toSorted(([left], [right]) => left.localeCompare(right, 'en'))
   const blocks = [
     writeMembers(findBase(registry), depthGroup),

@@ -1,7 +1,9 @@
 import { applyEdits, modify } from 'jsonc-parser';
+import { settingsFormat } from "../format/const.js";
 import { settingsKey } from "../key/const.js";
-const formattingOptions = { eol: '\n', insertSpaces: true, tabSize: 2 };
 export function writeSettings({ settings, text, }) {
-    const edits = modify(text, [settingsKey], settings, { formattingOptions });
+    const edits = modify(text, [settingsKey], settings, {
+        formattingOptions: settingsFormat,
+    });
     return applyEdits(text, edits);
 }

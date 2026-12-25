@@ -1,1 +1,1 @@
-export declare const workbenchColorCustomizationsRegistry: Readonly<Record<string, boolean>>;
+export declare const workbenchColorCustomizationsRegistry: ReadonlyMap<string, boolean>;

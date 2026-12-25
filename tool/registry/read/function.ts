@@ -1,6 +1,6 @@
-import type { RegistryEntry } from '../entry/type.ts'
-import type { RegistryGroup } from '../group/type.ts'
-import type { Registry } from '../type.ts'
+import type { RegistryEntry } from '../../../src/registry/entry/type.ts'
+import type { RegistryGroup } from '../../../src/registry/group/type.ts'
+import type { Registry } from '../../../src/registry/type.ts'
 
 type Fields = readonly (readonly [string, unknown])[]
 

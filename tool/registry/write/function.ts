@@ -1,15 +1,15 @@
+import { registryGroupBase } from '../../../src/registry/group/base/const.ts'
 import { compareText } from '../../../src/text/compare/function.ts'
 import type { RegistryMined } from '../mined/type.ts'
 
 type RegistryLeaf = Readonly<Record<string, string | true | undefined>>
 
-const groupBase = '(base)'
 const jsonIndent = 2
 
 function splitId(id: string): readonly [string, string] {
   const dot = id.indexOf('.')
   if (dot === -1) {
-    return [groupBase, id]
+    return [registryGroupBase, id]
   }
   return [id.slice(0, dot), id.slice(dot + 1)]
 }

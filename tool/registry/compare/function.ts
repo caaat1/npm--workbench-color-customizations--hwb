@@ -1,6 +1,6 @@
 import { compareText } from '../../../src/text/compare/function.ts'
-import { writeRegistryId } from '../id/write/function.ts'
-import type { Registry } from '../type.ts'
+import { writeRegistryId } from '../../../src/registry/id/write/function.ts'
+import type { Registry } from '../../../src/registry/type.ts'
 
 import type { RegistryCompare } from './type.ts'
 
