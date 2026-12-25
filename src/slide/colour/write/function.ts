@@ -10,6 +10,13 @@ type SlideColourWriteOptions = {
   readonly id: string
 }
 
+function chooseFlag(text: string, next: string): 'r+' | 'w' {
+  if (Buffer.byteLength(next) === Buffer.byteLength(text)) {
+    return 'r+'
+  }
+  return 'w'
+}
+
 export async function writeSlideColour({
   colour,
   file,
@@ -19,6 +26,6 @@ export async function writeSlideColour({
   readSettings(text)
   const next = writeSettingsColour({ colour, id, text })
   if (next !== text) {
-    await writeSettingsFile({ file, text: next })
+    await writeSettingsFile({ file, flag: chooseFlag(text, next), text: next })
   }
 }
