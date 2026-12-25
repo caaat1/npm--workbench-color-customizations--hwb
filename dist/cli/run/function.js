@@ -1,14 +1,18 @@
-import { mkdir, writeFile } from 'node:fs/promises';
-import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { readCliCommand } from "../command/read/function.js";
 import { runInit } from "../init/function.js";
+import { runSlide } from "../slide/function.js";
 import { palettePath } from "../../palette/path/const.js";
 import { writeSettingsCompareSummary } from "../../settings/compare/summary/write/function.js";
+import { writeSettingsFile } from "../../settings/file/write/function.js";
 import { writeSettings } from "../../settings/write/function.js";
 const paletteDefault = palettePath;
+const slideIdDefault = 'sideBar.background';
+const slidePositionalMax = 2;
 const usage = 'usage: hwb-workbench init|write|check [--palette=<file>]\n' +
-    `  the palette defaults to ${paletteDefault}\n`;
+    '       hwb-workbench slide [<colour id>]\n' +
+    `  the palette defaults to ${paletteDefault}\n` +
+    `  the colour id defaults to ${slideIdDefault}\n`;
 function isDrift({ added, changed, removed }) {
     return added.length + changed.length + removed.length > 0;
 }
@@ -30,12 +34,7 @@ async function runWrite(options) {
             output: `settings.json already matches the palette (${count})\n`,
         };
     }
-    /* eslint-disable-next-line security/detect-non-literal-fs-filename --
-       the developer's own workspace settings, found from its root */
-    await mkdir(path.dirname(file), { recursive: true });
-    /* eslint-disable-next-line security/detect-non-literal-fs-filename --
-       the developer's own workspace settings, found from its root */
-    await writeFile(file, writeSettings({ settings, text }));
+    await writeSettingsFile({ file, text: writeSettings({ settings, text }) });
     const summary = writeSettingsCompareSummary(compare);
     return { code: 0, output: `settings.json written (${count}):\n${summary}` };
 }
@@ -55,7 +54,10 @@ export async function runCli({ argv, cwd }) {
         args: [...argv],
         options: { palette: { default: paletteDefault, type: 'string' } },
     });
-    const [command] = positionals;
+    const [command, id = slideIdDefault] = positionals;
+    if (command === 'slide' && positionals.length <= slidePositionalMax) {
+        return await runSlide({ cwd, id });
+    }
     const isKnown = command === 'check' || command === 'init' || command === 'write';
     if (!isKnown || positionals.length !== 1) {
         return { code: 2, output: usage };
