@@ -105,7 +105,6 @@ code {
 
 button {
   font: inherit;
-  margin-right: 0.5em;
   padding: 0.25em 1em;
 }
 `;

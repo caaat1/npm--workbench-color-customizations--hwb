@@ -59,11 +59,10 @@ ${writeRow({ channel: 'blackness', label: page.blackness })}
 <dl>
 <dt>${page.palette}</dt><dd><code id="palette"></code></dd>
 <dt>${page.hex}</dt><dd><code id="hex"></code></dd>
+<dt>${page.file}</dt>
+<dd id="status" role="status">${page.status.saved}</dd>
 </dl>
-<p>
 <button id="reset" type="button">${page.reset}</button>
-<span id="status" role="status"></span>
-</p>
 <p>${page.note}</p>
 </main>
 </body>

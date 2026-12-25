@@ -14,6 +14,7 @@ export declare const message: {
     };
     readonly page: {
         readonly blackness: "Blackness";
+        readonly file: "settings.json";
         readonly hex: "Hex";
         readonly hue: "Hue";
         readonly note: "Written to settings.json only. If a palette generates that file,\ncopy the palette value into it to keep the colour.";

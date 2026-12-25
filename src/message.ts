@@ -19,6 +19,7 @@ export const message = {
   },
   page: {
     blackness: 'Blackness',
+    file: 'settings.json',
     hex: 'Hex',
     hue: 'Hue',
     note: `Written to settings.json only. If a palette generates that file,
