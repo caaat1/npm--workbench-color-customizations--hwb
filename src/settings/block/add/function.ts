@@ -18,6 +18,7 @@ export function addSettingsBlock({
   return addSettingsProperty({
     key: settingsKey,
     parent,
+    previous: parent.children?.at(-1),
     text,
     value: settings,
   })

@@ -10,6 +10,7 @@ import { writeSettingsProperty } from '../write/function.ts'
 type SettingsPropertyAddOptions = {
   readonly key: string
   readonly parent: SettingsObject
+  readonly previous: TextSpan | undefined
   readonly text: string
   readonly value: unknown
 }
@@ -29,8 +30,7 @@ type SettingsPropertyPlaceOptions = {
 }
 
 const comma = ','
-const commentClose = '*/'
-const commentLine = '//'
+const commentOnLine = /\/\*.*?\*\/|\/\/.*/gv
 const commentOpen = '/*'
 const lineBreak = /\r?\n/v
 
@@ -63,10 +63,8 @@ function findPlace({
   lineEnd,
   text,
 }: SettingsPropertyPlaceOptions): number {
-  const beside = text.slice(after, lineEnd)
-  const isCommentOpen =
-    beside.lastIndexOf(commentOpen) > beside.lastIndexOf(commentClose)
-  if (isCommentOpen && !beside.includes(commentLine)) {
+  const beside = text.slice(after, lineEnd).replaceAll(commentOnLine, '')
+  if (beside.includes(commentOpen)) {
     return after
   }
   return lineEnd
@@ -94,6 +92,11 @@ function addLine({
   return insertText(text, place, `${line}${comma}`)
 }
 
+function readNextStart(parent: SettingsObject, { offset }: TextSpan): number {
+  const next = parent.children?.find((child) => child.offset > offset)
+  return next?.offset ?? readTextSpanEnd(parent)
+}
+
 function addAfter(
   previous: TextSpan,
   { key, parent, text, value }: SettingsPropertyAddOptions
@@ -104,19 +107,39 @@ function addAfter(
   const end = readTextSpanEnd(previous)
   const after = skipComma(text, end)
   const lineEnd = after + text.slice(after).search(lineBreak)
-  if (lineEnd < after || lineEnd >= readTextSpanEnd(parent)) {
+  if (lineEnd < after || lineEnd >= readNextStart(parent, previous)) {
     return insertText(text, end, `, ${property}`)
   }
   const line = `${layout.eol}${indent}${property}`
   return addLine({ after, end, line, lineEnd, text })
 }
 
+function addFirst(
+  { offset }: TextSpan,
+  { key, parent, text, value }: SettingsPropertyAddOptions
+): string {
+  const layout = readSettingsLayout(text)
+  const indent = readTextIndent(text, offset)
+  const property = writeSettingsProperty({ indent, key, layout, value })
+  const after = parent.offset + 1
+  const lineEnd = after + text.slice(after).search(lineBreak)
+  if (lineEnd < after || lineEnd >= offset) {
+    return insertText(text, offset, `${property}, `)
+  }
+  const place = findPlace({ after, lineEnd, text })
+  return insertText(text, place, `${layout.eol}${indent}${property}${comma}`)
+}
+
 export function addSettingsProperty(
   options: SettingsPropertyAddOptions
 ): string {
-  const previous = options.parent.children?.at(-1)
-  if (previous === undefined) {
+  const first = options.parent.children?.at(0)
+  if (first === undefined) {
     return addToEmpty(options)
+  }
+  const { previous } = options
+  if (previous === undefined) {
+    return addFirst(first, options)
   }
   return addAfter(previous, options)
 }

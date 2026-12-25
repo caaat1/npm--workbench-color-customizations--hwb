@@ -99,7 +99,8 @@ import { writeSettingsColour } from '@fibber/hwb-workbench/settings'
 - `/settings` works on the text of a `settings.json`: `readSettings`,
   `compareSettings`, `writeSettings` for the whole colour block, and
   `writeSettingsColour({ colour, id, text })` for one colour, keeping the
-  comments inside the block, each beside its own colour. It takes any ID,
+  comments inside the block, each beside its own colour. A new colour
+  goes to its alphabetical place. It takes any ID,
   known to VS Code or not. Both writers throw on a `settings.json` that
   does not parse.
 - `/palette`: `palettePath`, where a workspace keeps its palette. Where
