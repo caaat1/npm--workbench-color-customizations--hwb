@@ -1,9 +1,13 @@
-import { type Node, findNodeAtLocation, parseTree } from 'jsonc-parser'
+import {
+  type Node as JsonNode,
+  findNodeAtLocation,
+  parseTree,
+} from 'jsonc-parser'
 
 export function findSettingsNode(
   text: string,
   path: readonly string[]
-): Node | undefined {
+): JsonNode | undefined {
   const root = parseTree(text)
   if (root === undefined) {
     return undefined

@@ -63,6 +63,24 @@ which gives the same hex.
 `workbench.colorCustomizations` value changes; every comment and other
 setting in `settings.json` stays as it was.
 
+## Trying a colour with sliders
+
+```sh
+npx hwb-workbench slide                       # sideBar.background
+npx hwb-workbench slide statusBar.background  # any other colour ID
+```
+
+The command serves a page on this computer only and prints its address;
+open it in a browser, VS Code's own included. Its sliders set the colour's
+hue, whiteness and blackness, and `settings.json` follows, so the window
+shows the colour while you move. The page gives the hex and the `new Hwb(…)`
+to copy, and Reset brings back the colour from when the command started.
+Ctrl+C stops it.
+
+It is a preview: the palette stays as it was, so `check` reports the colour
+as changed until you copy the value into the palette, or `write` puts the
+palette's colour back. The colour must already be set in `settings.json`.
+
 ## Building on the package
 
 An editor or another tool can use the parts below the palette:
