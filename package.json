@@ -82,10 +82,10 @@
     "url": "git+https://github.com/caaat1/npm--workbench-color-customizations--hwb.git"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build:dist": "tsc -p tsconfig.build.json",
+    "dependencies": "husky",
     "generate": "node tool/registry/sync/script.ts",
     "lint": "eslint --flag unstable_native_nodejs_ts_config .",
-    "prepare": "husky",
     "refresh": "node tool/registry/refresh/script.ts",
     "test": "node --test --test-timeout=60000 \"src/**/*.test.ts\" \"tool/**/*.test.ts\"",
     "type-check": "tsc -p tsconfig.json"
