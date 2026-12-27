@@ -18,11 +18,11 @@ This skill lives in that repo's `skill/` folder, so the skill and the API
 change in the same commit. When they disagree, the package's source and
 `README.md` win; fix the skill.
 
-**vsc-palette or this skill.** A project whose palette is vsc-palette's
-JSON token file (`.vscode/settings/workbench.colorCustomizations.hwb.jsonc`,
-jade and indi for now) stays with vsc-palette. Use this skill where the
-TypeScript palette or the package is present, and to move a project from
-tokens or plain hex to it when the user asks.
+**Projects still on vsc-palette.** This skill supersedes vsc-palette, whose
+repo is archived. A project whose palette is its JSON token file
+(`.vscode/settings/workbench.colorCustomizations.hwb.jsonc`, the older
+looms) moves to the package first: when its colours should change, offer
+the move, and make it once the user agrees.
 
 ## The API in brief
 
