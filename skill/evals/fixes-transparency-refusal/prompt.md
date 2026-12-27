@@ -5,7 +5,7 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-i added a selection highlight colour to the palette and now npx hwb-workbench check just fails with this:
+i added a selection highlight colour to the palette and now npx workbench-color-customizations-hwb check just fails with this:
 
 ```text
 the colour customizations have 1 problem:

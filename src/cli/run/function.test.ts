@@ -112,7 +112,11 @@ await test('a command other than init, write or check shows the usage', async ()
   )
   for (const run of runs) {
     assert.equal(run.code, 2)
-    assert.ok(run.output.startsWith('usage: hwb-workbench init|write|check'))
+    assert.ok(
+      run.output.startsWith(
+        'usage: workbench-color-customizations-hwb init|write|check'
+      )
+    )
   }
 })
 

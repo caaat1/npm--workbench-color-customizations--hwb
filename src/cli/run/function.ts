@@ -27,8 +27,9 @@ const paletteDefault = palettePath
 const slideIdDefault = 'sideBar.background'
 const slidePositionalMax = 2
 const usage =
-  'usage: hwb-workbench init|write|check [--palette=<file>]\n' +
-  '       hwb-workbench slide [<colour id>]\n' +
+  'usage: workbench-color-customizations-hwb init|write|check ' +
+  '[--palette=<file>]\n' +
+  '       workbench-color-customizations-hwb slide [<colour id>]\n' +
   `  the palette defaults to ${paletteDefault}\n` +
   `  the colour id defaults to ${slideIdDefault}\n`
 

@@ -1,1 +1,1 @@
-export const paletteSpecifier = '@fibber/hwb-workbench'
+export const paletteSpecifier = '@fibber/workbench-color-customizations-hwb'

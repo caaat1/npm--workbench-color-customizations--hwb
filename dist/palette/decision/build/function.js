@@ -32,8 +32,8 @@ export function buildPaletteDecision({ files = [`**/${palettePath}`], } = {}) {
             kind: 'relaxation',
             lesson: 'a module whose job is one value built at load is that side effect',
             reason: 'a palette module builds its colours and the one export ' +
-                'hwb-workbench reads when it is imported; there is no later moment ' +
-                'to build them in',
+                'workbench-color-customizations-hwb reads when it is imported; ' +
+                'there is no later moment to build them in',
             rule: 'unicorn/no-top-level-side-effects',
         },
         {
@@ -43,9 +43,9 @@ export function buildPaletteDecision({ files = [`**/${palettePath}`], } = {}) {
             kind: 'relaxation',
             lesson: 'a dependency rule asks who will run the file; for a palette, that ' +
                 'is the developer',
-            reason: 'only the developer’s hwb-workbench command loads the palette, ' +
-                'where the project is developed, so the package is a ' +
-                'devDependency and is installed there',
+            reason: 'only the developer’s workbench-color-customizations-hwb ' +
+                'command loads the palette, where the project is developed, so the ' +
+                'package is a devDependency and is installed there',
             rule: ruleExtraneous,
         },
     ];
