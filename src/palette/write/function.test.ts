@@ -25,12 +25,12 @@ await test('settings become a sorted palette module, alpha kept', () => {
       ['checkbox.disabled.background', '#fff'],
       ['editorGroupHeader.border', '#1f2813ff'],
     ]),
-    specifier: '@fibber/hwb-workbench',
+    specifier: '@fibber/workbench-color-customizations-hwb',
   })
   assert.equal(
     text,
     [
-      "import { Hwb, WorkbenchColorCustomizations } from '@fibber/hwb-workbench'",
+      "import { Hwb, WorkbenchColorCustomizations } from '@fibber/workbench-color-customizations-hwb'",
       '',
       'export const colorCustomizations = new WorkbenchColorCustomizations({',
       '  chat: {',

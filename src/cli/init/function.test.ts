@@ -31,7 +31,7 @@ await test('init writes the palette from the colours in settings.json', async ()
   const text = await readFile(path.join(cwd, palettePath), 'utf8')
   assert.ok(
     text.startsWith(
-      "import { Hwb, WorkbenchColorCustomizations } from '@fibber/hwb-workbench'"
+      "import { Hwb, WorkbenchColorCustomizations } from '@fibber/workbench-color-customizations-hwb'"
     )
   )
   assert.ok(text.includes('    background: new Hwb(84.4, 9.41, 80),\n'))

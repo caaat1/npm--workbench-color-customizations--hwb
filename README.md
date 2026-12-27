@@ -1,12 +1,17 @@
-# hwb-workbench
+# workbench-color-customizations-hwb
 
 A typed source of truth for a VS Code workspace's
 `workbench.colorCustomizations`: the palette is a TypeScript module, its
 colours `Hwb` values checked when they are made, its keys checked against
 VS Code's colour registry, and `settings.json` is written from it.
 
+Until 0.4.0 the package and its command were called `hwb-workbench`.
+
 ```ts
-import { Hwb, WorkbenchColorCustomizations } from '@fibber/hwb-workbench'
+import {
+  Hwb,
+  WorkbenchColorCustomizations,
+} from '@fibber/workbench-color-customizations-hwb'
 
 export const colorCustomizations = new WorkbenchColorCustomizations({
   chat: {
@@ -50,9 +55,9 @@ Put the palette at `.vscode/settings/workbench.colorCustomizations.ts`,
 exporting it as `colorCustomizations`, then run in the workspace root:
 
 ```sh
-npx hwb-workbench init    # write the palette from settings.json's colours
-npx hwb-workbench write   # rewrite the colour block of .vscode/settings.json
-npx hwb-workbench check   # exit 1, listing the IDs, when the two differ
+npx workbench-color-customizations-hwb init    # write the palette from settings.json's colours
+npx workbench-color-customizations-hwb write   # rewrite the colour block of .vscode/settings.json
+npx workbench-color-customizations-hwb check   # exit 1, listing the IDs, when the two differ
 ```
 
 `init` never overwrites a palette; read back from hex, a colour's hue can
@@ -66,8 +71,8 @@ setting in `settings.json` stays as it was.
 ## Trying a colour with sliders
 
 ```sh
-npx hwb-workbench slide                       # sideBar.background
-npx hwb-workbench slide statusBar.background  # any other colour ID
+npx workbench-color-customizations-hwb slide                       # sideBar.background
+npx workbench-color-customizations-hwb slide statusBar.background  # any other colour ID
 ```
 
 The command serves a page on this computer only and prints its address;
@@ -86,10 +91,13 @@ palette's colour back. The colour must already be set in `settings.json`.
 An editor or another tool can use the parts below the palette:
 
 ```ts
-import { expandHex } from '@fibber/hwb-workbench/hex'
-import { palettePath } from '@fibber/hwb-workbench/palette'
-import { registry, registryMeta } from '@fibber/hwb-workbench/registry'
-import { writeSettingsColour } from '@fibber/hwb-workbench/settings'
+import { expandHex } from '@fibber/workbench-color-customizations-hwb/hex'
+import { palettePath } from '@fibber/workbench-color-customizations-hwb/palette'
+import {
+  registry,
+  registryMeta,
+} from '@fibber/workbench-color-customizations-hwb/registry'
+import { writeSettingsColour } from '@fibber/workbench-color-customizations-hwb/settings'
 ```
 
 - `/registry`: `registry` lists VS Code's colours by group, each with its
@@ -120,7 +128,7 @@ module builds its one value at load) and a devDependency imported (only
 the developer's command loads it). The package carries their records:
 
 ```ts
-import { buildPaletteDecision } from '@fibber/hwb-workbench/taut'
+import { buildPaletteDecision } from '@fibber/workbench-color-customizations-hwb/taut'
 
 const taut: Project = buildProject({
   decision: [...buildPaletteDecision()],
@@ -136,7 +144,7 @@ taut is an optional peer: projects linted otherwise never load this entry.
 `skill/` holds a Claude Code skill that drives the package from
 conversation (retint, set up, move from vsc-palette's JSON tokens, mend a
 refused colour), kept beside the API so both change in one commit. Link
-it into `~/.claude/skills/hwb-workbench`. Its test cases are in
+it into `~/.claude/skills/workbench-color-customizations-hwb`. Its test cases are in
 `skill/evals/`, in the layout `claude plugin eval` reads.
 
 ## License

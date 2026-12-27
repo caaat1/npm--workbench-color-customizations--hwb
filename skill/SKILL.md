@@ -1,21 +1,23 @@
 ---
-name: hwb-workbench
-description: Change, retint or set up a VS Code project's colour identity (workbench.colorCustomizations) when the palette is a typed TypeScript module built with Konstantin's package @fibber/hwb-workbench (new WorkbenchColorCustomizations({ … new Hwb(…) }), written to settings.json by `npx hwb-workbench write`). Use whenever such a project's window, title bar, status bar or tab colours should change (warmer, darker, muted, another hue, match another project), when `hwb-workbench check` reports drift or the palette refuses a colour, or when a project should move from vsc-palette's JSON token file or hand-written hex to hwb-workbench, even if the request only says "make it greener" or names the project.
+name: workbench-color-customizations-hwb
+description: Change, retint or set up a VS Code project's colour identity (workbench.colorCustomizations) when the palette is a typed TypeScript module built with Konstantin's package @fibber/workbench-color-customizations-hwb (new WorkbenchColorCustomizations({ … new Hwb(…) }), written to settings.json by `npx workbench-color-customizations-hwb write`). Use whenever such a project's window, title bar, status bar or tab colours should change (warmer, darker, muted, another hue, match another project), when `workbench-color-customizations-hwb check` reports drift or the palette refuses a colour, or when a project should move from vsc-palette's JSON token file or hand-written hex to workbench-color-customizations-hwb, even if the request only says "make it greener" or names the project.
 ---
 
-# hwb-workbench
+# workbench-color-customizations-hwb
 
 The palette of a VS Code workspace lives in a TypeScript module, by default
 `.vscode/settings/workbench.colorCustomizations.ts`, exporting
-`colorCustomizations`. `npx hwb-workbench write` projects it into the
+`colorCustomizations`. `npx workbench-color-customizations-hwb write` projects it into the
 `workbench.colorCustomizations` block of `.vscode/settings.json`, so that
 block is generated: change the palette, never the hex.
 
-The package is **`@fibber/hwb-workbench`**: local folder
-`creative/coding/hwb-workbench/`, repo
+The package is **`@fibber/workbench-color-customizations-hwb`**: local folder
+`creative/coding/workbench-color-customizations-hwb/`, repo
 `caaat1/npm--workbench-color-customizations--hwb` (public).
 This skill lives in that repo's `skill/` folder, so the skill and the API
-change in the same commit. When they disagree, the package's source and
+change in the same commit. Until 0.4.0 the package, its command and this
+skill were called `hwb-workbench`: a project that still says so moves to the
+new name with its next upgrade. When they disagree, the package's source and
 `README.md` win; fix the skill.
 
 **Projects still on vsc-palette.** This skill supersedes vsc-palette, whose
@@ -27,7 +29,10 @@ the move, and make it once the user agrees.
 ## The API in brief
 
 ```ts
-import { Hwb, WorkbenchColorCustomizations } from '@fibber/hwb-workbench'
+import {
+  Hwb,
+  WorkbenchColorCustomizations,
+} from '@fibber/workbench-color-customizations-hwb'
 
 const base = new Hwb(85, 19.61, 56.86) // hue, whiteness, blackness: CSS order
 
@@ -93,7 +98,7 @@ a byte apart may be one intent or two.
      are exact, while hex read back from settings.json drifts by a tenth
      of a degree in hue (85 comes back as 85.7). Copy the values into
      `new Hwb(…)` calls, keeping the token file's grouping.
-   - Otherwise `npx hwb-workbench init`.
+   - Otherwise `npx workbench-color-customizations-hwb init`.
      Then reshape into bases if the user wants that (they usually do).
 3. Add the palette file to the project's `tsconfig` `include`, so the
    typed lint sees it, and give the export its type
@@ -103,9 +108,9 @@ a byte apart may be one intent or two.
    effects, a devDependency imported); the package carries their
    records: in the project's `eslint.config.ts`,
    `decision: [...buildPaletteDecision()]` from
-   `@fibber/hwb-workbench/taut` (`{ files }` for a palette elsewhere).
+   `@fibber/workbench-color-customizations-hwb/taut` (`{ files }` for a palette elsewhere).
    Then run the project's lint and `taut-check`.
-4. `npx hwb-workbench check`: it should report no change. A change here
+4. `npx workbench-color-customizations-hwb check`: it should report no change. A change here
    means a value was copied wrong; fix the palette, not settings.json.
 5. Ask before retiring what the palette replaces: the token file, its
    `// Projected from …` comment in settings.json, vsc-palette notes in the
@@ -122,7 +127,7 @@ a byte apart may be one intent or two.
    two things, or which neighbouring projects' hues the new one should
    stand apart from.
 2. Edit the bases (or the one colour named), not the derived lines.
-3. `npx hwb-workbench write`, then `check`, and report the IDs it changed.
+3. `npx workbench-color-customizations-hwb write`, then `check`, and report the IDs it changed.
 4. Alpha only changes when the user asks.
 
 ## When check or the palette complains

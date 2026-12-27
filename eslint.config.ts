@@ -190,7 +190,7 @@ const config: Linter.Config[] = [
   { ignores: ['dist/', 'skill/evals/*/files/'] },
   ...taut.config,
   {
-    name: 'hwb-workbench/bin',
+    name: 'workbench-color-customizations-hwb/bin',
     settings: {
       [pluginNNamespace]: {
         convertPath: [
