@@ -7,27 +7,27 @@ import { readSettingsLayout } from '../../layout/read/function.ts'
 import type { SettingsObject } from '../../object/type.ts'
 import { writeSettingsProperty } from '../write/function.ts'
 
-type SettingsPropertyAddOptions = {
-  readonly key: string
-  readonly parent: SettingsObject
-  readonly previous: TextSpan | undefined
-  readonly text: string
-  readonly value: unknown
-}
+type SettingsPropertyAddOptions = Readonly<{
+  key: string
+  parent: SettingsObject
+  previous: TextSpan | undefined
+  text: string
+  value: unknown
+}>
 
-type SettingsPropertyLineOptions = {
-  readonly after: number
-  readonly end: number
-  readonly line: string
-  readonly lineEnd: number
-  readonly text: string
-}
+type SettingsPropertyLineOptions = Readonly<{
+  after: number
+  end: number
+  line: string
+  lineEnd: number
+  text: string
+}>
 
-type SettingsPropertyPlaceOptions = {
-  readonly after: number
-  readonly lineEnd: number
-  readonly text: string
-}
+type SettingsPropertyPlaceOptions = Readonly<{
+  after: number
+  lineEnd: number
+  text: string
+}>
 
 const comma = ','
 const commentOnLine = /\/\*.*?\*\/|\/\/.*/gv

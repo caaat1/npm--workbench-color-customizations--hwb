@@ -7,22 +7,22 @@ import { generateRegistryTable } from '../generate/table/function.ts'
 import { readRegistryMeta } from '../meta/read/function.ts'
 import { readRegistry } from '../read/function.ts'
 
-type RegistrySyncOptions = {
-  readonly isDryRun: boolean
-}
+type RegistrySyncOptions = Readonly<{
+  isDryRun: boolean
+}>
 
-type RegistrySyncResult = {
-  readonly isStale: boolean
-  readonly pathMeta: string
-  readonly pathTable: string
-  readonly pathType: string
-}
+type RegistrySyncResult = Readonly<{
+  isStale: boolean
+  pathMeta: string
+  pathTable: string
+  pathType: string
+}>
 
-type RegistryText = {
-  readonly meta: string
-  readonly table: string
-  readonly type: string
-}
+type RegistryText = Readonly<{
+  meta: string
+  table: string
+  type: string
+}>
 
 async function generateText(): Promise<RegistryText> {
   const pathData = path.join(import.meta.dirname, '../../../registry/data.json')

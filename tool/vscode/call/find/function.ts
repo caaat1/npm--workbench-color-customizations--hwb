@@ -1,7 +1,7 @@
-type CallFindOptions = {
-  readonly name: string
-  readonly text: string
-}
+type CallFindOptions = Readonly<{
+  name: string
+  text: string
+}>
 
 const patternIdentifierPart = /[\w$.]/v
 const definitionPrefix = 'function '

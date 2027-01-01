@@ -4,11 +4,11 @@ import { readSettingsFile } from '../../../settings/file/read/function.ts'
 import { writeSettingsFile } from '../../../settings/file/write/function.ts'
 import { readSettings } from '../../../settings/read/function.ts'
 
-type SlideColourWriteOptions = {
-  readonly colour: Hwb
-  readonly file: string
-  readonly id: string
-}
+type SlideColourWriteOptions = Readonly<{
+  colour: Hwb
+  file: string
+  id: string
+}>
 
 function chooseFlag(text: string, next: string): 'r+' | 'w' {
   if (Buffer.byteLength(next) === Buffer.byteLength(text)) {

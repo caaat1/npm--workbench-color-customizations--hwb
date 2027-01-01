@@ -1,5 +1,5 @@
-export type SlideServerReply = {
-  readonly body: string
-  readonly code: number
-  readonly type: string
-}
+export type SlideServerReply = Readonly<{
+  body: string
+  code: number
+  type: string
+}>

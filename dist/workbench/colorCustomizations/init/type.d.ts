@@ -1,602 +1,602 @@
 import type { Hwb } from '../../../hwb/class.ts';
-export type WorkbenchColorCustomizationsInit = {
+export type WorkbenchColorCustomizationsInit = Readonly<{
     /**
      * An extra border around active elements to separate them from others for
      * greater contrast.
      */
-    readonly contrastActiveBorder?: Hwb;
+    contrastActiveBorder?: Hwb;
     /**
      * An extra border around elements to separate them from others for greater
      * contrast.
      */
-    readonly contrastBorder?: Hwb;
+    contrastBorder?: Hwb;
     /**
      * Foreground color for description text providing additional information, for
      * example for a label.
      */
-    readonly descriptionForeground?: Hwb;
+    descriptionForeground?: Hwb;
     /**
      * Overall foreground for disabled elements. This color is only used if not
      * overridden by a component.
      */
-    readonly disabledForeground?: Hwb;
+    disabledForeground?: Hwb;
     /**
      * Overall foreground color for error messages. This color is only used if not
      * overridden by a component.
      */
-    readonly errorForeground?: Hwb;
+    errorForeground?: Hwb;
     /**
      * Overall border color for focused elements. This color is only used if not
      * overridden by a component.
      */
-    readonly focusBorder?: Hwb;
+    focusBorder?: Hwb;
     /**
      * Overall foreground color. This color is only used if not overridden by a
      * component.
      */
-    readonly foreground?: Hwb;
+    foreground?: Hwb;
     /**
      * Highest-contrast foreground color, intended for text or icons that need
      * maximum legibility across various backgrounds. This color is only used if
      * not overridden by a component.
      */
-    readonly strongForeground?: Hwb;
-    readonly actionBar?: {
+    strongForeground?: Hwb;
+    actionBar?: Readonly<{
         /**
          * Background color for toggled action items in action bar.
          */
-        readonly toggledBackground?: Hwb;
-    };
-    readonly activeSessionView?: {
+        toggledBackground?: Hwb;
+    }>;
+    activeSessionView?: Readonly<{
         /**
          * Background color of an active session view in the agent sessions window.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Foreground color of an active session view in the agent sessions window.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly activityBar?: {
+        foreground?: Hwb;
+    }>;
+    activityBar?: Readonly<{
         /**
          * Activity bar background color for the active item. The activity bar is
          * showing on the far left or right and allows to switch between views of
          * the side bar.
          */
-        readonly activeBackground?: Hwb;
+        activeBackground?: Hwb;
         /**
          * Activity bar border color for the active item. The activity bar is
          * showing on the far left or right and allows to switch between views of
          * the side bar.
          */
-        readonly activeBorder?: Hwb;
+        activeBorder?: Hwb;
         /**
          * Activity bar focus border color for the active item. The activity bar is
          * showing on the far left or right and allows to switch between views of
          * the side bar.
          */
-        readonly activeFocusBorder?: Hwb;
+        activeFocusBorder?: Hwb;
         /**
          * Activity bar background color. The activity bar is showing on the far
          * left or right and allows to switch between views of the side bar.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Activity bar border color separating to the side bar. The activity bar is
          * showing on the far left or right and allows to switch between views of
          * the side bar.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Drag and drop feedback color for the activity bar items. The activity bar
          * is showing on the far left or right and allows to switch between views of
          * the side bar.
          */
-        readonly dropBorder?: Hwb;
+        dropBorder?: Hwb;
         /**
          * Activity bar item foreground color when it is active. The activity bar is
          * showing on the far left or right and allows to switch between views of
          * the side bar.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * Activity bar item foreground color when it is inactive. The activity bar
          * is showing on the far left or right and allows to switch between views of
          * the side bar.
          */
-        readonly inactiveForeground?: Hwb;
-    };
-    readonly activityBarBadge?: {
+        inactiveForeground?: Hwb;
+    }>;
+    activityBarBadge?: Readonly<{
         /**
          * Activity notification badge background color. The activity bar is showing
          * on the far left or right and allows to switch between views of the side
          * bar.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Activity notification badge foreground color. The activity bar is showing
          * on the far left or right and allows to switch between views of the side
          * bar.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly activityBarTop?: {
+        foreground?: Hwb;
+    }>;
+    activityBarTop?: Readonly<{
         /**
          * Background color for the active item in the Activity bar when it is on
          * top / bottom. The activity allows to switch between views of the side
          * bar.
          */
-        readonly activeBackground?: Hwb;
+        activeBackground?: Hwb;
         /**
          * Focus border color for the active item in the Activity bar when it is on
          * top / bottom. The activity allows to switch between views of the side
          * bar.
          */
-        readonly activeBorder?: Hwb;
+        activeBorder?: Hwb;
         /**
          * Background color of the activity bar when set to top / bottom.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Drag and drop feedback color for the items in the Activity bar when it is
          * on top / bottom. The activity allows to switch between views of the side
          * bar.
          */
-        readonly dropBorder?: Hwb;
+        dropBorder?: Hwb;
         /**
          * Active foreground color of the item in the Activity bar when it is on top
          * / bottom. The activity allows to switch between views of the side bar.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * Inactive foreground color of the item in the Activity bar when it is on
          * top / bottom. The activity allows to switch between views of the side
          * bar.
          */
-        readonly inactiveForeground?: Hwb;
-    };
-    readonly activityErrorBadge?: {
+        inactiveForeground?: Hwb;
+    }>;
+    activityErrorBadge?: Readonly<{
         /**
          * Background color of the error activity badge.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Foreground color of the error activity badge.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly activityWarningBadge?: {
+        foreground?: Hwb;
+    }>;
+    activityWarningBadge?: Readonly<{
         /**
          * Background color of the warning activity badge.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Foreground color of the warning activity badge.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly agentFeedbackEditorWidget?: {
+        foreground?: Hwb;
+    }>;
+    agentFeedbackEditorWidget?: Readonly<{
         /**
          * Background color of the agent feedback widget shown in the editor.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color of the agent feedback widget shown in the editor.
          */
-        readonly border?: Hwb;
-    };
-    readonly agentFeedbackInputWidget?: {
+        border?: Hwb;
+    }>;
+    agentFeedbackInputWidget?: Readonly<{
         /**
          * Border color of the agent feedback input widget shown in the editor.
          */
-        readonly border?: Hwb;
-    };
-    readonly agents?: {
+        border?: Hwb;
+    }>;
+    agents?: Readonly<{
         /**
          * Background color of the agent sessions window shell and gradient base.
          */
-        readonly background?: Hwb;
-    };
-    readonly agentsActivityBar?: {
+        background?: Hwb;
+    }>;
+    agentsActivityBar?: Readonly<{
         /**
          * Background color of the docked Session Activity Bar in the Agents window.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color of the docked Session Activity Bar in the Agents window.
          */
-        readonly border?: Hwb;
-    };
-    readonly agentsBadge?: {
+        border?: Hwb;
+    }>;
+    agentsBadge?: Readonly<{
         /**
          * Background color of badges in the agent sessions window.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Foreground color of badges in the agent sessions window.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly agentsBottomPanel?: {
+        foreground?: Hwb;
+    }>;
+    agentsBottomPanel?: Readonly<{
         /**
          * Border color of the bottom panel in the agent sessions window.
          */
-        readonly border?: Hwb;
-    };
-    readonly agentsCard?: {
+        border?: Hwb;
+    }>;
+    agentsCard?: Readonly<{
         /**
          * Border color of the floating content card (sessions grid and custom view
          * grid) in the agent sessions window.
          */
-        readonly border?: Hwb;
-    };
-    readonly agentsChatInput?: {
+        border?: Hwb;
+    }>;
+    agentsChatInput?: Readonly<{
         /**
          * Background color of the chat input field in the agent sessions window.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color of the chat input field in the agent sessions window.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Border color of the chat input field when focused in the agent sessions
          * window.
          */
-        readonly focusBorder?: Hwb;
+        focusBorder?: Hwb;
         /**
          * Foreground color of the chat input field in the agent sessions window.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * Placeholder text color in the chat input field in the agent sessions
          * window.
          */
-        readonly placeholderForeground?: Hwb;
-    };
-    readonly agentsCIBanner?: {
+        placeholderForeground?: Hwb;
+    }>;
+    agentsCIBanner?: Readonly<{
         /**
          * Border color of the banner shown above the chat input when a pull request
          * has failing checks. Its background is a tint of this color.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Background color of the primary action, such as Fix Checks, in the banner
          * shown when a pull request has failing checks.
          */
-        readonly buttonBackground?: Hwb;
+        buttonBackground?: Hwb;
         /**
          * Foreground color of the primary action, such as Fix Checks, in the banner
          * shown when a pull request has failing checks.
          */
-        readonly buttonForeground?: Hwb;
+        buttonForeground?: Hwb;
         /**
          * Background color of the primary action, such as Fix Checks, when hovered
          * in the banner shown when a pull request has failing checks.
          */
-        readonly buttonHoverBackground?: Hwb;
+        buttonHoverBackground?: Hwb;
         /**
          * Icon color of the banner shown above the chat input when a pull request
          * has failing checks.
          */
-        readonly iconForeground?: Hwb;
-    };
-    readonly agentsDetail?: {
+        iconForeground?: Hwb;
+    }>;
+    agentsDetail?: Readonly<{
         /**
          * Background color of the docked details pane in the agent sessions window.
          */
-        readonly background?: Hwb;
-    };
-    readonly agentSessionNeedsInput?: {
+        background?: Hwb;
+    }>;
+    agentSessionNeedsInput?: Readonly<{
         /**
          * Foreground color of agent session indicators that need input, including
          * row markers in high contrast themes.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly agentSessionReadIndicator?: {
+        foreground?: Hwb;
+    }>;
+    agentSessionReadIndicator?: Readonly<{
         /**
          * Foreground color for the read indicator in an agent session.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly agentSessionSelectedBadge?: {
+        foreground?: Hwb;
+    }>;
+    agentSessionSelectedBadge?: Readonly<{
         /**
          * Border color for the badges in selected agent session items.
          */
-        readonly border?: Hwb;
-    };
-    readonly agentSessionSelectedUnfocusedBadge?: {
+        border?: Hwb;
+    }>;
+    agentSessionSelectedUnfocusedBadge?: Readonly<{
         /**
          * Border color for the badges in selected agent session items when the view
          * is unfocused.
          */
-        readonly border?: Hwb;
-    };
-    readonly agentsGradient?: {
+        border?: Hwb;
+    }>;
+    agentsGradient?: Readonly<{
         /**
          * Tint color used in the background gradient of the agent sessions window
          * shell.
          */
-        readonly tintColor?: Hwb;
-    };
-    readonly agentsNewSessionButton?: {
+        tintColor?: Hwb;
+    }>;
+    agentsNewSessionButton?: Readonly<{
         /**
          * Background color of the New Session button in the agent sessions sidebar.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color of the New Session button in the agent sessions sidebar.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Foreground color of the New Session button in the agent sessions sidebar.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * Background color of the New Session button when hovered in the agent
          * sessions sidebar.
          */
-        readonly hoverBackground?: Hwb;
-    };
-    readonly agentsPanel?: {
+        hoverBackground?: Hwb;
+    }>;
+    agentsPanel?: Readonly<{
         /**
          * Background color of the card panels (chat, files, terminal) in the agent
          * sessions window.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color of the card panels (chat, files, terminal) in the agent
          * sessions window.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Foreground color of the card panels (chat, files, terminal) in the agent
          * sessions window.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly agentStatusIndicator?: {
+        foreground?: Hwb;
+    }>;
+    agentStatusIndicator?: Readonly<{
         /**
          * Background color of the agent status indicator in the titlebar.
          */
-        readonly background?: Hwb;
-    };
-    readonly agentsUnreadBadge?: {
+        background?: Hwb;
+    }>;
+    agentsUnreadBadge?: Readonly<{
         /**
          * Background color of the unread sessions count badge on the sidebar
          * toggle.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Foreground color of the unread sessions count badge on the sidebar
          * toggle.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly agentsUpdateButton?: {
+        foreground?: Hwb;
+    }>;
+    agentsUpdateButton?: Readonly<{
         /**
          * Background color of the update button when download is complete in the
          * agent sessions window.
          */
-        readonly downloadedBackground?: Hwb;
+        downloadedBackground?: Hwb;
         /**
          * Background color of the update button to show download progress in the
          * agent sessions window.
          */
-        readonly downloadingBackground?: Hwb;
-    };
-    readonly agentsVoice?: {
+        downloadingBackground?: Hwb;
+    }>;
+    agentsVoice?: Readonly<{
         /**
          * Background color for the speaking voice state row highlight.
          */
-        readonly speakingBackground?: Hwb;
+        speakingBackground?: Hwb;
         /**
          * Color for the speaking/active voice state indicator.
          */
-        readonly speakingForeground?: Hwb;
-    };
-    readonly agentsWindowGraphic?: {
+        speakingForeground?: Hwb;
+    }>;
+    agentsWindowGraphic?: Readonly<{
         /**
          * Orange used for a project and for code in the graphic that explains the
          * Agents window on the Welcome page.
          */
-        readonly orange?: Hwb;
-    };
-    readonly badge?: {
+        orange?: Hwb;
+    }>;
+    badge?: Readonly<{
         /**
          * Badge background color. Badges are small information labels, e.g. for
          * search results count.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Badge foreground color. Badges are small information labels, e.g. for
          * search results count.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly banner?: {
+        foreground?: Hwb;
+    }>;
+    banner?: Readonly<{
         /**
          * Banner background color. The banner is shown under the title bar of the
          * window.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Banner foreground color. The banner is shown under the title bar of the
          * window.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * Banner icon color. The banner is shown under the title bar of the window.
          */
-        readonly iconForeground?: Hwb;
-    };
-    readonly breadcrumb?: {
+        iconForeground?: Hwb;
+    }>;
+    breadcrumb?: Readonly<{
         /**
          * Color of selected breadcrumb items.
          */
-        readonly activeSelectionForeground?: Hwb;
+        activeSelectionForeground?: Hwb;
         /**
          * Background color of breadcrumb items.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Color of focused breadcrumb items.
          */
-        readonly focusForeground?: Hwb;
+        focusForeground?: Hwb;
         /**
          * Color of focused breadcrumb items.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly breadcrumbPicker?: {
+        foreground?: Hwb;
+    }>;
+    breadcrumbPicker?: Readonly<{
         /**
          * Background color of breadcrumb item picker.
          */
-        readonly background?: Hwb;
-    };
-    readonly browser?: {
+        background?: Hwb;
+    }>;
+    browser?: Readonly<{
         /**
          * Border color for integrated browser pages.
          */
-        readonly border?: Hwb;
-    };
-    readonly button?: {
+        border?: Hwb;
+    }>;
+    button?: Readonly<{
         /**
          * Button background color.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Button border color.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Button foreground color.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * Button background color when hovering.
          */
-        readonly hoverBackground?: Hwb;
+        hoverBackground?: Hwb;
         /**
          * Secondary button background color.
          */
-        readonly secondaryBackground?: Hwb;
+        secondaryBackground?: Hwb;
         /**
          * Secondary button border color.
          */
-        readonly secondaryBorder?: Hwb;
+        secondaryBorder?: Hwb;
         /**
          * Secondary button foreground color.
          */
-        readonly secondaryForeground?: Hwb;
+        secondaryForeground?: Hwb;
         /**
          * Secondary button background color when hovering.
          */
-        readonly secondaryHoverBackground?: Hwb;
+        secondaryHoverBackground?: Hwb;
         /**
          * Button separator color.
          */
-        readonly separator?: Hwb;
-    };
-    readonly chart?: {
+        separator?: Hwb;
+    }>;
+    chart?: Readonly<{
         /**
          * Axis color for the chart.
          */
-        readonly axis?: Hwb;
+        axis?: Hwb;
         /**
          * Guide line for the chart.
          */
-        readonly guide?: Hwb;
+        guide?: Hwb;
         /**
          * Line color for the chart.
          */
-        readonly line?: Hwb;
-    };
-    readonly charts?: {
+        line?: Hwb;
+    }>;
+    charts?: Readonly<{
         /**
          * The blue color used in chart visualizations.
          */
-        readonly blue?: Hwb;
+        blue?: Hwb;
         /**
          * The foreground color used in charts.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * The green color used in chart visualizations.
          */
-        readonly green?: Hwb;
+        green?: Hwb;
         /**
          * The color used for horizontal lines in charts.
          */
-        readonly lines?: Hwb;
+        lines?: Hwb;
         /**
          * The orange color used in chart visualizations.
          */
-        readonly orange?: Hwb;
+        orange?: Hwb;
         /**
          * The purple color used in chart visualizations.
          */
-        readonly purple?: Hwb;
+        purple?: Hwb;
         /**
          * The red color used in chart visualizations.
          */
-        readonly red?: Hwb;
+        red?: Hwb;
         /**
          * The yellow color used in chart visualizations.
          */
-        readonly yellow?: Hwb;
-    };
-    readonly chat?: {
+        yellow?: Hwb;
+    }>;
+    chat?: Readonly<{
         /**
          * The background color of a chat avatar.
          */
-        readonly avatarBackground?: Hwb;
+        avatarBackground?: Hwb;
         /**
          * The foreground color of a chat avatar.
          */
-        readonly avatarForeground?: Hwb;
+        avatarForeground?: Hwb;
         /**
          * Chat checkpoint separator color.
          */
-        readonly checkpointSeparator?: Hwb;
+        checkpointSeparator?: Hwb;
         /**
          * Accent color of the glow shown on the microphone while dictation is
          * listening.
          */
-        readonly dictationActiveMicGlow?: Hwb;
+        dictationActiveMicGlow?: Hwb;
         /**
          * The foreground color of a chat edited file in the edited file list.
          */
-        readonly editedFileForeground?: Hwb;
+        editedFileForeground?: Hwb;
         /**
          * Background color of the current search match in a chat transcript.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly findMatchBackground?: Hwb;
+        findMatchBackground?: Hwb;
         /**
          * Background color of the other search matches in a chat transcript. The
          * color must not be opaque so as not to hide underlying content.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly findMatchHighlightBackground?: Hwb;
+        findMatchHighlightBackground?: Hwb;
         /**
          * End color of the gradient border of the Copilot Fusion badge (discount or
          * Recommended) in the model picker.
          */
-        readonly fusionBadgeGradientEnd?: Hwb;
+        fusionBadgeGradientEnd?: Hwb;
         /**
          * Start color of the gradient border of the Copilot Fusion badge (discount
          * or Recommended) in the model picker.
          */
-        readonly fusionBadgeGradientStart?: Hwb;
+        fusionBadgeGradientStart?: Hwb;
         /**
          * Accent color of the animated chat input border shown while a request is
          * in flight.
          */
-        readonly inputWorkingBorderColor1?: Hwb;
+        inputWorkingBorderColor1?: Hwb;
         /**
          * Unused secondary chat input accent color.
          *
@@ -604,7 +604,7 @@ export type WorkbenchColorCustomizationsInit = {
          * 'chat.inputWorkingBorderColor1' to customize the animated chat input
          * border.
          */
-        readonly inputWorkingBorderColor2?: Hwb;
+        inputWorkingBorderColor2?: Hwb;
         /**
          * Unused tertiary chat input accent color.
          *
@@ -612,90 +612,90 @@ export type WorkbenchColorCustomizationsInit = {
          * 'chat.inputWorkingBorderColor1' to customize the animated chat input
          * border.
          */
-        readonly inputWorkingBorderColor3?: Hwb;
+        inputWorkingBorderColor3?: Hwb;
         /**
          * Foreground color of lines added in chat code block pill.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly linesAddedForeground?: Hwb;
+        linesAddedForeground?: Hwb;
         /**
          * Foreground color of lines removed in chat code block pill.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly linesRemovedForeground?: Hwb;
+        linesRemovedForeground?: Hwb;
         /**
          * Foreground color for MCP server compatibility warnings.
          */
-        readonly mcpCompatibilityWarningForeground?: Hwb;
+        mcpCompatibilityWarningForeground?: Hwb;
         /**
          * The background color of a chat request.
          */
-        readonly requestBackground?: Hwb;
+        requestBackground?: Hwb;
         /**
          * The border color of a chat request.
          */
-        readonly requestBorder?: Hwb;
+        requestBorder?: Hwb;
         /**
          * Background color of the chat request bubble.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly requestBubbleBackground?: Hwb;
+        requestBubbleBackground?: Hwb;
         /**
          * Background color of the chat request bubble on hover.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly requestBubbleHoverBackground?: Hwb;
+        requestBubbleHoverBackground?: Hwb;
         /**
          * Border color of code blocks within the chat request bubble.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly requestCodeBorder?: Hwb;
+        requestCodeBorder?: Hwb;
         /**
          * Border color of a Chat Editor with a request in progress.
          */
-        readonly 'sessionStateIndicator.inProgressBorder'?: Hwb;
+        'sessionStateIndicator.inProgressBorder'?: Hwb;
         /**
          * Border color of a Chat Editor that needs attention.
          */
-        readonly 'sessionStateIndicator.needsInputBorder'?: Hwb;
+        'sessionStateIndicator.needsInputBorder'?: Hwb;
         /**
          * Border color of a Chat Editor with an unvisited completion.
          */
-        readonly 'sessionStateIndicator.unvisitedBorder'?: Hwb;
+        'sessionStateIndicator.unvisitedBorder'?: Hwb;
         /**
          * The background color of a chat slash command.
          */
-        readonly slashCommandBackground?: Hwb;
+        slashCommandBackground?: Hwb;
         /**
          * The foreground color of a chat slash command.
          */
-        readonly slashCommandForeground?: Hwb;
+        slashCommandForeground?: Hwb;
         /**
          * The background color of status elements in chat.
          */
-        readonly statusBackground?: Hwb;
+        statusBackground?: Hwb;
         /**
          * Shimmer highlight for thinking/working labels.
          */
-        readonly thinkingShimmer?: Hwb;
+        thinkingShimmer?: Hwb;
         /**
          * Base accent for the connected Voice Mode ambient glow.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly voiceGlowBaseColor?: Hwb;
+        voiceGlowBaseColor?: Hwb;
         /**
          * Accent color of the Voice Mode glow while connected, including listening
          * and speaking. Derived from chat.voiceGlowBaseColor when unset.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly voiceListeningGlow?: Hwb;
+        voiceListeningGlow?: Hwb;
         /**
          * Unused speaking accent color.
          *
@@ -704,520 +704,520 @@ export type WorkbenchColorCustomizationsInit = {
          * @deprecated This color is no longer used. Use 'chat.voiceListeningGlow'
          * to customize the connected Voice Mode glow.
          */
-        readonly voiceSpeakingGlow?: Hwb;
+        voiceSpeakingGlow?: Hwb;
         /**
          * Foreground color of the Insiders VS Code icon in the chat working
          * progress indicator.
          */
-        readonly workingProgressInsidersIconForeground?: Hwb;
+        workingProgressInsidersIconForeground?: Hwb;
         /**
          * Foreground color of the Stable VS Code icon in the chat working progress
          * indicator.
          */
-        readonly workingProgressStableIconForeground?: Hwb;
-    };
-    readonly checkbox?: {
+        workingProgressStableIconForeground?: Hwb;
+    }>;
+    checkbox?: Readonly<{
         /**
          * Background color of checkbox widget.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color of checkbox widget.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Background of a disabled checkbox.
          */
-        readonly 'disabled.background'?: Hwb;
+        'disabled.background'?: Hwb;
         /**
          * Foreground of a disabled checkbox.
          */
-        readonly 'disabled.foreground'?: Hwb;
+        'disabled.foreground'?: Hwb;
         /**
          * Foreground color of checkbox widget.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * Background color of checkbox widget when the element it's in is selected.
          */
-        readonly selectBackground?: Hwb;
+        selectBackground?: Hwb;
         /**
          * Border color of checkbox widget when the element it's in is selected.
          */
-        readonly selectBorder?: Hwb;
-    };
-    readonly commandCenter?: {
+        selectBorder?: Hwb;
+    }>;
+    commandCenter?: Readonly<{
         /**
          * Active background color of the command center.
          */
-        readonly activeBackground?: Hwb;
+        activeBackground?: Hwb;
         /**
          * Active border color of the command center.
          */
-        readonly activeBorder?: Hwb;
+        activeBorder?: Hwb;
         /**
          * Active foreground color of the command center.
          */
-        readonly activeForeground?: Hwb;
+        activeForeground?: Hwb;
         /**
          * Background color of the command center.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color of the command center.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Command center background color when a program is being debugged.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly debuggingBackground?: Hwb;
+        debuggingBackground?: Hwb;
         /**
          * Foreground color of the command center.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * Border color of the command center when the window is inactive.
          */
-        readonly inactiveBorder?: Hwb;
+        inactiveBorder?: Hwb;
         /**
          * Foreground color of the command center when the window is inactive.
          */
-        readonly inactiveForeground?: Hwb;
-    };
-    readonly commentsView?: {
+        inactiveForeground?: Hwb;
+    }>;
+    commentsView?: Readonly<{
         /**
          * Icon color for resolved comments.
          */
-        readonly resolvedIcon?: Hwb;
+        resolvedIcon?: Hwb;
         /**
          * Icon color for unresolved comments.
          */
-        readonly unresolvedIcon?: Hwb;
-    };
-    readonly confetti?: {
+        unresolvedIcon?: Hwb;
+    }>;
+    confetti?: Readonly<{
         /**
          * The first color used in confetti animations.
          */
-        readonly color1?: Hwb;
+        color1?: Hwb;
         /**
          * The second color used in confetti animations.
          */
-        readonly color2?: Hwb;
+        color2?: Hwb;
         /**
          * The third color used in confetti animations.
          */
-        readonly color3?: Hwb;
+        color3?: Hwb;
         /**
          * The fourth color used in confetti animations.
          */
-        readonly color4?: Hwb;
+        color4?: Hwb;
         /**
          * The fifth color used in confetti animations.
          */
-        readonly color5?: Hwb;
+        color5?: Hwb;
         /**
          * The sixth color used in confetti animations.
          */
-        readonly color6?: Hwb;
-    };
-    readonly debugConsole?: {
+        color6?: Hwb;
+    }>;
+    debugConsole?: Readonly<{
         /**
          * Foreground color for error messages in debug REPL console.
          */
-        readonly errorForeground?: Hwb;
+        errorForeground?: Hwb;
         /**
          * Foreground color for info messages in debug REPL console.
          */
-        readonly infoForeground?: Hwb;
+        infoForeground?: Hwb;
         /**
          * Foreground color for source filenames in debug REPL console.
          */
-        readonly sourceForeground?: Hwb;
+        sourceForeground?: Hwb;
         /**
          * Foreground color for warning messages in debug REPL console.
          */
-        readonly warningForeground?: Hwb;
-    };
-    readonly debugConsoleInputIcon?: {
+        warningForeground?: Hwb;
+    }>;
+    debugConsoleInputIcon?: Readonly<{
         /**
          * Foreground color for debug console input marker icon.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly debugExceptionWidget?: {
+        foreground?: Hwb;
+    }>;
+    debugExceptionWidget?: Readonly<{
         /**
          * Exception widget background color.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Exception widget border color.
          */
-        readonly border?: Hwb;
-    };
-    readonly debugIcon?: {
+        border?: Hwb;
+    }>;
+    debugIcon?: Readonly<{
         /**
          * Icon color for the current breakpoint stack frame.
          */
-        readonly breakpointCurrentStackframeForeground?: Hwb;
+        breakpointCurrentStackframeForeground?: Hwb;
         /**
          * Icon color for disabled breakpoints.
          */
-        readonly breakpointDisabledForeground?: Hwb;
+        breakpointDisabledForeground?: Hwb;
         /**
          * Icon color for breakpoints.
          */
-        readonly breakpointForeground?: Hwb;
+        breakpointForeground?: Hwb;
         /**
          * Icon color for all breakpoint stack frames.
          */
-        readonly breakpointStackframeForeground?: Hwb;
+        breakpointStackframeForeground?: Hwb;
         /**
          * Icon color for unverified breakpoints.
          */
-        readonly breakpointUnverifiedForeground?: Hwb;
+        breakpointUnverifiedForeground?: Hwb;
         /**
          * Debug toolbar icon for continue.
          */
-        readonly continueForeground?: Hwb;
+        continueForeground?: Hwb;
         /**
          * Debug toolbar icon for disconnect.
          */
-        readonly disconnectForeground?: Hwb;
+        disconnectForeground?: Hwb;
         /**
          * Debug toolbar icon for pause.
          */
-        readonly pauseForeground?: Hwb;
+        pauseForeground?: Hwb;
         /**
          * Debug toolbar icon for restart.
          */
-        readonly restartForeground?: Hwb;
+        restartForeground?: Hwb;
         /**
          * Debug toolbar icon for start debugging.
          */
-        readonly startForeground?: Hwb;
+        startForeground?: Hwb;
         /**
          * Debug toolbar icon for step back.
          */
-        readonly stepBackForeground?: Hwb;
+        stepBackForeground?: Hwb;
         /**
          * Debug toolbar icon for step into.
          */
-        readonly stepIntoForeground?: Hwb;
+        stepIntoForeground?: Hwb;
         /**
          * Debug toolbar icon for step over.
          */
-        readonly stepOutForeground?: Hwb;
+        stepOutForeground?: Hwb;
         /**
          * Debug toolbar icon for step over.
          */
-        readonly stepOverForeground?: Hwb;
+        stepOverForeground?: Hwb;
         /**
          * Debug toolbar icon for stop.
          */
-        readonly stopForeground?: Hwb;
-    };
-    readonly debugTokenExpression?: {
+        stopForeground?: Hwb;
+    }>;
+    debugTokenExpression?: Readonly<{
         /**
          * Foreground color for booleans in the debug views (ie. the Variables or
          * Watch view).
          */
-        readonly boolean?: Hwb;
+        boolean?: Hwb;
         /**
          * Foreground color for expression errors in the debug views (ie. the
          * Variables or Watch view) and for error logs shown in the debug console.
          */
-        readonly error?: Hwb;
+        error?: Hwb;
         /**
          * Foreground color for the token names shown in the debug views (ie. the
          * Variables or Watch view).
          */
-        readonly name?: Hwb;
+        name?: Hwb;
         /**
          * Foreground color for numbers in the debug views (ie. the Variables or
          * Watch view).
          */
-        readonly number?: Hwb;
+        number?: Hwb;
         /**
          * Foreground color for strings in the debug views (ie. the Variables or
          * Watch view).
          */
-        readonly string?: Hwb;
+        string?: Hwb;
         /**
          * Foreground color for the token types shown in the debug views (ie. the
          * Variables or Watch view).
          */
-        readonly type?: Hwb;
+        type?: Hwb;
         /**
          * Foreground color for the token values shown in the debug views (ie. the
          * Variables or Watch view).
          */
-        readonly value?: Hwb;
-    };
-    readonly debugToolBar?: {
+        value?: Hwb;
+    }>;
+    debugToolBar?: Readonly<{
         /**
          * Debug toolbar background color.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Debug toolbar border color.
          */
-        readonly border?: Hwb;
-    };
-    readonly debugView?: {
+        border?: Hwb;
+    }>;
+    debugView?: Readonly<{
         /**
          * Background color for a label shown in the CALL STACK view when the
          * debugger breaks on an exception.
          */
-        readonly exceptionLabelBackground?: Hwb;
+        exceptionLabelBackground?: Hwb;
         /**
          * Foreground color for a label shown in the CALL STACK view when the
          * debugger breaks on an exception.
          */
-        readonly exceptionLabelForeground?: Hwb;
+        exceptionLabelForeground?: Hwb;
         /**
          * Background color for a label in the CALL STACK view showing the current
          * session's or thread's state.
          */
-        readonly stateLabelBackground?: Hwb;
+        stateLabelBackground?: Hwb;
         /**
          * Foreground color for a label in the CALL STACK view showing the current
          * session's or thread's state.
          */
-        readonly stateLabelForeground?: Hwb;
+        stateLabelForeground?: Hwb;
         /**
          * Color used to highlight value changes in the debug views (ie. in the
          * Variables view).
          */
-        readonly valueChangedHighlight?: Hwb;
-    };
-    readonly diffEditor?: {
+        valueChangedHighlight?: Hwb;
+    }>;
+    diffEditor?: Readonly<{
         /**
          * Border color between the two text editors.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Color of the diff editor's diagonal fill. The diagonal fill is used in
          * side-by-side diff views.
          */
-        readonly diagonalFill?: Hwb;
+        diagonalFill?: Hwb;
         /**
          * Background color for lines that got inserted. The color must not be
          * opaque so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly insertedLineBackground?: Hwb;
+        insertedLineBackground?: Hwb;
         /**
          * Background color for text that got inserted. The color must not be opaque
          * so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly insertedTextBackground?: Hwb;
+        insertedTextBackground?: Hwb;
         /**
          * Outline color for the text that got inserted.
          */
-        readonly insertedTextBorder?: Hwb;
+        insertedTextBorder?: Hwb;
         /**
          * The border color for text that got moved in the diff editor.
          */
-        readonly 'move.border'?: Hwb;
+        'move.border'?: Hwb;
         /**
          * The active border color for text that got moved in the diff editor.
          */
-        readonly 'moveActive.border'?: Hwb;
+        'moveActive.border'?: Hwb;
         /**
          * Background color for lines that got removed. The color must not be opaque
          * so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly removedLineBackground?: Hwb;
+        removedLineBackground?: Hwb;
         /**
          * Background color for text that got removed. The color must not be opaque
          * so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly removedTextBackground?: Hwb;
+        removedTextBackground?: Hwb;
         /**
          * Outline color for text that got removed.
          */
-        readonly removedTextBorder?: Hwb;
+        removedTextBorder?: Hwb;
         /**
          * The background color of unchanged code in the diff editor.
          */
-        readonly unchangedCodeBackground?: Hwb;
+        unchangedCodeBackground?: Hwb;
         /**
          * The background color of unchanged blocks in the diff editor.
          */
-        readonly unchangedRegionBackground?: Hwb;
+        unchangedRegionBackground?: Hwb;
         /**
          * The foreground color of unchanged blocks in the diff editor.
          */
-        readonly unchangedRegionForeground?: Hwb;
+        unchangedRegionForeground?: Hwb;
         /**
          * The color of the shadow around unchanged region widgets.
          */
-        readonly unchangedRegionShadow?: Hwb;
-    };
-    readonly diffEditorGutter?: {
+        unchangedRegionShadow?: Hwb;
+    }>;
+    diffEditorGutter?: Readonly<{
         /**
          * Background color for the margin where lines got inserted.
          */
-        readonly insertedLineBackground?: Hwb;
+        insertedLineBackground?: Hwb;
         /**
          * Background color for the margin where lines got removed.
          */
-        readonly removedLineBackground?: Hwb;
-    };
-    readonly diffEditorOverview?: {
+        removedLineBackground?: Hwb;
+    }>;
+    diffEditorOverview?: Readonly<{
         /**
          * Diff overview ruler foreground for inserted content.
          */
-        readonly insertedForeground?: Hwb;
+        insertedForeground?: Hwb;
         /**
          * Diff overview ruler foreground for removed content.
          */
-        readonly removedForeground?: Hwb;
-    };
-    readonly dropdown?: {
+        removedForeground?: Hwb;
+    }>;
+    dropdown?: Readonly<{
         /**
          * Dropdown background.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Dropdown border.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Dropdown foreground.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * Dropdown list background.
          */
-        readonly listBackground?: Hwb;
-    };
-    readonly editor?: {
+        listBackground?: Hwb;
+    }>;
+    editor?: Readonly<{
         /**
          * Editor background color.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color of the editor surface in the modern layout.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * The border color for an IME composition.
          */
-        readonly compositionBorder?: Hwb;
+        compositionBorder?: Hwb;
         /**
          * Color of the current search match.
          */
-        readonly findMatchBackground?: Hwb;
+        findMatchBackground?: Hwb;
         /**
          * Border color of the current search match.
          */
-        readonly findMatchBorder?: Hwb;
+        findMatchBorder?: Hwb;
         /**
          * Text color of the current search match.
          */
-        readonly findMatchForeground?: Hwb;
+        findMatchForeground?: Hwb;
         /**
          * Color of the other search matches. The color must not be opaque so as not
          * to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly findMatchHighlightBackground?: Hwb;
+        findMatchHighlightBackground?: Hwb;
         /**
          * Border color of the other search matches.
          */
-        readonly findMatchHighlightBorder?: Hwb;
+        findMatchHighlightBorder?: Hwb;
         /**
          * Foreground color of the other search matches.
          */
-        readonly findMatchHighlightForeground?: Hwb;
+        findMatchHighlightForeground?: Hwb;
         /**
          * Color of the range limiting the search. The color must not be opaque so
          * as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly findRangeHighlightBackground?: Hwb;
+        findRangeHighlightBackground?: Hwb;
         /**
          * Border color of the range limiting the search. The color must not be
          * opaque so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly findRangeHighlightBorder?: Hwb;
+        findRangeHighlightBorder?: Hwb;
         /**
          * Background color for the highlight of line at focused stack frame
          * position.
          */
-        readonly focusedStackFrameHighlightBackground?: Hwb;
+        focusedStackFrameHighlightBackground?: Hwb;
         /**
          * Background color behind folded ranges. The color must not be opaque so as
          * not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly foldBackground?: Hwb;
+        foldBackground?: Hwb;
         /**
          * Color of the collapsed text after the first line of a folded range.
          */
-        readonly foldPlaceholderForeground?: Hwb;
+        foldPlaceholderForeground?: Hwb;
         /**
          * Editor default foreground color.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * Highlight below the word for which a hover is shown. The color must not
          * be opaque so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly hoverHighlightBackground?: Hwb;
+        hoverHighlightBackground?: Hwb;
         /**
          * Background color for the highlight of line at the cursor position when
          * the editor is not focused.
          */
-        readonly inactiveLineHighlightBackground?: Hwb;
+        inactiveLineHighlightBackground?: Hwb;
         /**
          * Color of the selection in an inactive editor. The color must not be
          * opaque so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly inactiveSelectionBackground?: Hwb;
+        inactiveSelectionBackground?: Hwb;
         /**
          * Color for the debug inline value background.
          */
-        readonly inlineValuesBackground?: Hwb;
+        inlineValuesBackground?: Hwb;
         /**
          * Color for the debug inline value text.
          */
-        readonly inlineValuesForeground?: Hwb;
+        inlineValuesForeground?: Hwb;
         /**
          * Background color for the highlight of line at the cursor position.
          */
-        readonly lineHighlightBackground?: Hwb;
+        lineHighlightBackground?: Hwb;
         /**
          * Background color for the border around the line at the cursor position.
          */
-        readonly lineHighlightBorder?: Hwb;
+        lineHighlightBorder?: Hwb;
         /**
          * Background color when the editor auto renames on type.
          */
-        readonly linkedEditingBackground?: Hwb;
+        linkedEditingBackground?: Hwb;
         /**
          * Foreground color of the placeholder text in the editor.
          */
-        readonly 'placeholder.foreground'?: Hwb;
+        'placeholder.foreground'?: Hwb;
         /**
          * Background color of highlighted ranges, like by quick open and find
          * features. The color must not be opaque so as not to hide underlying
@@ -1225,51 +1225,51 @@ export type WorkbenchColorCustomizationsInit = {
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly rangeHighlightBackground?: Hwb;
+        rangeHighlightBackground?: Hwb;
         /**
          * Background color of the border around highlighted ranges.
          */
-        readonly rangeHighlightBorder?: Hwb;
+        rangeHighlightBorder?: Hwb;
         /**
          * Color of the editor selection.
          */
-        readonly selectionBackground?: Hwb;
+        selectionBackground?: Hwb;
         /**
          * Color of the selected text for high contrast.
          */
-        readonly selectionForeground?: Hwb;
+        selectionForeground?: Hwb;
         /**
          * Color for regions with the same content as the selection. The color must
          * not be opaque so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly selectionHighlightBackground?: Hwb;
+        selectionHighlightBackground?: Hwb;
         /**
          * Border color for regions with the same content as the selection.
          */
-        readonly selectionHighlightBorder?: Hwb;
+        selectionHighlightBorder?: Hwb;
         /**
          * Highlight background color of the final tabstop of a snippet.
          */
-        readonly snippetFinalTabstopHighlightBackground?: Hwb;
+        snippetFinalTabstopHighlightBackground?: Hwb;
         /**
          * Highlight border color of the final tabstop of a snippet.
          */
-        readonly snippetFinalTabstopHighlightBorder?: Hwb;
+        snippetFinalTabstopHighlightBorder?: Hwb;
         /**
          * Highlight background color of a snippet tabstop.
          */
-        readonly snippetTabstopHighlightBackground?: Hwb;
+        snippetTabstopHighlightBackground?: Hwb;
         /**
          * Highlight border color of a snippet tabstop.
          */
-        readonly snippetTabstopHighlightBorder?: Hwb;
+        snippetTabstopHighlightBorder?: Hwb;
         /**
          * Background color for the highlight of line at the top stack frame
          * position.
          */
-        readonly stackFrameHighlightBackground?: Hwb;
+        stackFrameHighlightBackground?: Hwb;
         /**
          * Background color of highlighted symbol, like for go to definition or go
          * next/previous symbol. The color must not be opaque so as not to hide
@@ -1277,22 +1277,22 @@ export type WorkbenchColorCustomizationsInit = {
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly symbolHighlightBackground?: Hwb;
+        symbolHighlightBackground?: Hwb;
         /**
          * Background color of the border around highlighted symbols.
          */
-        readonly symbolHighlightBorder?: Hwb;
+        symbolHighlightBorder?: Hwb;
         /**
          * Background color of a symbol during read-access, like reading a variable.
          * The color must not be opaque so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly wordHighlightBackground?: Hwb;
+        wordHighlightBackground?: Hwb;
         /**
          * Border color of a symbol during read-access, like reading a variable.
          */
-        readonly wordHighlightBorder?: Hwb;
+        wordHighlightBorder?: Hwb;
         /**
          * Background color of a symbol during write-access, like writing to a
          * variable. The color must not be opaque so as not to hide underlying
@@ -1300,1674 +1300,1674 @@ export type WorkbenchColorCustomizationsInit = {
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly wordHighlightStrongBackground?: Hwb;
+        wordHighlightStrongBackground?: Hwb;
         /**
          * Border color of a symbol during write-access, like writing to a variable.
          */
-        readonly wordHighlightStrongBorder?: Hwb;
+        wordHighlightStrongBorder?: Hwb;
         /**
          * Background color of a textual occurrence for a symbol. The color must not
          * be opaque so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly wordHighlightTextBackground?: Hwb;
+        wordHighlightTextBackground?: Hwb;
         /**
          * Border color of a textual occurrence for a symbol.
          */
-        readonly wordHighlightTextBorder?: Hwb;
-    };
-    readonly editorActionList?: {
+        wordHighlightTextBorder?: Hwb;
+    }>;
+    editorActionList?: Readonly<{
         /**
          * Action List background color.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Action List background color for the focused item.
          */
-        readonly focusBackground?: Hwb;
+        focusBackground?: Hwb;
         /**
          * Action List foreground color for the focused item.
          */
-        readonly focusForeground?: Hwb;
+        focusForeground?: Hwb;
         /**
          * Action List foreground color.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly editorActiveLineNumber?: {
+        foreground?: Hwb;
+    }>;
+    editorActiveLineNumber?: Readonly<{
         /**
          * Color of editor active line number.
          *
          * @deprecated Id is deprecated. Use 'editorLineNumber.activeForeground'
          * instead.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly editorBracketHighlight?: {
+        foreground?: Hwb;
+    }>;
+    editorBracketHighlight?: Readonly<{
         /**
          * Foreground color of brackets (1). Requires enabling bracket pair
          * colorization.
          */
-        readonly foreground1?: Hwb;
+        foreground1?: Hwb;
         /**
          * Foreground color of brackets (2). Requires enabling bracket pair
          * colorization.
          */
-        readonly foreground2?: Hwb;
+        foreground2?: Hwb;
         /**
          * Foreground color of brackets (3). Requires enabling bracket pair
          * colorization.
          */
-        readonly foreground3?: Hwb;
+        foreground3?: Hwb;
         /**
          * Foreground color of brackets (4). Requires enabling bracket pair
          * colorization.
          */
-        readonly foreground4?: Hwb;
+        foreground4?: Hwb;
         /**
          * Foreground color of brackets (5). Requires enabling bracket pair
          * colorization.
          */
-        readonly foreground5?: Hwb;
+        foreground5?: Hwb;
         /**
          * Foreground color of brackets (6). Requires enabling bracket pair
          * colorization.
          */
-        readonly foreground6?: Hwb;
+        foreground6?: Hwb;
         /**
          * Foreground color of unexpected brackets.
          */
-        readonly 'unexpectedBracket.foreground'?: Hwb;
-    };
-    readonly editorBracketMatch?: {
+        'unexpectedBracket.foreground'?: Hwb;
+    }>;
+    editorBracketMatch?: Readonly<{
         /**
          * Background color behind matching brackets.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Color for matching brackets boxes.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Foreground color for matching brackets.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly editorBracketPairGuide?: {
+        foreground?: Hwb;
+    }>;
+    editorBracketPairGuide?: Readonly<{
         /**
          * Background color of active bracket pair guides (1). Requires enabling
          * bracket pair guides.
          */
-        readonly activeBackground1?: Hwb;
+        activeBackground1?: Hwb;
         /**
          * Background color of active bracket pair guides (2). Requires enabling
          * bracket pair guides.
          */
-        readonly activeBackground2?: Hwb;
+        activeBackground2?: Hwb;
         /**
          * Background color of active bracket pair guides (3). Requires enabling
          * bracket pair guides.
          */
-        readonly activeBackground3?: Hwb;
+        activeBackground3?: Hwb;
         /**
          * Background color of active bracket pair guides (4). Requires enabling
          * bracket pair guides.
          */
-        readonly activeBackground4?: Hwb;
+        activeBackground4?: Hwb;
         /**
          * Background color of active bracket pair guides (5). Requires enabling
          * bracket pair guides.
          */
-        readonly activeBackground5?: Hwb;
+        activeBackground5?: Hwb;
         /**
          * Background color of active bracket pair guides (6). Requires enabling
          * bracket pair guides.
          */
-        readonly activeBackground6?: Hwb;
+        activeBackground6?: Hwb;
         /**
          * Background color of inactive bracket pair guides (1). Requires enabling
          * bracket pair guides.
          */
-        readonly background1?: Hwb;
+        background1?: Hwb;
         /**
          * Background color of inactive bracket pair guides (2). Requires enabling
          * bracket pair guides.
          */
-        readonly background2?: Hwb;
+        background2?: Hwb;
         /**
          * Background color of inactive bracket pair guides (3). Requires enabling
          * bracket pair guides.
          */
-        readonly background3?: Hwb;
+        background3?: Hwb;
         /**
          * Background color of inactive bracket pair guides (4). Requires enabling
          * bracket pair guides.
          */
-        readonly background4?: Hwb;
+        background4?: Hwb;
         /**
          * Background color of inactive bracket pair guides (5). Requires enabling
          * bracket pair guides.
          */
-        readonly background5?: Hwb;
+        background5?: Hwb;
         /**
          * Background color of inactive bracket pair guides (6). Requires enabling
          * bracket pair guides.
          */
-        readonly background6?: Hwb;
-    };
-    readonly editorCodeLens?: {
+        background6?: Hwb;
+    }>;
+    editorCodeLens?: Readonly<{
         /**
          * Foreground color of editor CodeLens.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly editorCommentsWidget?: {
+        foreground?: Hwb;
+    }>;
+    editorCommentsWidget?: Readonly<{
         /**
          * Color of background for currently selected or hovered comment range.
          */
-        readonly rangeActiveBackground?: Hwb;
+        rangeActiveBackground?: Hwb;
         /**
          * Color of background for comment ranges.
          */
-        readonly rangeBackground?: Hwb;
+        rangeBackground?: Hwb;
         /**
          * Color of the outline around the code that a floating comment thread is
          * about, and of the line connecting the thread to that code, when the
          * thread is neither resolved nor unresolved.
          */
-        readonly rangeBorder?: Hwb;
+        rangeBorder?: Hwb;
         /**
          * Background color for comment reply input box.
          */
-        readonly replyInputBackground?: Hwb;
+        replyInputBackground?: Hwb;
         /**
          * Color of borders and arrow for resolved comments.
          */
-        readonly resolvedBorder?: Hwb;
+        resolvedBorder?: Hwb;
         /**
          * Color of borders and arrow for unresolved comments.
          */
-        readonly unresolvedBorder?: Hwb;
-    };
-    readonly editorCursor?: {
+        unresolvedBorder?: Hwb;
+    }>;
+    editorCursor?: Readonly<{
         /**
          * The background color of the editor cursor. Allows customizing the color
          * of a character overlapped by a block cursor.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Color of the editor cursor.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly editorError?: {
+        foreground?: Hwb;
+    }>;
+    editorError?: Readonly<{
         /**
          * Background color of error text in the editor. The color must not be
          * opaque so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * If set, color of double underlines for errors in the editor.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Foreground color of error squigglies in the editor.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly editorGhostText?: {
+        foreground?: Hwb;
+    }>;
+    editorGhostText?: Readonly<{
         /**
          * Background color of the ghost text in the editor.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color of ghost text in the editor.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Foreground color of the ghost text in the editor.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly editorGroup?: {
+        foreground?: Hwb;
+    }>;
+    editorGroup?: Readonly<{
         /**
          * Color to separate multiple editor groups from each other. Editor groups
          * are the containers of editors.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Background color when dragging editors around. The color should have
          * transparency so that the editor contents can still shine through.
          */
-        readonly dropBackground?: Hwb;
+        dropBackground?: Hwb;
         /**
          * Background color of text shown over editors when dragging files. This
          * text informs the user that they can hold shift to drop into the editor.
          */
-        readonly dropIntoPromptBackground?: Hwb;
+        dropIntoPromptBackground?: Hwb;
         /**
          * Border color of text shown over editors when dragging files. This text
          * informs the user that they can hold shift to drop into the editor.
          */
-        readonly dropIntoPromptBorder?: Hwb;
+        dropIntoPromptBorder?: Hwb;
         /**
          * Foreground color of text shown over editors when dragging files. This
          * text informs the user that they can hold shift to drop into the editor.
          */
-        readonly dropIntoPromptForeground?: Hwb;
+        dropIntoPromptForeground?: Hwb;
         /**
          * Background color of an empty editor group. Editor groups are the
          * containers of editors.
          */
-        readonly emptyBackground?: Hwb;
+        emptyBackground?: Hwb;
         /**
          * Border color of an empty editor group that is focused. Editor groups are
          * the containers of editors.
          */
-        readonly focusedEmptyBorder?: Hwb;
-    };
-    readonly editorGroupHeader?: {
+        focusedEmptyBorder?: Hwb;
+    }>;
+    editorGroupHeader?: Readonly<{
         /**
          * Border color of the editor group title header. Editor groups are the
          * containers of editors.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Background color of connected tab strips in editor group and pane headers
          * when the modern UI is enabled.
          */
-        readonly connectedTabsBackground?: Hwb;
+        connectedTabsBackground?: Hwb;
         /**
          * Background color of the editor group title header when
          * (`"workbench.editor.showTabs": "single"`). Editor groups are the
          * containers of editors.
          */
-        readonly noTabsBackground?: Hwb;
+        noTabsBackground?: Hwb;
         /**
          * Background color of the editor group title header when tabs are enabled.
          * Editor groups are the containers of editors.
          */
-        readonly tabsBackground?: Hwb;
+        tabsBackground?: Hwb;
         /**
          * Border color of the editor group title header when tabs are enabled.
          * Editor groups are the containers of editors.
          */
-        readonly tabsBorder?: Hwb;
-    };
-    readonly editorGutter?: {
+        tabsBorder?: Hwb;
+    }>;
+    editorGutter?: Readonly<{
         /**
          * Editor gutter background color for lines that are added.
          */
-        readonly addedBackground?: Hwb;
+        addedBackground?: Hwb;
         /**
          * Editor gutter secondary background color for lines that are added.
          */
-        readonly addedSecondaryBackground?: Hwb;
+        addedSecondaryBackground?: Hwb;
         /**
          * Background color of the editor gutter. The gutter contains the glyph
          * margins and the line numbers.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Editor gutter decoration color for commenting glyphs for comment threads
          * with draft comments.
          */
-        readonly commentDraftGlyphForeground?: Hwb;
+        commentDraftGlyphForeground?: Hwb;
         /**
          * Editor gutter decoration color for commenting glyphs.
          */
-        readonly commentGlyphForeground?: Hwb;
+        commentGlyphForeground?: Hwb;
         /**
          * Editor gutter decoration color for commenting ranges. This color should
          * be opaque.
          */
-        readonly commentRangeForeground?: Hwb;
+        commentRangeForeground?: Hwb;
         /**
          * Editor gutter decoration color for commenting glyphs for unresolved
          * comment threads.
          */
-        readonly commentUnresolvedGlyphForeground?: Hwb;
+        commentUnresolvedGlyphForeground?: Hwb;
         /**
          * Editor gutter background color for lines that are deleted.
          */
-        readonly deletedBackground?: Hwb;
+        deletedBackground?: Hwb;
         /**
          * Editor gutter secondary background color for lines that are deleted.
          */
-        readonly deletedSecondaryBackground?: Hwb;
+        deletedSecondaryBackground?: Hwb;
         /**
          * Color of the folding control in the editor gutter.
          */
-        readonly foldingControlForeground?: Hwb;
+        foldingControlForeground?: Hwb;
         /**
          * Editor gutter decoration color for gutter item background. This color
          * should be opaque.
          */
-        readonly itemBackground?: Hwb;
+        itemBackground?: Hwb;
         /**
          * Editor gutter decoration color for gutter item glyphs.
          */
-        readonly itemGlyphForeground?: Hwb;
+        itemGlyphForeground?: Hwb;
         /**
          * Editor gutter background color for lines that are modified.
          */
-        readonly modifiedBackground?: Hwb;
+        modifiedBackground?: Hwb;
         /**
          * Editor gutter secondary background color for lines that are modified.
          */
-        readonly modifiedSecondaryBackground?: Hwb;
-    };
-    readonly editorHint?: {
+        modifiedSecondaryBackground?: Hwb;
+    }>;
+    editorHint?: Readonly<{
         /**
          * If set, color of double underlines for hints in the editor.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Foreground color of hint squigglies in the editor.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly editorHoverWidget?: {
+        foreground?: Hwb;
+    }>;
+    editorHoverWidget?: Readonly<{
         /**
          * Background color of the editor hover.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color of the editor hover.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Foreground color of the editor hover.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * Foreground color of the active item in the parameter hint.
          */
-        readonly highlightForeground?: Hwb;
+        highlightForeground?: Hwb;
         /**
          * Foreground color of links in hovers. When not set, the text link colors
          * are used.
          */
-        readonly linkForeground?: Hwb;
+        linkForeground?: Hwb;
         /**
          * Background color of the editor hover status bar.
          */
-        readonly statusBarBackground?: Hwb;
-    };
-    readonly editorIndentGuide?: {
+        statusBarBackground?: Hwb;
+    }>;
+    editorIndentGuide?: Readonly<{
         /**
          * Color of the active editor indentation guides.
          *
          * @deprecated 'editorIndentGuide.activeBackground' is deprecated. Use
          * 'editorIndentGuide.activeBackground1' instead.
          */
-        readonly activeBackground?: Hwb;
+        activeBackground?: Hwb;
         /**
          * Color of the active editor indentation guides (1).
          */
-        readonly activeBackground1?: Hwb;
+        activeBackground1?: Hwb;
         /**
          * Color of the active editor indentation guides (2).
          */
-        readonly activeBackground2?: Hwb;
+        activeBackground2?: Hwb;
         /**
          * Color of the active editor indentation guides (3).
          */
-        readonly activeBackground3?: Hwb;
+        activeBackground3?: Hwb;
         /**
          * Color of the active editor indentation guides (4).
          */
-        readonly activeBackground4?: Hwb;
+        activeBackground4?: Hwb;
         /**
          * Color of the active editor indentation guides (5).
          */
-        readonly activeBackground5?: Hwb;
+        activeBackground5?: Hwb;
         /**
          * Color of the active editor indentation guides (6).
          */
-        readonly activeBackground6?: Hwb;
+        activeBackground6?: Hwb;
         /**
          * Color of the editor indentation guides.
          *
          * @deprecated 'editorIndentGuide.background' is deprecated. Use
          * 'editorIndentGuide.background1' instead.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Color of the editor indentation guides (1).
          */
-        readonly background1?: Hwb;
+        background1?: Hwb;
         /**
          * Color of the editor indentation guides (2).
          */
-        readonly background2?: Hwb;
+        background2?: Hwb;
         /**
          * Color of the editor indentation guides (3).
          */
-        readonly background3?: Hwb;
+        background3?: Hwb;
         /**
          * Color of the editor indentation guides (4).
          */
-        readonly background4?: Hwb;
+        background4?: Hwb;
         /**
          * Color of the editor indentation guides (5).
          */
-        readonly background5?: Hwb;
+        background5?: Hwb;
         /**
          * Color of the editor indentation guides (6).
          */
-        readonly background6?: Hwb;
-    };
-    readonly editorInfo?: {
+        background6?: Hwb;
+    }>;
+    editorInfo?: Readonly<{
         /**
          * Background color of info text in the editor. The color must not be opaque
          * so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * If set, color of double underlines for infos in the editor.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Foreground color of info squigglies in the editor.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly editorInlayHint?: {
+        foreground?: Hwb;
+    }>;
+    editorInlayHint?: Readonly<{
         /**
          * Background color of inline hints.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Foreground color of inline hints.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * Background color of inline hints for parameters.
          */
-        readonly parameterBackground?: Hwb;
+        parameterBackground?: Hwb;
         /**
          * Foreground color of inline hints for parameters.
          */
-        readonly parameterForeground?: Hwb;
+        parameterForeground?: Hwb;
         /**
          * Background color of inline hints for types.
          */
-        readonly typeBackground?: Hwb;
+        typeBackground?: Hwb;
         /**
          * Foreground color of inline hints for types.
          */
-        readonly typeForeground?: Hwb;
-    };
-    readonly editorLightBulb?: {
+        typeForeground?: Hwb;
+    }>;
+    editorLightBulb?: Readonly<{
         /**
          * The color used for the lightbulb actions icon.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly editorLightBulbAi?: {
+        foreground?: Hwb;
+    }>;
+    editorLightBulbAi?: Readonly<{
         /**
          * The color used for the lightbulb AI icon.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly editorLightBulbAutoFix?: {
+        foreground?: Hwb;
+    }>;
+    editorLightBulbAutoFix?: Readonly<{
         /**
          * The color used for the lightbulb auto fix actions icon.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly editorLineNumber?: {
+        foreground?: Hwb;
+    }>;
+    editorLineNumber?: Readonly<{
         /**
          * Color of editor active line number.
          */
-        readonly activeForeground?: Hwb;
+        activeForeground?: Hwb;
         /**
          * Color of the final editor line when editor.renderFinalNewline is set to
          * dimmed.
          */
-        readonly dimmedForeground?: Hwb;
+        dimmedForeground?: Hwb;
         /**
          * Color of editor line numbers.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly editorLink?: {
+        foreground?: Hwb;
+    }>;
+    editorLink?: Readonly<{
         /**
          * Color of active links.
          */
-        readonly activeForeground?: Hwb;
-    };
-    readonly editorMarkerNavigation?: {
+        activeForeground?: Hwb;
+    }>;
+    editorMarkerNavigation?: Readonly<{
         /**
          * Editor marker navigation widget background.
          */
-        readonly background?: Hwb;
-    };
-    readonly editorMarkerNavigationError?: {
+        background?: Hwb;
+    }>;
+    editorMarkerNavigationError?: Readonly<{
         /**
          * Editor marker navigation widget error color.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Editor marker navigation widget error heading background.
          */
-        readonly headerBackground?: Hwb;
-    };
-    readonly editorMarkerNavigationInfo?: {
+        headerBackground?: Hwb;
+    }>;
+    editorMarkerNavigationInfo?: Readonly<{
         /**
          * Editor marker navigation widget info color.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Editor marker navigation widget info heading background.
          */
-        readonly headerBackground?: Hwb;
-    };
-    readonly editorMarkerNavigationWarning?: {
+        headerBackground?: Hwb;
+    }>;
+    editorMarkerNavigationWarning?: Readonly<{
         /**
          * Editor marker navigation widget warning color.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Editor marker navigation widget warning heading background.
          */
-        readonly headerBackground?: Hwb;
-    };
-    readonly editorMinimap?: {
+        headerBackground?: Hwb;
+    }>;
+    editorMinimap?: Readonly<{
         /**
          * Minimap marker color for inline chat inserted content.
          */
-        readonly inlineChatInserted?: Hwb;
-    };
-    readonly editorMultiCursor?: {
+        inlineChatInserted?: Hwb;
+    }>;
+    editorMultiCursor?: Readonly<{
         /**
          * The background color of the primary editor cursor when multiple cursors
          * are present. Allows customizing the color of a character overlapped by a
          * block cursor.
          */
-        readonly 'primary.background'?: Hwb;
+        'primary.background'?: Hwb;
         /**
          * Color of the primary editor cursor when multiple cursors are present.
          */
-        readonly 'primary.foreground'?: Hwb;
+        'primary.foreground'?: Hwb;
         /**
          * The background color of secondary editor cursors when multiple cursors
          * are present. Allows customizing the color of a character overlapped by a
          * block cursor.
          */
-        readonly 'secondary.background'?: Hwb;
+        'secondary.background'?: Hwb;
         /**
          * Color of secondary editor cursors when multiple cursors are present.
          */
-        readonly 'secondary.foreground'?: Hwb;
-    };
-    readonly editorOverviewRuler?: {
+        'secondary.foreground'?: Hwb;
+    }>;
+    editorOverviewRuler?: Readonly<{
         /**
          * Overview ruler marker color for added content.
          */
-        readonly addedForeground?: Hwb;
+        addedForeground?: Hwb;
         /**
          * Editor overview ruler decoration color for agent feedback. This color
          * should be opaque.
          */
-        readonly agentFeedbackForeground?: Hwb;
+        agentFeedbackForeground?: Hwb;
         /**
          * Background color of the editor overview ruler.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Color of the overview ruler border.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Overview ruler marker color for matching brackets.
          */
-        readonly bracketMatchForeground?: Hwb;
+        bracketMatchForeground?: Hwb;
         /**
          * Editor overview ruler decoration color for comment threads with draft
          * comments. This color should be opaque.
          */
-        readonly commentDraftForeground?: Hwb;
+        commentDraftForeground?: Hwb;
         /**
          * Editor overview ruler decoration color for resolved comments. This color
          * should be opaque.
          */
-        readonly commentForeground?: Hwb;
+        commentForeground?: Hwb;
         /**
          * Editor overview ruler decoration color for unresolved comments. This
          * color should be opaque.
          */
-        readonly commentUnresolvedForeground?: Hwb;
+        commentUnresolvedForeground?: Hwb;
         /**
          * Common ancestor overview ruler foreground for inline merge-conflicts.
          */
-        readonly commonContentForeground?: Hwb;
+        commonContentForeground?: Hwb;
         /**
          * Current overview ruler foreground for inline merge-conflicts.
          */
-        readonly currentContentForeground?: Hwb;
+        currentContentForeground?: Hwb;
         /**
          * Overview ruler marker color for deleted content.
          */
-        readonly deletedForeground?: Hwb;
+        deletedForeground?: Hwb;
         /**
          * Overview ruler marker color for errors.
          */
-        readonly errorForeground?: Hwb;
+        errorForeground?: Hwb;
         /**
          * Overview ruler marker color for find matches. The color must not be
          * opaque so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly findMatchForeground?: Hwb;
+        findMatchForeground?: Hwb;
         /**
          * Incoming overview ruler foreground for inline merge-conflicts.
          */
-        readonly incomingContentForeground?: Hwb;
+        incomingContentForeground?: Hwb;
         /**
          * Overview ruler marker color for infos.
          */
-        readonly infoForeground?: Hwb;
+        infoForeground?: Hwb;
         /**
          * Overview ruler marker color for inline chat inserted content.
          */
-        readonly inlineChatInserted?: Hwb;
+        inlineChatInserted?: Hwb;
         /**
          * Overview ruler marker color for inline chat removed content.
          */
-        readonly inlineChatRemoved?: Hwb;
+        inlineChatRemoved?: Hwb;
         /**
          * Overview ruler marker color for modified content.
          */
-        readonly modifiedForeground?: Hwb;
+        modifiedForeground?: Hwb;
         /**
          * Overview ruler marker color for range highlights. The color must not be
          * opaque so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly rangeHighlightForeground?: Hwb;
+        rangeHighlightForeground?: Hwb;
         /**
          * Overview ruler marker color for selection highlights. The color must not
          * be opaque so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly selectionHighlightForeground?: Hwb;
+        selectionHighlightForeground?: Hwb;
         /**
          * Overview ruler marker color for warnings.
          */
-        readonly warningForeground?: Hwb;
+        warningForeground?: Hwb;
         /**
          * Overview ruler marker color for symbol highlights. The color must not be
          * opaque so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly wordHighlightForeground?: Hwb;
+        wordHighlightForeground?: Hwb;
         /**
          * Overview ruler marker color for write-access symbol highlights. The color
          * must not be opaque so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly wordHighlightStrongForeground?: Hwb;
+        wordHighlightStrongForeground?: Hwb;
         /**
          * Overview ruler marker color of a textual occurrence for a symbol. The
          * color must not be opaque so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly wordHighlightTextForeground?: Hwb;
-    };
-    readonly editorPane?: {
+        wordHighlightTextForeground?: Hwb;
+    }>;
+    editorPane?: Readonly<{
         /**
          * Background color of the editor pane visible on the left and right side of
          * the centered editor layout.
          */
-        readonly background?: Hwb;
-    };
-    readonly editorRuler?: {
+        background?: Hwb;
+    }>;
+    editorRuler?: Readonly<{
         /**
          * Color of the editor rulers.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly editorStickyScroll?: {
+        foreground?: Hwb;
+    }>;
+    editorStickyScroll?: Readonly<{
         /**
          * Background color of sticky scroll in the editor.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color of sticky scroll in the editor.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Shadow color of sticky scroll in the editor.
          */
-        readonly shadow?: Hwb;
-    };
-    readonly editorStickyScrollGutter?: {
+        shadow?: Hwb;
+    }>;
+    editorStickyScrollGutter?: Readonly<{
         /**
          * Background color of the gutter part of sticky scroll in the editor.
          */
-        readonly background?: Hwb;
-    };
-    readonly editorStickyScrollHover?: {
+        background?: Hwb;
+    }>;
+    editorStickyScrollHover?: Readonly<{
         /**
          * Background color of sticky scroll on hover in the editor.
          */
-        readonly background?: Hwb;
-    };
-    readonly editorSuggestWidget?: {
+        background?: Hwb;
+    }>;
+    editorSuggestWidget?: Readonly<{
         /**
          * Background color of the suggest widget.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color of the suggest widget.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Color of the match highlights in the suggest widget when an item is
          * focused.
          */
-        readonly focusHighlightForeground?: Hwb;
+        focusHighlightForeground?: Hwb;
         /**
          * Outline color of the focused (keyboard-navigated) entry in the suggest
          * widget.
          */
-        readonly focusOutline?: Hwb;
+        focusOutline?: Hwb;
         /**
          * Foreground color of the suggest widget.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * Color of the match highlights in the suggest widget.
          */
-        readonly highlightForeground?: Hwb;
+        highlightForeground?: Hwb;
         /**
          * Background color of the selected entry in the suggest widget.
          */
-        readonly selectedBackground?: Hwb;
+        selectedBackground?: Hwb;
         /**
          * Foreground color of the selected entry in the suggest widget.
          */
-        readonly selectedForeground?: Hwb;
+        selectedForeground?: Hwb;
         /**
          * Icon foreground color of the selected entry in the suggest widget.
          */
-        readonly selectedIconForeground?: Hwb;
-    };
-    readonly editorSuggestWidgetStatus?: {
+        selectedIconForeground?: Hwb;
+    }>;
+    editorSuggestWidgetStatus?: Readonly<{
         /**
          * Foreground color of the suggest widget status.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly editorUnicodeHighlight?: {
+        foreground?: Hwb;
+    }>;
+    editorUnicodeHighlight?: Readonly<{
         /**
          * Background color used to highlight Unicode characters.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color used to highlight Unicode characters.
          */
-        readonly border?: Hwb;
-    };
-    readonly editorUnnecessaryCode?: {
+        border?: Hwb;
+    }>;
+    editorUnnecessaryCode?: Readonly<{
         /**
          * Border color of unnecessary (unused) source code in the editor.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Opacity of unnecessary (unused) source code in the editor. For example,
          * "#000000c0" will render the code with 75% opacity. For high contrast
          * themes, use the 'editorUnnecessaryCode.border' theme color to underline
          * unnecessary code instead of fading it out.
          */
-        readonly opacity?: Hwb;
-    };
-    readonly editorWarning?: {
+        opacity?: Hwb;
+    }>;
+    editorWarning?: Readonly<{
         /**
          * Background color of warning text in the editor. The color must not be
          * opaque so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * If set, color of double underlines for warnings in the editor.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Foreground color of warning squigglies in the editor.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly editorWhitespace?: {
+        foreground?: Hwb;
+    }>;
+    editorWhitespace?: Readonly<{
         /**
          * Color of whitespace characters in the editor.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly editorWidget?: {
+        foreground?: Hwb;
+    }>;
+    editorWidget?: Readonly<{
         /**
          * Background color of editor widgets, such as find/replace.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color of editor widgets. The color is only used if the widget
          * chooses to have a border and if the color is not overridden by a widget.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Foreground color of editor widgets, such as find/replace.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * Border color of the resize bar of editor widgets. The color is only used
          * if the widget chooses to have a resize border and if the color is not
          * overridden by a widget.
          */
-        readonly resizeBorder?: Hwb;
-    };
-    readonly editorWordWrapIndicator?: {
+        resizeBorder?: Hwb;
+    }>;
+    editorWordWrapIndicator?: Readonly<{
         /**
          * Color of the indicator shown at the end of a soft wrapped line in the
          * editor.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly extensionBadge?: {
+        foreground?: Hwb;
+    }>;
+    extensionBadge?: Readonly<{
         /**
          * Background color for the remote badge in the extensions view.
          */
-        readonly remoteBackground?: Hwb;
+        remoteBackground?: Hwb;
         /**
          * Foreground color for the remote badge in the extensions view.
          */
-        readonly remoteForeground?: Hwb;
-    };
-    readonly extensionButton?: {
+        remoteForeground?: Hwb;
+    }>;
+    extensionButton?: Readonly<{
         /**
          * Button background color for extension actions.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Button border color for extension actions.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Button foreground color for extension actions.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * Button background hover color for extension actions.
          */
-        readonly hoverBackground?: Hwb;
+        hoverBackground?: Hwb;
         /**
          * Button background color for extension actions that stand out (e.g.
          * install button).
          */
-        readonly prominentBackground?: Hwb;
+        prominentBackground?: Hwb;
         /**
          * Button foreground color for extension actions that stand out (e.g.
          * install button).
          */
-        readonly prominentForeground?: Hwb;
+        prominentForeground?: Hwb;
         /**
          * Button background hover color for extension actions that stand out (e.g.
          * install button).
          */
-        readonly prominentHoverBackground?: Hwb;
+        prominentHoverBackground?: Hwb;
         /**
          * Button separator color for extension actions.
          */
-        readonly separator?: Hwb;
-    };
-    readonly extensionIcon?: {
+        separator?: Hwb;
+    }>;
+    extensionIcon?: Readonly<{
         /**
          * The icon color for pre-release extension.
          */
-        readonly preReleaseForeground?: Hwb;
+        preReleaseForeground?: Hwb;
         /**
          * The icon color for private extensions.
          */
-        readonly privateForeground?: Hwb;
+        privateForeground?: Hwb;
         /**
          * The icon color for extension sponsor.
          */
-        readonly sponsorForeground?: Hwb;
+        sponsorForeground?: Hwb;
         /**
          * The icon color for extension ratings.
          */
-        readonly starForeground?: Hwb;
+        starForeground?: Hwb;
         /**
          * The icon color for extension verified publisher.
          */
-        readonly verifiedForeground?: Hwb;
-    };
-    readonly git?: {
+        verifiedForeground?: Hwb;
+    }>;
+    git?: Readonly<{
         /**
          * Color for the blame editor decoration.
          */
-        readonly 'blame.editorDecorationForeground'?: Hwb;
-    };
-    readonly gitDecoration?: {
+        'blame.editorDecorationForeground'?: Hwb;
+    }>;
+    gitDecoration?: Readonly<{
         /**
          * Color for added resources.
          */
-        readonly addedResourceForeground?: Hwb;
+        addedResourceForeground?: Hwb;
         /**
          * Color for resources with conflicts.
          */
-        readonly conflictingResourceForeground?: Hwb;
+        conflictingResourceForeground?: Hwb;
         /**
          * Color for deleted resources.
          */
-        readonly deletedResourceForeground?: Hwb;
+        deletedResourceForeground?: Hwb;
         /**
          * Color for ignored resources.
          */
-        readonly ignoredResourceForeground?: Hwb;
+        ignoredResourceForeground?: Hwb;
         /**
          * Color for modified resources.
          */
-        readonly modifiedResourceForeground?: Hwb;
+        modifiedResourceForeground?: Hwb;
         /**
          * Color for renamed or copied resources.
          */
-        readonly renamedResourceForeground?: Hwb;
+        renamedResourceForeground?: Hwb;
         /**
          * Color for deleted resources which have been staged.
          */
-        readonly stageDeletedResourceForeground?: Hwb;
+        stageDeletedResourceForeground?: Hwb;
         /**
          * Color for modified resources which have been staged.
          */
-        readonly stageModifiedResourceForeground?: Hwb;
+        stageModifiedResourceForeground?: Hwb;
         /**
          * Color for submodule resources.
          */
-        readonly submoduleResourceForeground?: Hwb;
+        submoduleResourceForeground?: Hwb;
         /**
          * Color for untracked resources.
          */
-        readonly untrackedResourceForeground?: Hwb;
-    };
-    readonly icon?: {
+        untrackedResourceForeground?: Hwb;
+    }>;
+    icon?: Readonly<{
         /**
          * The default color for icons in the workbench.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly inactiveSessionView?: {
+        foreground?: Hwb;
+    }>;
+    inactiveSessionView?: Readonly<{
         /**
          * Background color of an inactive session view in the agent sessions
          * window.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Foreground color of an inactive session view in the agent sessions
          * window.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly inlineChat?: {
+        foreground?: Hwb;
+    }>;
+    inlineChat?: Readonly<{
         /**
          * Background color of the interactive editor widget.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color of the interactive editor widget.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Foreground color of the interactive editor widget.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * Shadow color of the interactive editor widget.
          */
-        readonly shadow?: Hwb;
-    };
-    readonly inlineChatDiff?: {
+        shadow?: Hwb;
+    }>;
+    inlineChatDiff?: Readonly<{
         /**
          * Background color of inserted text in the interactive editor input.
          */
-        readonly inserted?: Hwb;
+        inserted?: Hwb;
         /**
          * Background color of removed text in the interactive editor input.
          */
-        readonly removed?: Hwb;
-    };
-    readonly inlineChatInput?: {
+        removed?: Hwb;
+    }>;
+    inlineChatInput?: Readonly<{
         /**
          * Background color of the interactive editor input.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color of the interactive editor input.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Border color of the interactive editor input when focused.
          */
-        readonly focusBorder?: Hwb;
+        focusBorder?: Hwb;
         /**
          * Foreground color of the interactive editor input placeholder.
          */
-        readonly placeholderForeground?: Hwb;
-    };
-    readonly inlineEdit?: {
+        placeholderForeground?: Hwb;
+    }>;
+    inlineEdit?: Readonly<{
         /**
          * Background color for the inline edit gutter indicator.
          */
-        readonly 'gutterIndicator.background'?: Hwb;
+        'gutterIndicator.background'?: Hwb;
         /**
          * Background color for the primary inline edit gutter indicator.
          */
-        readonly 'gutterIndicator.primaryBackground'?: Hwb;
+        'gutterIndicator.primaryBackground'?: Hwb;
         /**
          * Border color for the primary inline edit gutter indicator.
          */
-        readonly 'gutterIndicator.primaryBorder'?: Hwb;
+        'gutterIndicator.primaryBorder'?: Hwb;
         /**
          * Foreground color for the primary inline edit gutter indicator.
          */
-        readonly 'gutterIndicator.primaryForeground'?: Hwb;
+        'gutterIndicator.primaryForeground'?: Hwb;
         /**
          * Background color for the secondary inline edit gutter indicator.
          */
-        readonly 'gutterIndicator.secondaryBackground'?: Hwb;
+        'gutterIndicator.secondaryBackground'?: Hwb;
         /**
          * Border color for the secondary inline edit gutter indicator.
          */
-        readonly 'gutterIndicator.secondaryBorder'?: Hwb;
+        'gutterIndicator.secondaryBorder'?: Hwb;
         /**
          * Foreground color for the secondary inline edit gutter indicator.
          */
-        readonly 'gutterIndicator.secondaryForeground'?: Hwb;
+        'gutterIndicator.secondaryForeground'?: Hwb;
         /**
          * Background color for the successful inline edit gutter indicator.
          */
-        readonly 'gutterIndicator.successfulBackground'?: Hwb;
+        'gutterIndicator.successfulBackground'?: Hwb;
         /**
          * Border color for the successful inline edit gutter indicator.
          */
-        readonly 'gutterIndicator.successfulBorder'?: Hwb;
+        'gutterIndicator.successfulBorder'?: Hwb;
         /**
          * Foreground color for the successful inline edit gutter indicator.
          */
-        readonly 'gutterIndicator.successfulForeground'?: Hwb;
+        'gutterIndicator.successfulForeground'?: Hwb;
         /**
          * Background color for the modified text in inline edits.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly modifiedBackground?: Hwb;
+        modifiedBackground?: Hwb;
         /**
          * Border color for the modified text in inline edits.
          */
-        readonly modifiedBorder?: Hwb;
+        modifiedBorder?: Hwb;
         /**
          * Background color for the changed lines in the modified text of inline
          * edits.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly modifiedChangedLineBackground?: Hwb;
+        modifiedChangedLineBackground?: Hwb;
         /**
          * Overlay color for the changed text in the modified text of inline edits.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly modifiedChangedTextBackground?: Hwb;
+        modifiedChangedTextBackground?: Hwb;
         /**
          * Background color for the original text in inline edits.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly originalBackground?: Hwb;
+        originalBackground?: Hwb;
         /**
          * Border color for the original text in inline edits.
          */
-        readonly originalBorder?: Hwb;
+        originalBorder?: Hwb;
         /**
          * Background color for the changed lines in the original text of inline
          * edits.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly originalChangedLineBackground?: Hwb;
+        originalChangedLineBackground?: Hwb;
         /**
          * Overlay color for the changed text in the original text of inline edits.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly originalChangedTextBackground?: Hwb;
+        originalChangedTextBackground?: Hwb;
         /**
          * Modified border color for the inline edits widget when tab will accept
          * it.
          */
-        readonly tabWillAcceptModifiedBorder?: Hwb;
+        tabWillAcceptModifiedBorder?: Hwb;
         /**
          * Original border color for the inline edits widget over the original text
          * when tab will accept it.
          */
-        readonly tabWillAcceptOriginalBorder?: Hwb;
-    };
-    readonly input?: {
+        tabWillAcceptOriginalBorder?: Hwb;
+    }>;
+    input?: Readonly<{
         /**
          * Input box background.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Input box border.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Input box foreground.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * Input box foreground color for placeholder text.
          */
-        readonly placeholderForeground?: Hwb;
-    };
-    readonly inputOption?: {
+        placeholderForeground?: Hwb;
+    }>;
+    inputOption?: Readonly<{
         /**
          * Background hover color of options in input fields.
          */
-        readonly activeBackground?: Hwb;
+        activeBackground?: Hwb;
         /**
          * Border color of activated options in input fields.
          */
-        readonly activeBorder?: Hwb;
+        activeBorder?: Hwb;
         /**
          * Foreground color of activated options in input fields.
          */
-        readonly activeForeground?: Hwb;
+        activeForeground?: Hwb;
         /**
          * Background color of activated options in input fields.
          */
-        readonly hoverBackground?: Hwb;
-    };
-    readonly inputValidation?: {
+        hoverBackground?: Hwb;
+    }>;
+    inputValidation?: Readonly<{
         /**
          * Input validation background color for error severity.
          */
-        readonly errorBackground?: Hwb;
+        errorBackground?: Hwb;
         /**
          * Input validation border color for error severity.
          */
-        readonly errorBorder?: Hwb;
+        errorBorder?: Hwb;
         /**
          * Input validation foreground color for error severity.
          */
-        readonly errorForeground?: Hwb;
+        errorForeground?: Hwb;
         /**
          * Input validation background color for information severity.
          */
-        readonly infoBackground?: Hwb;
+        infoBackground?: Hwb;
         /**
          * Input validation border color for information severity.
          */
-        readonly infoBorder?: Hwb;
+        infoBorder?: Hwb;
         /**
          * Input validation foreground color for information severity.
          */
-        readonly infoForeground?: Hwb;
+        infoForeground?: Hwb;
         /**
          * Input validation background color for warning severity.
          */
-        readonly warningBackground?: Hwb;
+        warningBackground?: Hwb;
         /**
          * Input validation border color for warning severity.
          */
-        readonly warningBorder?: Hwb;
+        warningBorder?: Hwb;
         /**
          * Input validation foreground color for warning severity.
          */
-        readonly warningForeground?: Hwb;
-    };
-    readonly interactive?: {
+        warningForeground?: Hwb;
+    }>;
+    interactive?: Readonly<{
         /**
          * The border color for the current interactive code cell when the editor
          * has focus.
          */
-        readonly activeCodeBorder?: Hwb;
+        activeCodeBorder?: Hwb;
         /**
          * The border color for the current interactive code cell when the editor
          * does not have focus.
          */
-        readonly inactiveCodeBorder?: Hwb;
-    };
-    readonly keybindingLabel?: {
+        inactiveCodeBorder?: Hwb;
+    }>;
+    keybindingLabel?: Readonly<{
         /**
          * Keybinding label background color. The keybinding label is used to
          * represent a keyboard shortcut.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Keybinding label border color. The keybinding label is used to represent
          * a keyboard shortcut.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Keybinding label border bottom color. The keybinding label is used to
          * represent a keyboard shortcut.
          */
-        readonly bottomBorder?: Hwb;
+        bottomBorder?: Hwb;
         /**
          * Keybinding label foreground color. The keybinding label is used to
          * represent a keyboard shortcut.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly keybindingTable?: {
+        foreground?: Hwb;
+    }>;
+    keybindingTable?: Readonly<{
         /**
          * Background color for the keyboard shortcuts table header.
          */
-        readonly headerBackground?: Hwb;
+        headerBackground?: Hwb;
         /**
          * Background color for the keyboard shortcuts table alternating rows.
          */
-        readonly rowsBackground?: Hwb;
-    };
-    readonly list?: {
+        rowsBackground?: Hwb;
+    }>;
+    list?: Readonly<{
         /**
          * List/Tree background color for the selected item when the list/tree is
          * active. An active list/tree has keyboard focus, an inactive does not.
          */
-        readonly activeSelectionBackground?: Hwb;
+        activeSelectionBackground?: Hwb;
         /**
          * List/Tree foreground color for the selected item when the list/tree is
          * active. An active list/tree has keyboard focus, an inactive does not.
          */
-        readonly activeSelectionForeground?: Hwb;
+        activeSelectionForeground?: Hwb;
         /**
          * List/Tree icon foreground color for the selected item when the list/tree
          * is active. An active list/tree has keyboard focus, an inactive does not.
          */
-        readonly activeSelectionIconForeground?: Hwb;
+        activeSelectionIconForeground?: Hwb;
         /**
          * List/Tree foreground color for items that are deemphasized.
          */
-        readonly deemphasizedForeground?: Hwb;
+        deemphasizedForeground?: Hwb;
         /**
          * List/Tree drag and drop background when moving items over other items
          * when using the mouse.
          */
-        readonly dropBackground?: Hwb;
+        dropBackground?: Hwb;
         /**
          * List/Tree drag and drop border color when moving items between items when
          * using the mouse.
          */
-        readonly dropBetweenBackground?: Hwb;
+        dropBetweenBackground?: Hwb;
         /**
          * Foreground color of list items containing errors.
          */
-        readonly errorForeground?: Hwb;
+        errorForeground?: Hwb;
         /**
          * Background color of the filtered match.
          */
-        readonly filterMatchBackground?: Hwb;
+        filterMatchBackground?: Hwb;
         /**
          * Border color of the filtered match.
          */
-        readonly filterMatchBorder?: Hwb;
+        filterMatchBorder?: Hwb;
         /**
          * List/Tree outline color for the focused item when the list/tree is active
          * and selected. An active list/tree has keyboard focus, an inactive does
          * not.
          */
-        readonly focusAndSelectionOutline?: Hwb;
+        focusAndSelectionOutline?: Hwb;
         /**
          * List/Tree background color for the focused item when the list/tree is
          * active. An active list/tree has keyboard focus, an inactive does not.
          */
-        readonly focusBackground?: Hwb;
+        focusBackground?: Hwb;
         /**
          * List/Tree foreground color for the focused item when the list/tree is
          * active. An active list/tree has keyboard focus, an inactive does not.
          */
-        readonly focusForeground?: Hwb;
+        focusForeground?: Hwb;
         /**
          * List/Tree foreground color of the match highlights on actively focused
          * items when searching inside the list/tree.
          */
-        readonly focusHighlightForeground?: Hwb;
+        focusHighlightForeground?: Hwb;
         /**
          * List/Tree outline color for the focused item when the list/tree is
          * active. An active list/tree has keyboard focus, an inactive does not.
          */
-        readonly focusOutline?: Hwb;
+        focusOutline?: Hwb;
         /**
          * List/Tree foreground color of the match highlights when searching inside
          * the list/tree.
          */
-        readonly highlightForeground?: Hwb;
+        highlightForeground?: Hwb;
         /**
          * List/Tree background when hovering over items using the mouse.
          */
-        readonly hoverBackground?: Hwb;
+        hoverBackground?: Hwb;
         /**
          * List/Tree foreground when hovering over items using the mouse.
          */
-        readonly hoverForeground?: Hwb;
+        hoverForeground?: Hwb;
         /**
          * List/Tree background color for the focused item when the list/tree is
          * inactive. An active list/tree has keyboard focus, an inactive does not.
          */
-        readonly inactiveFocusBackground?: Hwb;
+        inactiveFocusBackground?: Hwb;
         /**
          * List/Tree outline color for the focused item when the list/tree is
          * inactive. An active list/tree has keyboard focus, an inactive does not.
          */
-        readonly inactiveFocusOutline?: Hwb;
+        inactiveFocusOutline?: Hwb;
         /**
          * List/Tree background color for the selected item when the list/tree is
          * inactive. An active list/tree has keyboard focus, an inactive does not.
          */
-        readonly inactiveSelectionBackground?: Hwb;
+        inactiveSelectionBackground?: Hwb;
         /**
          * List/Tree foreground color for the selected item when the list/tree is
          * inactive. An active list/tree has keyboard focus, an inactive does not.
          */
-        readonly inactiveSelectionForeground?: Hwb;
+        inactiveSelectionForeground?: Hwb;
         /**
          * List/Tree icon foreground color for the selected item when the list/tree
          * is inactive. An active list/tree has keyboard focus, an inactive does
          * not.
          */
-        readonly inactiveSelectionIconForeground?: Hwb;
+        inactiveSelectionIconForeground?: Hwb;
         /**
          * List/Tree foreground color for invalid items, for example an unresolved
          * root in explorer.
          */
-        readonly invalidItemForeground?: Hwb;
+        invalidItemForeground?: Hwb;
         /**
          * Foreground color of list items containing warnings.
          */
-        readonly warningForeground?: Hwb;
-    };
-    readonly listFilterWidget?: {
+        warningForeground?: Hwb;
+    }>;
+    listFilterWidget?: Readonly<{
         /**
          * Background color of the type filter widget in lists and trees.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Outline color of the type filter widget in lists and trees, when there
          * are no matches.
          */
-        readonly noMatchesOutline?: Hwb;
+        noMatchesOutline?: Hwb;
         /**
          * Outline color of the type filter widget in lists and trees.
          */
-        readonly outline?: Hwb;
+        outline?: Hwb;
         /**
          * Shadow color of the type filter widget in lists and trees.
          */
-        readonly shadow?: Hwb;
-    };
-    readonly markdownAlert?: {
+        shadow?: Hwb;
+    }>;
+    markdownAlert?: Readonly<{
         /**
          * Foreground color for caution alerts in markdown.
          */
-        readonly 'caution.foreground'?: Hwb;
+        'caution.foreground'?: Hwb;
         /**
          * Foreground color for important alerts in markdown.
          */
-        readonly 'important.foreground'?: Hwb;
+        'important.foreground'?: Hwb;
         /**
          * Foreground color for note alerts in markdown.
          */
-        readonly 'note.foreground'?: Hwb;
+        'note.foreground'?: Hwb;
         /**
          * Foreground color for tip alerts in markdown.
          */
-        readonly 'tip.foreground'?: Hwb;
+        'tip.foreground'?: Hwb;
         /**
          * Foreground color for warning alerts in markdown.
          */
-        readonly 'warning.foreground'?: Hwb;
-    };
-    readonly mcpIcon?: {
+        'warning.foreground'?: Hwb;
+    }>;
+    mcpIcon?: Readonly<{
         /**
          * The icon color for mcp starred.
          */
-        readonly starForeground?: Hwb;
-    };
-    readonly menu?: {
+        starForeground?: Hwb;
+    }>;
+    menu?: Readonly<{
         /**
          * Background color of menu items.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color of menus.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Foreground color of menu items.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * Background color of the selected menu item in menus.
          */
-        readonly selectionBackground?: Hwb;
+        selectionBackground?: Hwb;
         /**
          * Border color of the selected menu item in menus.
          */
-        readonly selectionBorder?: Hwb;
+        selectionBorder?: Hwb;
         /**
          * Foreground color of the selected menu item in menus.
          */
-        readonly selectionForeground?: Hwb;
+        selectionForeground?: Hwb;
         /**
          * Color of a separator menu item in menus.
          */
-        readonly separatorBackground?: Hwb;
-    };
-    readonly menubar?: {
+        separatorBackground?: Hwb;
+    }>;
+    menubar?: Readonly<{
         /**
          * Background color of the selected menu item in the menubar.
          */
-        readonly selectionBackground?: Hwb;
+        selectionBackground?: Hwb;
         /**
          * Border color of the selected menu item in the menubar.
          */
-        readonly selectionBorder?: Hwb;
+        selectionBorder?: Hwb;
         /**
          * Foreground color of the selected menu item in the menubar.
          */
-        readonly selectionForeground?: Hwb;
-    };
-    readonly merge?: {
+        selectionForeground?: Hwb;
+    }>;
+    merge?: Readonly<{
         /**
          * Border color on headers and the splitter in inline merge-conflicts.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Common ancestor content background in inline merge-conflicts. The color
          * must not be opaque so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly commonContentBackground?: Hwb;
+        commonContentBackground?: Hwb;
         /**
          * Common ancestor header background in inline merge-conflicts. The color
          * must not be opaque so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly commonHeaderBackground?: Hwb;
+        commonHeaderBackground?: Hwb;
         /**
          * Current content background in inline merge-conflicts. The color must not
          * be opaque so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly currentContentBackground?: Hwb;
+        currentContentBackground?: Hwb;
         /**
          * Current header background in inline merge-conflicts. The color must not
          * be opaque so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly currentHeaderBackground?: Hwb;
+        currentHeaderBackground?: Hwb;
         /**
          * Incoming content background in inline merge-conflicts. The color must not
          * be opaque so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly incomingContentBackground?: Hwb;
+        incomingContentBackground?: Hwb;
         /**
          * Incoming header background in inline merge-conflicts. The color must not
          * be opaque so as not to hide underlying decorations.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly incomingHeaderBackground?: Hwb;
-    };
-    readonly mergeEditor?: {
+        incomingHeaderBackground?: Hwb;
+    }>;
+    mergeEditor?: Readonly<{
         /**
          * The background color for changes.
          */
-        readonly 'change.background'?: Hwb;
+        'change.background'?: Hwb;
         /**
          * The background color for word changes.
          */
-        readonly 'change.word.background'?: Hwb;
+        'change.word.background'?: Hwb;
         /**
          * The background color for changes in base.
          */
-        readonly 'changeBase.background'?: Hwb;
+        'changeBase.background'?: Hwb;
         /**
          * The background color for word changes in base.
          */
-        readonly 'changeBase.word.background'?: Hwb;
+        'changeBase.word.background'?: Hwb;
         /**
          * The foreground color for changes in input 1.
          */
-        readonly 'conflict.handled.minimapOverViewRuler'?: Hwb;
+        'conflict.handled.minimapOverViewRuler'?: Hwb;
         /**
          * The border color of handled focused conflicts.
          */
-        readonly 'conflict.handledFocused.border'?: Hwb;
+        'conflict.handledFocused.border'?: Hwb;
         /**
          * The border color of handled unfocused conflicts.
          */
-        readonly 'conflict.handledUnfocused.border'?: Hwb;
+        'conflict.handledUnfocused.border'?: Hwb;
         /**
          * The background color of decorations in input 1.
          */
-        readonly 'conflict.input1.background'?: Hwb;
+        'conflict.input1.background'?: Hwb;
         /**
          * The background color of decorations in input 2.
          */
-        readonly 'conflict.input2.background'?: Hwb;
+        'conflict.input2.background'?: Hwb;
         /**
          * The foreground color for changes in input 1.
          */
-        readonly 'conflict.unhandled.minimapOverViewRuler'?: Hwb;
+        'conflict.unhandled.minimapOverViewRuler'?: Hwb;
         /**
          * The border color of unhandled focused conflicts.
          */
-        readonly 'conflict.unhandledFocused.border'?: Hwb;
+        'conflict.unhandledFocused.border'?: Hwb;
         /**
          * The border color of unhandled unfocused conflicts.
          */
-        readonly 'conflict.unhandledUnfocused.border'?: Hwb;
+        'conflict.unhandledUnfocused.border'?: Hwb;
         /**
          * The background of the "Conflicting Lines" text.
          */
-        readonly 'conflictingLines.background'?: Hwb;
-    };
-    readonly minimap?: {
+        'conflictingLines.background'?: Hwb;
+    }>;
+    minimap?: Readonly<{
         /**
          * Minimap background color.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Color of pending edit regions in the minimap.
          */
-        readonly chatEditHighlight?: Hwb;
+        chatEditHighlight?: Hwb;
         /**
          * Minimap marker color for errors.
          */
-        readonly errorHighlight?: Hwb;
+        errorHighlight?: Hwb;
         /**
          * Minimap marker color for find matches. In light and dark themes, the
          * default uses the overview ruler search match color at 80% opacity.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly findMatchHighlight?: Hwb;
+        findMatchHighlight?: Hwb;
         /**
          * Opacity of foreground elements rendered in the minimap. For example,
          * "#000000c0" will render the elements with 75% opacity.
          */
-        readonly foregroundOpacity?: Hwb;
+        foregroundOpacity?: Hwb;
         /**
          * Minimap marker color for infos.
          */
-        readonly infoHighlight?: Hwb;
+        infoHighlight?: Hwb;
         /**
          * Minimap marker color for the editor selection.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly selectionHighlight?: Hwb;
+        selectionHighlight?: Hwb;
         /**
          * Minimap marker color for repeating editor selections.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly selectionOccurrenceHighlight?: Hwb;
+        selectionOccurrenceHighlight?: Hwb;
         /**
          * Minimap marker color for warnings.
          */
-        readonly warningHighlight?: Hwb;
-    };
-    readonly minimapGutter?: {
+        warningHighlight?: Hwb;
+    }>;
+    minimapGutter?: Readonly<{
         /**
          * Minimap gutter background color for lines that are added.
          */
-        readonly addedBackground?: Hwb;
+        addedBackground?: Hwb;
         /**
          * Minimap gutter background color for lines that are deleted.
          */
-        readonly deletedBackground?: Hwb;
+        deletedBackground?: Hwb;
         /**
          * Minimap gutter background color for lines that are modified.
          */
-        readonly modifiedBackground?: Hwb;
-    };
-    readonly minimapSlider?: {
+        modifiedBackground?: Hwb;
+    }>;
+    minimapSlider?: Readonly<{
         /**
          * Minimap slider background color when clicked on.
          */
-        readonly activeBackground?: Hwb;
+        activeBackground?: Hwb;
         /**
          * Minimap slider background color.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Minimap slider background color when hovering.
          */
-        readonly hoverBackground?: Hwb;
-    };
-    readonly modernActivityBar?: {
+        hoverBackground?: Hwb;
+    }>;
+    modernActivityBar?: Readonly<{
         /**
          * Background color of active Activity bar items in the default side
          * position when the modern UI is enabled.
@@ -2975,7 +2975,7 @@ export type WorkbenchColorCustomizationsInit = {
          * @deprecated 'modernActivityBar.activeBackground' is deprecated. Use
          * 'modernActivityBarItem.activeBackground' instead.
          */
-        readonly activeBackground?: Hwb;
+        activeBackground?: Hwb;
         /**
          * Foreground color of active Activity bar items in the default side
          * position when the modern UI is enabled.
@@ -2983,17 +2983,17 @@ export type WorkbenchColorCustomizationsInit = {
          * @deprecated 'modernActivityBar.activeForeground' is deprecated. Use
          * 'modernActivityBarItem.activeForeground' instead.
          */
-        readonly activeForeground?: Hwb;
+        activeForeground?: Hwb;
         /**
          * Background color of the Activity bar in the default side position when
          * the modern UI is enabled.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color of the Activity bar in the default side position when the
          * modern UI is enabled.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Background color of Activity bar items in the default side position when
          * hovering and the modern UI is enabled.
@@ -3001,7 +3001,7 @@ export type WorkbenchColorCustomizationsInit = {
          * @deprecated 'modernActivityBar.hoverBackground' is deprecated. Use
          * 'modernActivityBarItem.hoverBackground' instead.
          */
-        readonly hoverBackground?: Hwb;
+        hoverBackground?: Hwb;
         /**
          * Foreground color of Activity bar items in the default side position when
          * hovering and the modern UI is enabled.
@@ -3009,2138 +3009,2138 @@ export type WorkbenchColorCustomizationsInit = {
          * @deprecated 'modernActivityBar.hoverForeground' is deprecated. Use
          * 'modernActivityBarItem.hoverForeground' instead.
          */
-        readonly hoverForeground?: Hwb;
+        hoverForeground?: Hwb;
         /**
          * Background color of the Activity bar in an inactive window when it is in
          * the default side position and the modern UI is enabled.
          */
-        readonly inactiveBackground?: Hwb;
-    };
-    readonly modernActivityBarItem?: {
+        inactiveBackground?: Hwb;
+    }>;
+    modernActivityBarItem?: Readonly<{
         /**
          * Background color of active Activity bar items in the default side
          * position when the modern UI is enabled.
          */
-        readonly activeBackground?: Hwb;
+        activeBackground?: Hwb;
         /**
          * Foreground color of active Activity bar items in the default side
          * position when the modern UI is enabled.
          */
-        readonly activeForeground?: Hwb;
+        activeForeground?: Hwb;
         /**
          * Background color of Activity bar items in the default side position when
          * hovering and the modern UI is enabled.
          */
-        readonly hoverBackground?: Hwb;
+        hoverBackground?: Hwb;
         /**
          * Foreground color of Activity bar items in the default side position when
          * hovering and the modern UI is enabled.
          */
-        readonly hoverForeground?: Hwb;
-    };
-    readonly modernEditorTab?: {
+        hoverForeground?: Hwb;
+    }>;
+    modernEditorTab?: Readonly<{
         /**
          * Opaque background color of tab actions on active editor tabs when the
          * modern tab style is enabled.
          */
-        readonly activeActionBackground?: Hwb;
+        activeActionBackground?: Hwb;
         /**
          * Background color of active editor tabs when the modern tab style is
          * enabled.
          */
-        readonly activeBackground?: Hwb;
+        activeBackground?: Hwb;
         /**
          * Foreground color of active editor tabs when the modern tab style is
          * enabled.
          */
-        readonly activeForeground?: Hwb;
+        activeForeground?: Hwb;
         /**
          * Opaque background color of tab actions on active editor tabs when
          * hovering and the modern tab style is enabled.
          */
-        readonly activeHoverActionBackground?: Hwb;
+        activeHoverActionBackground?: Hwb;
         /**
          * Background color of active editor tabs when hovering and the modern tab
          * style is enabled.
          */
-        readonly activeHoverBackground?: Hwb;
+        activeHoverBackground?: Hwb;
         /**
          * Opaque background color of tab actions on editor tabs when hovering and
          * the modern tab style is enabled.
          */
-        readonly hoverActionBackground?: Hwb;
+        hoverActionBackground?: Hwb;
         /**
          * Background color of editor tabs when hovering and the modern tab style is
          * enabled.
          */
-        readonly hoverBackground?: Hwb;
+        hoverBackground?: Hwb;
         /**
          * Foreground color of editor tabs when hovering and the modern tab style is
          * enabled.
          */
-        readonly hoverForeground?: Hwb;
+        hoverForeground?: Hwb;
         /**
          * Background color of inactive editor tabs when the modern tab style is
          * enabled.
          */
-        readonly inactiveBackground?: Hwb;
+        inactiveBackground?: Hwb;
         /**
          * Opaque background color of tab actions on selected editor tabs when the
          * modern tab style is enabled.
          */
-        readonly selectedActionBackground?: Hwb;
-    };
-    readonly modernPanel?: {
+        selectedActionBackground?: Hwb;
+    }>;
+    modernPanel?: Readonly<{
         /**
          * Border color of the panel surface when the modern UI is enabled.
          */
-        readonly border?: Hwb;
-    };
-    readonly modernSash?: {
+        border?: Hwb;
+    }>;
+    modernSash?: Readonly<{
         /**
          * Color of the grip handles marking the resizable boundaries between
          * workbench parts when the modern UI is enabled.
          */
-        readonly gripForeground?: Hwb;
-    };
-    readonly modernSideBar?: {
+        gripForeground?: Hwb;
+    }>;
+    modernSideBar?: Readonly<{
         /**
          * Background color of the primary and secondary side bar surfaces when the
          * modern UI is enabled.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color of the primary and secondary side bar surfaces when the
          * modern UI is enabled.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Foreground color of the primary and secondary side bar surfaces when the
          * modern UI is enabled.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly modernTab?: {
+        foreground?: Hwb;
+    }>;
+    modernTab?: Readonly<{
         /**
          * Background color of active tabs when the modern tab style is enabled.
          */
-        readonly activeBackground?: Hwb;
+        activeBackground?: Hwb;
         /**
          * Foreground color of active tabs when the modern tab style is enabled.
          */
-        readonly activeForeground?: Hwb;
+        activeForeground?: Hwb;
         /**
          * Background color of tabs when hovering and the modern tab style is
          * enabled.
          */
-        readonly hoverBackground?: Hwb;
+        hoverBackground?: Hwb;
         /**
          * Foreground color of tabs when hovering and the modern tab style is
          * enabled.
          */
-        readonly hoverForeground?: Hwb;
-    };
-    readonly modernUI?: {
+        hoverForeground?: Hwb;
+    }>;
+    modernUI?: Readonly<{
         /**
          * Background color of the shell visible around floating workbench surfaces
          * when the window is inactive and the modern UI is enabled.
          */
-        readonly inactiveShellBackground?: Hwb;
+        inactiveShellBackground?: Hwb;
         /**
          * Background color of the shell visible around floating workbench surfaces
          * when the modern UI is enabled.
          */
-        readonly shellBackground?: Hwb;
-    };
-    readonly multiDiffEditor?: {
+        shellBackground?: Hwb;
+    }>;
+    multiDiffEditor?: Readonly<{
         /**
          * The background color of the multi file diff editor.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * The border color of the multi file diff editor.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * The background color of the diff editor's header.
          */
-        readonly headerBackground?: Hwb;
-    };
-    readonly notebook?: {
+        headerBackground?: Hwb;
+    }>;
+    notebook?: Readonly<{
         /**
          * The border color for notebook cells.
          */
-        readonly cellBorderColor?: Hwb;
+        cellBorderColor?: Hwb;
         /**
          * Cell editor background color.
          */
-        readonly cellEditorBackground?: Hwb;
+        cellEditorBackground?: Hwb;
         /**
          * The background color of a cell when the cell is hovered.
          */
-        readonly cellHoverBackground?: Hwb;
+        cellHoverBackground?: Hwb;
         /**
          * The color of the notebook cell insertion indicator.
          */
-        readonly cellInsertionIndicator?: Hwb;
+        cellInsertionIndicator?: Hwb;
         /**
          * The background color of notebook cell status bar items.
          */
-        readonly cellStatusBarItemHoverBackground?: Hwb;
+        cellStatusBarItemHoverBackground?: Hwb;
         /**
          * The color of the separator in the cell bottom toolbar.
          */
-        readonly cellToolbarSeparator?: Hwb;
+        cellToolbarSeparator?: Hwb;
         /**
          * Notebook background color.
          */
-        readonly editorBackground?: Hwb;
+        editorBackground?: Hwb;
         /**
          * The background color of a cell when the cell is focused.
          */
-        readonly focusedCellBackground?: Hwb;
+        focusedCellBackground?: Hwb;
         /**
          * The color of the cell's focus indicator borders when the cell is focused.
          */
-        readonly focusedCellBorder?: Hwb;
+        focusedCellBorder?: Hwb;
         /**
          * The color of the notebook cell editor border.
          */
-        readonly focusedEditorBorder?: Hwb;
+        focusedEditorBorder?: Hwb;
         /**
          * The color of the cell's top and bottom border when a cell is focused
          * while the primary focus is outside of the editor.
          */
-        readonly inactiveFocusedCellBorder?: Hwb;
+        inactiveFocusedCellBorder?: Hwb;
         /**
          * The color of the cell's borders when multiple cells are selected.
          */
-        readonly inactiveSelectedCellBorder?: Hwb;
+        inactiveSelectedCellBorder?: Hwb;
         /**
          * The color of the notebook output container background.
          */
-        readonly outputContainerBackgroundColor?: Hwb;
+        outputContainerBackgroundColor?: Hwb;
         /**
          * The border color of the notebook output container.
          */
-        readonly outputContainerBorderColor?: Hwb;
+        outputContainerBorderColor?: Hwb;
         /**
          * The background color of a cell when the cell is selected.
          */
-        readonly selectedCellBackground?: Hwb;
+        selectedCellBackground?: Hwb;
         /**
          * The color of the cell's top and bottom border when the cell is selected
          * but not focused.
          */
-        readonly selectedCellBorder?: Hwb;
+        selectedCellBorder?: Hwb;
         /**
          * Background color of highlighted cell.
          */
-        readonly symbolHighlightBackground?: Hwb;
-    };
-    readonly notebookEditorOverviewRuler?: {
+        symbolHighlightBackground?: Hwb;
+    }>;
+    notebookEditorOverviewRuler?: Readonly<{
         /**
          * The color of the running cell decoration in the notebook editor overview
          * ruler.
          */
-        readonly runningCellForeground?: Hwb;
-    };
-    readonly notebookScrollbarSlider?: {
+        runningCellForeground?: Hwb;
+    }>;
+    notebookScrollbarSlider?: Readonly<{
         /**
          * Notebook scrollbar slider background color when clicked on.
          */
-        readonly activeBackground?: Hwb;
+        activeBackground?: Hwb;
         /**
          * Notebook scrollbar slider background color.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Notebook scrollbar slider background color when hovering.
          */
-        readonly hoverBackground?: Hwb;
-    };
-    readonly notebookStatusErrorIcon?: {
+        hoverBackground?: Hwb;
+    }>;
+    notebookStatusErrorIcon?: Readonly<{
         /**
          * The error icon color of notebook cells in the cell status bar.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly notebookStatusRunningIcon?: {
+        foreground?: Hwb;
+    }>;
+    notebookStatusRunningIcon?: Readonly<{
         /**
          * The running icon color of notebook cells in the cell status bar.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly notebookStatusSuccessIcon?: {
+        foreground?: Hwb;
+    }>;
+    notebookStatusSuccessIcon?: Readonly<{
         /**
          * The error icon color of notebook cells in the cell status bar.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly notificationCenter?: {
+        foreground?: Hwb;
+    }>;
+    notificationCenter?: Readonly<{
         /**
          * Notifications center border color. Notifications slide in from the bottom
          * right of the window.
          */
-        readonly border?: Hwb;
-    };
-    readonly notificationCenterHeader?: {
+        border?: Hwb;
+    }>;
+    notificationCenterHeader?: Readonly<{
         /**
          * Notifications center header background color. Notifications slide in from
          * the bottom right of the window.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Notifications center header foreground color. Notifications slide in from
          * the bottom right of the window.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly notificationLink?: {
+        foreground?: Hwb;
+    }>;
+    notificationLink?: Readonly<{
         /**
          * Notification links foreground color. Notifications slide in from the
          * bottom right of the window.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly notifications?: {
+        foreground?: Hwb;
+    }>;
+    notifications?: Readonly<{
         /**
          * Notifications background color. Notifications slide in from the bottom
          * right of the window.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Notifications border color separating from other notifications in the
          * notifications center. Notifications slide in from the bottom right of the
          * window.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Notifications foreground color. Notifications slide in from the bottom
          * right of the window.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly notificationsErrorIcon?: {
+        foreground?: Hwb;
+    }>;
+    notificationsErrorIcon?: Readonly<{
         /**
          * The color used for the icon of error notifications. Notifications slide
          * in from the bottom right of the window.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly notificationsInfoIcon?: {
+        foreground?: Hwb;
+    }>;
+    notificationsInfoIcon?: Readonly<{
         /**
          * The color used for the icon of info notifications. Notifications slide in
          * from the bottom right of the window.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly notificationsWarningIcon?: {
+        foreground?: Hwb;
+    }>;
+    notificationsWarningIcon?: Readonly<{
         /**
          * The color used for the icon of warning notifications. Notifications slide
          * in from the bottom right of the window.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly notificationToast?: {
+        foreground?: Hwb;
+    }>;
+    notificationToast?: Readonly<{
         /**
          * Notification toast border color. Notifications slide in from the bottom
          * right of the window.
          */
-        readonly border?: Hwb;
-    };
-    readonly outputView?: {
+        border?: Hwb;
+    }>;
+    outputView?: Readonly<{
         /**
          * Output view background color.
          */
-        readonly background?: Hwb;
-    };
-    readonly outputViewStickyScroll?: {
+        background?: Hwb;
+    }>;
+    outputViewStickyScroll?: Readonly<{
         /**
          * Output view sticky scroll background color.
          */
-        readonly background?: Hwb;
-    };
-    readonly panel?: {
+        background?: Hwb;
+    }>;
+    panel?: Readonly<{
         /**
          * Panel background color. Panels are shown below the editor area and
          * contain views like output and integrated terminal.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Panel border color to separate the panel from the editor. Panels are
          * shown below the editor area and contain views like output and integrated
          * terminal.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Drag and drop feedback color for the panel titles. Panels are shown below
          * the editor area and contain views like output and integrated terminal.
          */
-        readonly dropBorder?: Hwb;
-    };
-    readonly panelInput?: {
+        dropBorder?: Hwb;
+    }>;
+    panelInput?: Readonly<{
         /**
          * Input box border for inputs in the panel.
          */
-        readonly border?: Hwb;
-    };
-    readonly panelSection?: {
+        border?: Hwb;
+    }>;
+    panelSection?: Readonly<{
         /**
          * Panel section border color used when multiple views are stacked
          * horizontally in the panel. Panels are shown below the editor area and
          * contain views like output and integrated terminal. Panel sections are
          * views nested within the panels.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Drag and drop feedback color for the panel sections. The color should
          * have transparency so that the panel sections can still shine through.
          * Panels are shown below the editor area and contain views like output and
          * integrated terminal. Panel sections are views nested within the panels.
          */
-        readonly dropBackground?: Hwb;
-    };
-    readonly panelSectionHeader?: {
+        dropBackground?: Hwb;
+    }>;
+    panelSectionHeader?: Readonly<{
         /**
          * Panel section header background color. Panels are shown below the editor
          * area and contain views like output and integrated terminal. Panel
          * sections are views nested within the panels.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Panel section header border color used when multiple views are stacked
          * vertically in the panel. Panels are shown below the editor area and
          * contain views like output and integrated terminal. Panel sections are
          * views nested within the panels.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Panel section header foreground color. Panels are shown below the editor
          * area and contain views like output and integrated terminal. Panel
          * sections are views nested within the panels.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly panelStickyScroll?: {
+        foreground?: Hwb;
+    }>;
+    panelStickyScroll?: Readonly<{
         /**
          * Background color of sticky scroll in the panel.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color of sticky scroll in the panel.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Shadow color of sticky scroll in the panel.
          */
-        readonly shadow?: Hwb;
-    };
-    readonly panelTitle?: {
+        shadow?: Hwb;
+    }>;
+    panelTitle?: Readonly<{
         /**
          * Border color for the active panel title. Panels are shown below the
          * editor area and contain views like output and integrated terminal.
          */
-        readonly activeBorder?: Hwb;
+        activeBorder?: Hwb;
         /**
          * Title color for the active panel. Panels are shown below the editor area
          * and contain views like output and integrated terminal.
          */
-        readonly activeForeground?: Hwb;
+        activeForeground?: Hwb;
         /**
          * Panel title border color on the bottom, separating the title from the
          * views. Panels are shown below the editor area and contain views like
          * output and integrated terminal.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Border color of connected panel tabs when the modern UI is enabled.
          */
-        readonly connectedTabsBorder?: Hwb;
+        connectedTabsBorder?: Hwb;
         /**
          * Title color for the inactive panel. Panels are shown below the editor
          * area and contain views like output and integrated terminal.
          */
-        readonly inactiveForeground?: Hwb;
-    };
-    readonly panelTitleBadge?: {
+        inactiveForeground?: Hwb;
+    }>;
+    panelTitleBadge?: Readonly<{
         /**
          * Panel title badge background color. Panels are shown below the editor
          * area and contain views like output and integrated terminal.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Panel title badge foreground color. Panels are shown below the editor
          * area and contain views like output and integrated terminal.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly peekView?: {
+        foreground?: Hwb;
+    }>;
+    peekView?: Readonly<{
         /**
          * Color of the peek view borders and arrow.
          */
-        readonly border?: Hwb;
-    };
-    readonly peekViewEditor?: {
+        border?: Hwb;
+    }>;
+    peekViewEditor?: Readonly<{
         /**
          * Background color of the peek view editor.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Match highlight color in the peek view editor.
          */
-        readonly matchHighlightBackground?: Hwb;
+        matchHighlightBackground?: Hwb;
         /**
          * Match highlight border in the peek view editor.
          */
-        readonly matchHighlightBorder?: Hwb;
-    };
-    readonly peekViewEditorGutter?: {
+        matchHighlightBorder?: Hwb;
+    }>;
+    peekViewEditorGutter?: Readonly<{
         /**
          * Background color of the gutter in the peek view editor.
          */
-        readonly background?: Hwb;
-    };
-    readonly peekViewEditorStickyScroll?: {
+        background?: Hwb;
+    }>;
+    peekViewEditorStickyScroll?: Readonly<{
         /**
          * Background color of sticky scroll in the peek view editor.
          */
-        readonly background?: Hwb;
-    };
-    readonly peekViewEditorStickyScrollGutter?: {
+        background?: Hwb;
+    }>;
+    peekViewEditorStickyScrollGutter?: Readonly<{
         /**
          * Background color of the gutter part of sticky scroll in the peek view
          * editor.
          */
-        readonly background?: Hwb;
-    };
-    readonly peekViewResult?: {
+        background?: Hwb;
+    }>;
+    peekViewResult?: Readonly<{
         /**
          * Background color of the peek view result list.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Foreground color for file nodes in the peek view result list.
          */
-        readonly fileForeground?: Hwb;
+        fileForeground?: Hwb;
         /**
          * Foreground color for line nodes in the peek view result list.
          */
-        readonly lineForeground?: Hwb;
+        lineForeground?: Hwb;
         /**
          * Match highlight color in the peek view result list.
          */
-        readonly matchHighlightBackground?: Hwb;
+        matchHighlightBackground?: Hwb;
         /**
          * Background color of the selected entry in the peek view result list.
          */
-        readonly selectionBackground?: Hwb;
+        selectionBackground?: Hwb;
         /**
          * Foreground color of the selected entry in the peek view result list.
          */
-        readonly selectionForeground?: Hwb;
-    };
-    readonly peekViewTitle?: {
+        selectionForeground?: Hwb;
+    }>;
+    peekViewTitle?: Readonly<{
         /**
          * Background color of the peek view title area.
          */
-        readonly background?: Hwb;
-    };
-    readonly peekViewTitleDescription?: {
+        background?: Hwb;
+    }>;
+    peekViewTitleDescription?: Readonly<{
         /**
          * Color of the peek view title info.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly peekViewTitleLabel?: {
+        foreground?: Hwb;
+    }>;
+    peekViewTitleLabel?: Readonly<{
         /**
          * Color of the peek view title.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly pickerGroup?: {
+        foreground?: Hwb;
+    }>;
+    pickerGroup?: Readonly<{
         /**
          * Quick picker color for grouping borders.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Quick picker color for grouping labels.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly ports?: {
+        foreground?: Hwb;
+    }>;
+    ports?: Readonly<{
         /**
          * The color of the icon for a port that has an associated running process.
          */
-        readonly iconRunningProcessForeground?: Hwb;
-    };
-    readonly problemsErrorIcon?: {
+        iconRunningProcessForeground?: Hwb;
+    }>;
+    problemsErrorIcon?: Readonly<{
         /**
          * The color used for the problems error icon.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly problemsInfoIcon?: {
+        foreground?: Hwb;
+    }>;
+    problemsInfoIcon?: Readonly<{
         /**
          * The color used for the problems info icon.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly problemsWarningIcon?: {
+        foreground?: Hwb;
+    }>;
+    problemsWarningIcon?: Readonly<{
         /**
          * The color used for the problems warning icon.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly profileBadge?: {
+        foreground?: Hwb;
+    }>;
+    profileBadge?: Readonly<{
         /**
          * Profile badge background color. The profile badge shows on top of the
          * settings gear icon in the activity bar.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Profile badge foreground color. The profile badge shows on top of the
          * settings gear icon in the activity bar.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly profiles?: {
+        foreground?: Hwb;
+    }>;
+    profiles?: Readonly<{
         /**
          * The color of the Profiles editor splitview sash border.
          */
-        readonly sashBorder?: Hwb;
-    };
-    readonly progressBar?: {
+        sashBorder?: Hwb;
+    }>;
+    progressBar?: Readonly<{
         /**
          * Background color of the progress bar that can show for long running
          * operations.
          */
-        readonly background?: Hwb;
-    };
-    readonly quickInput?: {
+        background?: Hwb;
+    }>;
+    quickInput?: Readonly<{
         /**
          * Quick picker background color. The quick picker widget is the container
          * for pickers like the command palette.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Quick picker foreground color. The quick picker widget is the container
          * for pickers like the command palette.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * No description in VS Code.
          *
          * @deprecated Please use quickInputList.focusBackground instead.
          */
-        readonly 'list.focusBackground'?: Hwb;
-    };
-    readonly quickInputList?: {
+        'list.focusBackground'?: Hwb;
+    }>;
+    quickInputList?: Readonly<{
         /**
          * Quick picker background color for the focused item.
          */
-        readonly focusBackground?: Hwb;
+        focusBackground?: Hwb;
         /**
          * Quick picker foreground color for the focused item.
          */
-        readonly focusForeground?: Hwb;
+        focusForeground?: Hwb;
         /**
          * Quick picker foreground color of the match highlights on the focused
          * item.
          */
-        readonly focusHighlightForeground?: Hwb;
+        focusHighlightForeground?: Hwb;
         /**
          * Quick picker icon foreground color for the focused item.
          */
-        readonly focusIconForeground?: Hwb;
-    };
-    readonly quickInputTitle?: {
+        focusIconForeground?: Hwb;
+    }>;
+    quickInputTitle?: Readonly<{
         /**
          * Quick picker title background color. The quick picker widget is the
          * container for pickers like the command palette.
          */
-        readonly background?: Hwb;
-    };
-    readonly radio?: {
+        background?: Hwb;
+    }>;
+    radio?: Readonly<{
         /**
          * Background color of active radio option.
          */
-        readonly activeBackground?: Hwb;
+        activeBackground?: Hwb;
         /**
          * Border color of the active radio option.
          */
-        readonly activeBorder?: Hwb;
+        activeBorder?: Hwb;
         /**
          * Foreground color of active radio option.
          */
-        readonly activeForeground?: Hwb;
+        activeForeground?: Hwb;
         /**
          * Background color of inactive radio option.
          */
-        readonly inactiveBackground?: Hwb;
+        inactiveBackground?: Hwb;
         /**
          * Border color of the inactive radio option.
          */
-        readonly inactiveBorder?: Hwb;
+        inactiveBorder?: Hwb;
         /**
          * Foreground color of inactive radio option.
          */
-        readonly inactiveForeground?: Hwb;
+        inactiveForeground?: Hwb;
         /**
          * Background color of inactive active radio option when hovering.
          */
-        readonly inactiveHoverBackground?: Hwb;
-    };
-    readonly sash?: {
+        inactiveHoverBackground?: Hwb;
+    }>;
+    sash?: Readonly<{
         /**
          * Border color of active sashes.
          */
-        readonly hoverBorder?: Hwb;
-    };
-    readonly scmGraph?: {
+        hoverBorder?: Hwb;
+    }>;
+    scmGraph?: Readonly<{
         /**
          * Source control graph foreground color (1).
          */
-        readonly foreground1?: Hwb;
+        foreground1?: Hwb;
         /**
          * Source control graph foreground color (2).
          */
-        readonly foreground2?: Hwb;
+        foreground2?: Hwb;
         /**
          * Source control graph foreground color (3).
          */
-        readonly foreground3?: Hwb;
+        foreground3?: Hwb;
         /**
          * Source control graph foreground color (4).
          */
-        readonly foreground4?: Hwb;
+        foreground4?: Hwb;
         /**
          * Source control graph foreground color (5).
          */
-        readonly foreground5?: Hwb;
+        foreground5?: Hwb;
         /**
          * History item base reference color.
          */
-        readonly historyItemBaseRefColor?: Hwb;
+        historyItemBaseRefColor?: Hwb;
         /**
          * History item hover additions foreground color.
          */
-        readonly historyItemHoverAdditionsForeground?: Hwb;
+        historyItemHoverAdditionsForeground?: Hwb;
         /**
          * History item hover default label background color.
          */
-        readonly historyItemHoverDefaultLabelBackground?: Hwb;
+        historyItemHoverDefaultLabelBackground?: Hwb;
         /**
          * History item hover default label foreground color.
          */
-        readonly historyItemHoverDefaultLabelForeground?: Hwb;
+        historyItemHoverDefaultLabelForeground?: Hwb;
         /**
          * History item hover deletions foreground color.
          */
-        readonly historyItemHoverDeletionsForeground?: Hwb;
+        historyItemHoverDeletionsForeground?: Hwb;
         /**
          * History item hover label foreground color.
          */
-        readonly historyItemHoverLabelForeground?: Hwb;
+        historyItemHoverLabelForeground?: Hwb;
         /**
          * History item reference color.
          */
-        readonly historyItemRefColor?: Hwb;
+        historyItemRefColor?: Hwb;
         /**
          * History item remote reference color.
          */
-        readonly historyItemRemoteRefColor?: Hwb;
-    };
-    readonly scrollbar?: {
+        historyItemRemoteRefColor?: Hwb;
+    }>;
+    scrollbar?: Readonly<{
         /**
          * Scrollbar track background color.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Scrollbar shadow to indicate that the view is scrolled.
          */
-        readonly shadow?: Hwb;
-    };
-    readonly scrollbarSlider?: {
+        shadow?: Hwb;
+    }>;
+    scrollbarSlider?: Readonly<{
         /**
          * Scrollbar slider background color when clicked on.
          */
-        readonly activeBackground?: Hwb;
+        activeBackground?: Hwb;
         /**
          * Scrollbar slider background color.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Scrollbar slider background color when hovering.
          */
-        readonly hoverBackground?: Hwb;
-    };
-    readonly search?: {
+        hoverBackground?: Hwb;
+    }>;
+    search?: Readonly<{
         /**
          * Color of the text in the search viewlet's completion message.
          */
-        readonly resultsInfoForeground?: Hwb;
-    };
-    readonly searchEditor?: {
+        resultsInfoForeground?: Hwb;
+    }>;
+    searchEditor?: Readonly<{
         /**
          * Color of the Search Editor query matches.
          */
-        readonly findMatchBackground?: Hwb;
+        findMatchBackground?: Hwb;
         /**
          * Border color of the Search Editor query matches.
          */
-        readonly findMatchBorder?: Hwb;
+        findMatchBorder?: Hwb;
         /**
          * Search editor text input box border.
          */
-        readonly textInputBorder?: Hwb;
-    };
-    readonly selection?: {
+        textInputBorder?: Hwb;
+    }>;
+    selection?: Readonly<{
         /**
          * The background color of text selections in the workbench (e.g. for input
          * fields or text areas). Note that this does not apply to selections within
          * the editor.
          */
-        readonly background?: Hwb;
-    };
-    readonly settings?: {
+        background?: Hwb;
+    }>;
+    settings?: Readonly<{
         /**
          * Settings editor checkbox background.
          */
-        readonly checkboxBackground?: Hwb;
+        checkboxBackground?: Hwb;
         /**
          * Settings editor checkbox border.
          */
-        readonly checkboxBorder?: Hwb;
+        checkboxBorder?: Hwb;
         /**
          * Settings editor checkbox foreground.
          */
-        readonly checkboxForeground?: Hwb;
+        checkboxForeground?: Hwb;
         /**
          * Settings editor dropdown background.
          */
-        readonly dropdownBackground?: Hwb;
+        dropdownBackground?: Hwb;
         /**
          * Settings editor dropdown border.
          */
-        readonly dropdownBorder?: Hwb;
+        dropdownBorder?: Hwb;
         /**
          * Settings editor dropdown foreground.
          */
-        readonly dropdownForeground?: Hwb;
+        dropdownForeground?: Hwb;
         /**
          * Settings editor dropdown list border. This surrounds the options and
          * separates the options from the description.
          */
-        readonly dropdownListBorder?: Hwb;
+        dropdownListBorder?: Hwb;
         /**
          * The background color of a settings row when focused.
          */
-        readonly focusedRowBackground?: Hwb;
+        focusedRowBackground?: Hwb;
         /**
          * The color of the row's top and bottom border when the row is focused.
          */
-        readonly focusedRowBorder?: Hwb;
+        focusedRowBorder?: Hwb;
         /**
          * The color of the header container border.
          */
-        readonly headerBorder?: Hwb;
+        headerBorder?: Hwb;
         /**
          * The foreground color for a section header or active title.
          */
-        readonly headerForeground?: Hwb;
+        headerForeground?: Hwb;
         /**
          * The color of the modified setting indicator.
          */
-        readonly modifiedItemIndicator?: Hwb;
+        modifiedItemIndicator?: Hwb;
         /**
          * Settings editor number input box background.
          */
-        readonly numberInputBackground?: Hwb;
+        numberInputBackground?: Hwb;
         /**
          * Settings editor number input box border.
          */
-        readonly numberInputBorder?: Hwb;
+        numberInputBorder?: Hwb;
         /**
          * Settings editor number input box foreground.
          */
-        readonly numberInputForeground?: Hwb;
+        numberInputForeground?: Hwb;
         /**
          * The background color of a settings row when hovered.
          */
-        readonly rowHoverBackground?: Hwb;
+        rowHoverBackground?: Hwb;
         /**
          * The color of the Settings editor splitview sash border.
          */
-        readonly sashBorder?: Hwb;
+        sashBorder?: Hwb;
         /**
          * The foreground color for a section header or hovered title.
          */
-        readonly settingsHeaderHoverForeground?: Hwb;
+        settingsHeaderHoverForeground?: Hwb;
         /**
          * Settings editor text input box background.
          */
-        readonly textInputBackground?: Hwb;
+        textInputBackground?: Hwb;
         /**
          * Settings editor text input box border.
          */
-        readonly textInputBorder?: Hwb;
+        textInputBorder?: Hwb;
         /**
          * Settings editor text input box foreground.
          */
-        readonly textInputForeground?: Hwb;
-    };
-    readonly sideBar?: {
+        textInputForeground?: Hwb;
+    }>;
+    sideBar?: Readonly<{
         /**
          * Side bar background color. The side bar is the container for views like
          * explorer and search.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Side bar border color on the side separating to the editor. The side bar
          * is the container for views like explorer and search.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Drag and drop feedback color for the side bar sections. The color should
          * have transparency so that the side bar sections can still shine through.
          * The side bar is the container for views like explorer and search. Side
          * bar sections are views nested within the side bar.
          */
-        readonly dropBackground?: Hwb;
+        dropBackground?: Hwb;
         /**
          * Side bar foreground color. The side bar is the container for views like
          * explorer and search.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly sideBarActivityBarTop?: {
+        foreground?: Hwb;
+    }>;
+    sideBarActivityBarTop?: Readonly<{
         /**
          * Border color between the activity bar at the top/bottom and the views.
          */
-        readonly border?: Hwb;
-    };
-    readonly sideBarSectionHeader?: {
+        border?: Hwb;
+    }>;
+    sideBarSectionHeader?: Readonly<{
         /**
          * Side bar section header background color. The side bar is the container
          * for views like explorer and search. Side bar sections are views nested
          * within the side bar.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Side bar section header border color. The side bar is the container for
          * views like explorer and search. Side bar sections are views nested within
          * the side bar.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Side bar section header foreground color. The side bar is the container
          * for views like explorer and search. Side bar sections are views nested
          * within the side bar.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly sideBarStickyScroll?: {
+        foreground?: Hwb;
+    }>;
+    sideBarStickyScroll?: Readonly<{
         /**
          * Background color of sticky scroll in the side bar.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color of sticky scroll in the side bar.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Shadow color of sticky scroll in the side bar.
          */
-        readonly shadow?: Hwb;
-    };
-    readonly sideBarTitle?: {
+        shadow?: Hwb;
+    }>;
+    sideBarTitle?: Readonly<{
         /**
          * Side bar title background color. The side bar is the container for views
          * like explorer and search.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Side bar title border color on the bottom, separating the title from the
          * views. The side bar is the container for views like explorer and search.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Border color of connected tabs in the primary and secondary side bars
          * when the modern UI is enabled.
          */
-        readonly connectedTabsBorder?: Hwb;
+        connectedTabsBorder?: Hwb;
         /**
          * Side bar title foreground color. The side bar is the container for views
          * like explorer and search.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly sideBySideEditor?: {
+        foreground?: Hwb;
+    }>;
+    sideBySideEditor?: Readonly<{
         /**
          * Color to separate two editors from each other when shown side by side in
          * an editor group from top to bottom.
          */
-        readonly horizontalBorder?: Hwb;
+        horizontalBorder?: Hwb;
         /**
          * Color to separate two editors from each other when shown side by side in
          * an editor group from left to right.
          */
-        readonly verticalBorder?: Hwb;
-    };
-    readonly simpleFindWidget?: {
+        verticalBorder?: Hwb;
+    }>;
+    simpleFindWidget?: Readonly<{
         /**
          * Border color of the sash border.
          */
-        readonly sashBorder?: Hwb;
-    };
-    readonly statusBar?: {
+        sashBorder?: Hwb;
+    }>;
+    statusBar?: Readonly<{
         /**
          * Status bar background color when a workspace or folder is opened. The
          * status bar is shown in the bottom of the window.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Status bar border color separating to the sidebar and editor. The status
          * bar is shown in the bottom of the window.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Status bar background color when a program is being debugged. The status
          * bar is shown in the bottom of the window.
          */
-        readonly debuggingBackground?: Hwb;
+        debuggingBackground?: Hwb;
         /**
          * Status bar border color separating to the sidebar and editor when a
          * program is being debugged. The status bar is shown in the bottom of the
          * window.
          */
-        readonly debuggingBorder?: Hwb;
+        debuggingBorder?: Hwb;
         /**
          * Status bar foreground color when a program is being debugged. The status
          * bar is shown in the bottom of the window.
          */
-        readonly debuggingForeground?: Hwb;
+        debuggingForeground?: Hwb;
         /**
          * Status bar border color when focused on keyboard navigation. The status
          * bar is shown in the bottom of the window.
          */
-        readonly focusBorder?: Hwb;
+        focusBorder?: Hwb;
         /**
          * Status bar foreground color when a workspace or folder is opened. The
          * status bar is shown in the bottom of the window.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * Status bar background color when a workspace or folder is opened and the
          * window is inactive. Debugging and other background overrides take
          * precedence. If not set, the current status bar background is used.
          */
-        readonly inactiveBackground?: Hwb;
+        inactiveBackground?: Hwb;
         /**
          * Status bar background color when no folder is opened. The status bar is
          * shown in the bottom of the window.
          */
-        readonly noFolderBackground?: Hwb;
+        noFolderBackground?: Hwb;
         /**
          * Status bar border color separating to the sidebar and editor when no
          * folder is opened. The status bar is shown in the bottom of the window.
          */
-        readonly noFolderBorder?: Hwb;
+        noFolderBorder?: Hwb;
         /**
          * Status bar foreground color when no folder is opened. The status bar is
          * shown in the bottom of the window.
          */
-        readonly noFolderForeground?: Hwb;
-    };
-    readonly statusBarItem?: {
+        noFolderForeground?: Hwb;
+    }>;
+    statusBarItem?: Readonly<{
         /**
          * Status bar item background color when clicking. The status bar is shown
          * in the bottom of the window.
          */
-        readonly activeBackground?: Hwb;
+        activeBackground?: Hwb;
         /**
          * Status bar item background color when hovering an item that contains two
          * hovers. The status bar is shown in the bottom of the window.
          */
-        readonly compactHoverBackground?: Hwb;
+        compactHoverBackground?: Hwb;
         /**
          * Status bar error items background color. Error items stand out from other
          * status bar entries to indicate error conditions. The status bar is shown
          * in the bottom of the window.
          */
-        readonly errorBackground?: Hwb;
+        errorBackground?: Hwb;
         /**
          * Status bar error items foreground color. Error items stand out from other
          * status bar entries to indicate error conditions. The status bar is shown
          * in the bottom of the window.
          */
-        readonly errorForeground?: Hwb;
+        errorForeground?: Hwb;
         /**
          * Status bar error items background color when hovering. Error items stand
          * out from other status bar entries to indicate error conditions. The
          * status bar is shown in the bottom of the window.
          */
-        readonly errorHoverBackground?: Hwb;
+        errorHoverBackground?: Hwb;
         /**
          * Status bar error items foreground color when hovering. Error items stand
          * out from other status bar entries to indicate error conditions. The
          * status bar is shown in the bottom of the window.
          */
-        readonly errorHoverForeground?: Hwb;
+        errorHoverForeground?: Hwb;
         /**
          * Status bar item border color when focused on keyboard navigation. The
          * status bar is shown in the bottom of the window.
          */
-        readonly focusBorder?: Hwb;
+        focusBorder?: Hwb;
         /**
          * Status bar item background color when hovering. The status bar is shown
          * in the bottom of the window.
          */
-        readonly hoverBackground?: Hwb;
+        hoverBackground?: Hwb;
         /**
          * Status bar item foreground color when hovering. The status bar is shown
          * in the bottom of the window.
          */
-        readonly hoverForeground?: Hwb;
+        hoverForeground?: Hwb;
         /**
          * Status bar item background color when the workbench is offline.
          */
-        readonly offlineBackground?: Hwb;
+        offlineBackground?: Hwb;
         /**
          * Status bar item foreground color when the workbench is offline.
          */
-        readonly offlineForeground?: Hwb;
+        offlineForeground?: Hwb;
         /**
          * Status bar item background hover color when the workbench is offline.
          */
-        readonly offlineHoverBackground?: Hwb;
+        offlineHoverBackground?: Hwb;
         /**
          * Status bar item foreground hover color when the workbench is offline.
          */
-        readonly offlineHoverForeground?: Hwb;
+        offlineHoverForeground?: Hwb;
         /**
          * Status bar prominent items background color. Prominent items stand out
          * from other status bar entries to indicate importance. The status bar is
          * shown in the bottom of the window.
          */
-        readonly prominentBackground?: Hwb;
+        prominentBackground?: Hwb;
         /**
          * Status bar prominent items foreground color. Prominent items stand out
          * from other status bar entries to indicate importance. The status bar is
          * shown in the bottom of the window.
          */
-        readonly prominentForeground?: Hwb;
+        prominentForeground?: Hwb;
         /**
          * Status bar prominent items background color when hovering. Prominent
          * items stand out from other status bar entries to indicate importance. The
          * status bar is shown in the bottom of the window.
          */
-        readonly prominentHoverBackground?: Hwb;
+        prominentHoverBackground?: Hwb;
         /**
          * Status bar prominent items foreground color when hovering. Prominent
          * items stand out from other status bar entries to indicate importance. The
          * status bar is shown in the bottom of the window.
          */
-        readonly prominentHoverForeground?: Hwb;
+        prominentHoverForeground?: Hwb;
         /**
          * Background color for the remote indicator on the status bar.
          */
-        readonly remoteBackground?: Hwb;
+        remoteBackground?: Hwb;
         /**
          * Foreground color for the remote indicator on the status bar.
          */
-        readonly remoteForeground?: Hwb;
+        remoteForeground?: Hwb;
         /**
          * Background color for the remote indicator on the status bar when
          * hovering.
          */
-        readonly remoteHoverBackground?: Hwb;
+        remoteHoverBackground?: Hwb;
         /**
          * Foreground color for the remote indicator on the status bar when
          * hovering.
          */
-        readonly remoteHoverForeground?: Hwb;
+        remoteHoverForeground?: Hwb;
         /**
          * Status bar warning items background color. Warning items stand out from
          * other status bar entries to indicate warning conditions. The status bar
          * is shown in the bottom of the window.
          */
-        readonly warningBackground?: Hwb;
+        warningBackground?: Hwb;
         /**
          * Status bar warning items foreground color. Warning items stand out from
          * other status bar entries to indicate warning conditions. The status bar
          * is shown in the bottom of the window.
          */
-        readonly warningForeground?: Hwb;
+        warningForeground?: Hwb;
         /**
          * Status bar warning items background color when hovering. Warning items
          * stand out from other status bar entries to indicate warning conditions.
          * The status bar is shown in the bottom of the window.
          */
-        readonly warningHoverBackground?: Hwb;
+        warningHoverBackground?: Hwb;
         /**
          * Status bar warning items foreground color when hovering. Warning items
          * stand out from other status bar entries to indicate warning conditions.
          * The status bar is shown in the bottom of the window.
          */
-        readonly warningHoverForeground?: Hwb;
-    };
-    readonly surface?: {
+        warningHoverForeground?: Hwb;
+    }>;
+    surface?: Readonly<{
         /**
          * Background color of framed container surfaces ("cards"), such as the
          * floating workbench panels in the modern layout.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color of framed container surfaces ("cards"), such as the floating
          * workbench panels in the modern layout.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Foreground color of framed container surfaces ("cards"), such as the
          * floating workbench panels in the modern layout.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly symbolIcon?: {
+        foreground?: Hwb;
+    }>;
+    symbolIcon?: Readonly<{
         /**
          * The foreground color for array symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly arrayForeground?: Hwb;
+        arrayForeground?: Hwb;
         /**
          * The foreground color for boolean symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly booleanForeground?: Hwb;
+        booleanForeground?: Hwb;
         /**
          * The foreground color for class symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly classForeground?: Hwb;
+        classForeground?: Hwb;
         /**
          * The foreground color for color symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly colorForeground?: Hwb;
+        colorForeground?: Hwb;
         /**
          * The foreground color for constant symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly constantForeground?: Hwb;
+        constantForeground?: Hwb;
         /**
          * The foreground color for constructor symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly constructorForeground?: Hwb;
+        constructorForeground?: Hwb;
         /**
          * The foreground color for enumerator symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly enumeratorForeground?: Hwb;
+        enumeratorForeground?: Hwb;
         /**
          * The foreground color for enumerator member symbols. These symbols appear
          * in the outline, breadcrumb, and suggest widget.
          */
-        readonly enumeratorMemberForeground?: Hwb;
+        enumeratorMemberForeground?: Hwb;
         /**
          * The foreground color for event symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly eventForeground?: Hwb;
+        eventForeground?: Hwb;
         /**
          * The foreground color for field symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly fieldForeground?: Hwb;
+        fieldForeground?: Hwb;
         /**
          * The foreground color for file symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly fileForeground?: Hwb;
+        fileForeground?: Hwb;
         /**
          * The foreground color for folder symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly folderForeground?: Hwb;
+        folderForeground?: Hwb;
         /**
          * The foreground color for function symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly functionForeground?: Hwb;
+        functionForeground?: Hwb;
         /**
          * The foreground color for interface symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly interfaceForeground?: Hwb;
+        interfaceForeground?: Hwb;
         /**
          * The foreground color for key symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly keyForeground?: Hwb;
+        keyForeground?: Hwb;
         /**
          * The foreground color for keyword symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly keywordForeground?: Hwb;
+        keywordForeground?: Hwb;
         /**
          * The foreground color for method symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly methodForeground?: Hwb;
+        methodForeground?: Hwb;
         /**
          * The foreground color for module symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly moduleForeground?: Hwb;
+        moduleForeground?: Hwb;
         /**
          * The foreground color for namespace symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly namespaceForeground?: Hwb;
+        namespaceForeground?: Hwb;
         /**
          * The foreground color for null symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly nullForeground?: Hwb;
+        nullForeground?: Hwb;
         /**
          * The foreground color for number symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly numberForeground?: Hwb;
+        numberForeground?: Hwb;
         /**
          * The foreground color for object symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly objectForeground?: Hwb;
+        objectForeground?: Hwb;
         /**
          * The foreground color for operator symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly operatorForeground?: Hwb;
+        operatorForeground?: Hwb;
         /**
          * The foreground color for package symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly packageForeground?: Hwb;
+        packageForeground?: Hwb;
         /**
          * The foreground color for property symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly propertyForeground?: Hwb;
+        propertyForeground?: Hwb;
         /**
          * The foreground color for reference symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly referenceForeground?: Hwb;
+        referenceForeground?: Hwb;
         /**
          * The foreground color for snippet symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly snippetForeground?: Hwb;
+        snippetForeground?: Hwb;
         /**
          * The foreground color for string symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly stringForeground?: Hwb;
+        stringForeground?: Hwb;
         /**
          * The foreground color for struct symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly structForeground?: Hwb;
+        structForeground?: Hwb;
         /**
          * The foreground color for text symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly textForeground?: Hwb;
+        textForeground?: Hwb;
         /**
          * The foreground color for type parameter symbols. These symbols appear in
          * the outline, breadcrumb, and suggest widget.
          */
-        readonly typeParameterForeground?: Hwb;
+        typeParameterForeground?: Hwb;
         /**
          * The foreground color for unit symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly unitForeground?: Hwb;
+        unitForeground?: Hwb;
         /**
          * The foreground color for variable symbols. These symbols appear in the
          * outline, breadcrumb, and suggest widget.
          */
-        readonly variableForeground?: Hwb;
-    };
-    readonly tab?: {
+        variableForeground?: Hwb;
+    }>;
+    tab?: Readonly<{
         /**
          * Active tab background color in an active group. Tabs are the containers
          * for editors in the editor area. Multiple tabs can be opened in one editor
          * group. There can be multiple editor groups.
          */
-        readonly activeBackground?: Hwb;
+        activeBackground?: Hwb;
         /**
          * Border on the bottom of an active tab. Tabs are the containers for
          * editors in the editor area. Multiple tabs can be opened in one editor
          * group. There can be multiple editor groups.
          */
-        readonly activeBorder?: Hwb;
+        activeBorder?: Hwb;
         /**
          * Border to the top of an active tab. Tabs are the containers for editors
          * in the editor area. Multiple tabs can be opened in one editor group.
          * There can be multiple editor groups.
          */
-        readonly activeBorderTop?: Hwb;
+        activeBorderTop?: Hwb;
         /**
          * Active tab foreground color in an active group. Tabs are the containers
          * for editors in the editor area. Multiple tabs can be opened in one editor
          * group. There can be multiple editor groups.
          */
-        readonly activeForeground?: Hwb;
+        activeForeground?: Hwb;
         /**
          * Border on the top of modified active tabs in an active group. Tabs are
          * the containers for editors in the editor area. Multiple tabs can be
          * opened in one editor group. There can be multiple editor groups.
          */
-        readonly activeModifiedBorder?: Hwb;
+        activeModifiedBorder?: Hwb;
         /**
          * Border around tabs. Tabs are the containers for editors in the editor
          * area. Multiple tabs can be opened in one editor group. There can be
          * multiple editor groups.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Color of dividers between tabs.
          */
-        readonly divider?: Hwb;
+        divider?: Hwb;
         /**
          * Border between tabs to indicate that a tab can be inserted between two
          * tabs. Tabs are the containers for editors in the editor area. Multiple
          * tabs can be opened in one editor group. There can be multiple editor
          * groups.
          */
-        readonly dragAndDropBorder?: Hwb;
+        dragAndDropBorder?: Hwb;
         /**
          * Tab background color when hovering. Tabs are the containers for editors
          * in the editor area. Multiple tabs can be opened in one editor group.
          * There can be multiple editor groups.
          */
-        readonly hoverBackground?: Hwb;
+        hoverBackground?: Hwb;
         /**
          * Border to highlight tabs when hovering. Tabs are the containers for
          * editors in the editor area. Multiple tabs can be opened in one editor
          * group. There can be multiple editor groups.
          */
-        readonly hoverBorder?: Hwb;
+        hoverBorder?: Hwb;
         /**
          * Tab foreground color when hovering. Tabs are the containers for editors
          * in the editor area. Multiple tabs can be opened in one editor group.
          * There can be multiple editor groups.
          */
-        readonly hoverForeground?: Hwb;
+        hoverForeground?: Hwb;
         /**
          * Inactive tab background color in an active group. Tabs are the containers
          * for editors in the editor area. Multiple tabs can be opened in one editor
          * group. There can be multiple editor groups.
          */
-        readonly inactiveBackground?: Hwb;
+        inactiveBackground?: Hwb;
         /**
          * Inactive tab foreground color in an active group. Tabs are the containers
          * for editors in the editor area. Multiple tabs can be opened in one editor
          * group. There can be multiple editor groups.
          */
-        readonly inactiveForeground?: Hwb;
+        inactiveForeground?: Hwb;
         /**
          * Border on the top of modified inactive tabs in an active group. Tabs are
          * the containers for editors in the editor area. Multiple tabs can be
          * opened in one editor group. There can be multiple editor groups.
          */
-        readonly inactiveModifiedBorder?: Hwb;
+        inactiveModifiedBorder?: Hwb;
         /**
          * Border to separate pinned tabs from other tabs. Tabs are the containers
          * for editors in the editor area. Multiple tabs can be opened in one editor
          * group. There can be multiple editor groups.
          */
-        readonly lastPinnedBorder?: Hwb;
+        lastPinnedBorder?: Hwb;
         /**
          * Background of a selected tab. Tabs are the containers for editors in the
          * editor area. Multiple tabs can be opened in one editor group. There can
          * be multiple editor groups.
          */
-        readonly selectedBackground?: Hwb;
+        selectedBackground?: Hwb;
         /**
          * Border to the top of a selected tab. Tabs are the containers for editors
          * in the editor area. Multiple tabs can be opened in one editor group.
          * There can be multiple editor groups.
          */
-        readonly selectedBorderTop?: Hwb;
+        selectedBorderTop?: Hwb;
         /**
          * Foreground of a selected tab. Tabs are the containers for editors in the
          * editor area. Multiple tabs can be opened in one editor group. There can
          * be multiple editor groups.
          */
-        readonly selectedForeground?: Hwb;
+        selectedForeground?: Hwb;
         /**
          * Active tab background color in an unfocused group. Tabs are the
          * containers for editors in the editor area. Multiple tabs can be opened in
          * one editor group. There can be multiple editor groups.
          */
-        readonly unfocusedActiveBackground?: Hwb;
+        unfocusedActiveBackground?: Hwb;
         /**
          * Border on the bottom of an active tab in an unfocused group. Tabs are the
          * containers for editors in the editor area. Multiple tabs can be opened in
          * one editor group. There can be multiple editor groups.
          */
-        readonly unfocusedActiveBorder?: Hwb;
+        unfocusedActiveBorder?: Hwb;
         /**
          * Border to the top of an active tab in an unfocused group. Tabs are the
          * containers for editors in the editor area. Multiple tabs can be opened in
          * one editor group. There can be multiple editor groups.
          */
-        readonly unfocusedActiveBorderTop?: Hwb;
+        unfocusedActiveBorderTop?: Hwb;
         /**
          * Active tab foreground color in an unfocused group. Tabs are the
          * containers for editors in the editor area. Multiple tabs can be opened in
          * one editor group. There can be multiple editor groups.
          */
-        readonly unfocusedActiveForeground?: Hwb;
+        unfocusedActiveForeground?: Hwb;
         /**
          * Border on the top of modified active tabs in an unfocused group. Tabs are
          * the containers for editors in the editor area. Multiple tabs can be
          * opened in one editor group. There can be multiple editor groups.
          */
-        readonly unfocusedActiveModifiedBorder?: Hwb;
+        unfocusedActiveModifiedBorder?: Hwb;
         /**
          * Tab background color in an unfocused group when hovering. Tabs are the
          * containers for editors in the editor area. Multiple tabs can be opened in
          * one editor group. There can be multiple editor groups.
          */
-        readonly unfocusedHoverBackground?: Hwb;
+        unfocusedHoverBackground?: Hwb;
         /**
          * Border to highlight tabs in an unfocused group when hovering. Tabs are
          * the containers for editors in the editor area. Multiple tabs can be
          * opened in one editor group. There can be multiple editor groups.
          */
-        readonly unfocusedHoverBorder?: Hwb;
+        unfocusedHoverBorder?: Hwb;
         /**
          * Tab foreground color in an unfocused group when hovering. Tabs are the
          * containers for editors in the editor area. Multiple tabs can be opened in
          * one editor group. There can be multiple editor groups.
          */
-        readonly unfocusedHoverForeground?: Hwb;
+        unfocusedHoverForeground?: Hwb;
         /**
          * Inactive tab background color in an unfocused group. Tabs are the
          * containers for editors in the editor area. Multiple tabs can be opened in
          * one editor group. There can be multiple editor groups.
          */
-        readonly unfocusedInactiveBackground?: Hwb;
+        unfocusedInactiveBackground?: Hwb;
         /**
          * Inactive tab foreground color in an unfocused group. Tabs are the
          * containers for editors in the editor area. Multiple tabs can be opened in
          * one editor group. There can be multiple editor groups.
          */
-        readonly unfocusedInactiveForeground?: Hwb;
+        unfocusedInactiveForeground?: Hwb;
         /**
          * Border on the top of modified inactive tabs in an unfocused group. Tabs
          * are the containers for editors in the editor area. Multiple tabs can be
          * opened in one editor group. There can be multiple editor groups.
          */
-        readonly unfocusedInactiveModifiedBorder?: Hwb;
-    };
-    readonly terminal?: {
+        unfocusedInactiveModifiedBorder?: Hwb;
+    }>;
+    terminal?: Readonly<{
         /**
          * 'Black' ANSI color in the terminal.
          */
-        readonly ansiBlack?: Hwb;
+        ansiBlack?: Hwb;
         /**
          * 'Blue' ANSI color in the terminal.
          */
-        readonly ansiBlue?: Hwb;
+        ansiBlue?: Hwb;
         /**
          * 'BrightBlack' ANSI color in the terminal.
          */
-        readonly ansiBrightBlack?: Hwb;
+        ansiBrightBlack?: Hwb;
         /**
          * 'BrightBlue' ANSI color in the terminal.
          */
-        readonly ansiBrightBlue?: Hwb;
+        ansiBrightBlue?: Hwb;
         /**
          * 'BrightCyan' ANSI color in the terminal.
          */
-        readonly ansiBrightCyan?: Hwb;
+        ansiBrightCyan?: Hwb;
         /**
          * 'BrightGreen' ANSI color in the terminal.
          */
-        readonly ansiBrightGreen?: Hwb;
+        ansiBrightGreen?: Hwb;
         /**
          * 'BrightMagenta' ANSI color in the terminal.
          */
-        readonly ansiBrightMagenta?: Hwb;
+        ansiBrightMagenta?: Hwb;
         /**
          * 'BrightRed' ANSI color in the terminal.
          */
-        readonly ansiBrightRed?: Hwb;
+        ansiBrightRed?: Hwb;
         /**
          * 'BrightWhite' ANSI color in the terminal.
          */
-        readonly ansiBrightWhite?: Hwb;
+        ansiBrightWhite?: Hwb;
         /**
          * 'BrightYellow' ANSI color in the terminal.
          */
-        readonly ansiBrightYellow?: Hwb;
+        ansiBrightYellow?: Hwb;
         /**
          * 'Cyan' ANSI color in the terminal.
          */
-        readonly ansiCyan?: Hwb;
+        ansiCyan?: Hwb;
         /**
          * 'Green' ANSI color in the terminal.
          */
-        readonly ansiGreen?: Hwb;
+        ansiGreen?: Hwb;
         /**
          * 'Magenta' ANSI color in the terminal.
          */
-        readonly ansiMagenta?: Hwb;
+        ansiMagenta?: Hwb;
         /**
          * 'Red' ANSI color in the terminal.
          */
-        readonly ansiRed?: Hwb;
+        ansiRed?: Hwb;
         /**
          * 'White' ANSI color in the terminal.
          */
-        readonly ansiWhite?: Hwb;
+        ansiWhite?: Hwb;
         /**
          * 'Yellow' ANSI color in the terminal.
          */
-        readonly ansiYellow?: Hwb;
+        ansiYellow?: Hwb;
         /**
          * The background color of the terminal, this allows coloring the terminal
          * differently to the panel.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * The color of the border that separates split panes within the terminal.
          * This defaults to panel.border.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Background color when dragging on top of terminals. The color should have
          * transparency so that the terminal contents can still shine through.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly dropBackground?: Hwb;
+        dropBackground?: Hwb;
         /**
          * Color of the current search match in the terminal. The color must not be
          * opaque so as not to hide underlying terminal content.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly findMatchBackground?: Hwb;
+        findMatchBackground?: Hwb;
         /**
          * Border color of the current search match in the terminal.
          */
-        readonly findMatchBorder?: Hwb;
+        findMatchBorder?: Hwb;
         /**
          * Color of the other search matches in the terminal. The color must not be
          * opaque so as not to hide underlying terminal content.
          *
          * Needs transparency: an opaque value hides what lies under it.
          */
-        readonly findMatchHighlightBackground?: Hwb;
+        findMatchHighlightBackground?: Hwb;
         /**
          * Border color of the other search matches in the terminal.
          */
-        readonly findMatchHighlightBorder?: Hwb;
+        findMatchHighlightBorder?: Hwb;
         /**
          * The foreground color of the terminal.
          */
-        readonly foreground?: Hwb;
+        foreground?: Hwb;
         /**
          * Highlight below the word for which a hover is shown. The color must not
          * be opaque so as not to hide underlying decorations.
          */
-        readonly hoverHighlightBackground?: Hwb;
+        hoverHighlightBackground?: Hwb;
         /**
          * The selection background color of the terminal when it does not have
          * focus.
          */
-        readonly inactiveSelectionBackground?: Hwb;
+        inactiveSelectionBackground?: Hwb;
         /**
          * Foreground color of the terminal initial hint.
          */
-        readonly initialHintForeground?: Hwb;
+        initialHintForeground?: Hwb;
         /**
          * The selection background color of the terminal.
          */
-        readonly selectionBackground?: Hwb;
+        selectionBackground?: Hwb;
         /**
          * The selection foreground color of the terminal. When this is null the
          * selection foreground will be retained and have the minimum contrast ratio
          * feature applied.
          */
-        readonly selectionForeground?: Hwb;
+        selectionForeground?: Hwb;
         /**
          * Border on the side of the terminal tab in the panel. This defaults to
          * tab.activeBorder.
          */
-        readonly 'tab.activeBorder'?: Hwb;
-    };
-    readonly terminalCommandDecoration?: {
+        'tab.activeBorder'?: Hwb;
+    }>;
+    terminalCommandDecoration?: Readonly<{
         /**
          * The default terminal command decoration background color.
          */
-        readonly defaultBackground?: Hwb;
+        defaultBackground?: Hwb;
         /**
          * The terminal command decoration background color for error commands.
          */
-        readonly errorBackground?: Hwb;
+        errorBackground?: Hwb;
         /**
          * The terminal command decoration background color for successful commands.
          */
-        readonly successBackground?: Hwb;
-    };
-    readonly terminalCommandGuide?: {
+        successBackground?: Hwb;
+    }>;
+    terminalCommandGuide?: Readonly<{
         /**
          * The foreground color of the terminal command guide that appears to the
          * left of a command and its output on hover.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly terminalCursor?: {
+        foreground?: Hwb;
+    }>;
+    terminalCursor?: Readonly<{
         /**
          * The background color of the terminal cursor. Allows customizing the color
          * of a character overlapped by a block cursor.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * The foreground color of the terminal cursor.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly terminalOverviewRuler?: {
+        foreground?: Hwb;
+    }>;
+    terminalOverviewRuler?: Readonly<{
         /**
          * The overview ruler left-side border color.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * The overview ruler cursor color.
          */
-        readonly cursorForeground?: Hwb;
+        cursorForeground?: Hwb;
         /**
          * Overview ruler marker color for find matches in the terminal.
          */
-        readonly findMatchForeground?: Hwb;
-    };
-    readonly terminalStickyScroll?: {
+        findMatchForeground?: Hwb;
+    }>;
+    terminalStickyScroll?: Readonly<{
         /**
          * The background color of the sticky scroll overlay in the terminal.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * The border of the sticky scroll overlay in the terminal.
          */
-        readonly border?: Hwb;
-    };
-    readonly terminalStickyScrollHover?: {
+        border?: Hwb;
+    }>;
+    terminalStickyScrollHover?: Readonly<{
         /**
          * The background color of the sticky scroll overlay in the terminal when
          * hovered.
          */
-        readonly background?: Hwb;
-    };
-    readonly terminalSymbolIcon?: {
+        background?: Hwb;
+    }>;
+    terminalSymbolIcon?: Readonly<{
         /**
          * The foreground color for an alias icon. These icons will appear in the
          * terminal suggest widget.
          */
-        readonly aliasForeground?: Hwb;
+        aliasForeground?: Hwb;
         /**
          * The foreground color for an argument icon. These icons will appear in the
          * terminal suggest widget.
          */
-        readonly argumentForeground?: Hwb;
+        argumentForeground?: Hwb;
         /**
          * The foreground color for a branch icon. These icons will appear in the
          * terminal suggest widget.
          */
-        readonly branchForeground?: Hwb;
+        branchForeground?: Hwb;
         /**
          * The foreground color for a commit icon. These icons will appear in the
          * terminal suggest widget.
          */
-        readonly commitForeground?: Hwb;
+        commitForeground?: Hwb;
         /**
          * The foreground color for a file icon. These icons will appear in the
          * terminal suggest widget.
          */
-        readonly fileForeground?: Hwb;
+        fileForeground?: Hwb;
         /**
          * The foreground color for an flag icon. These icons will appear in the
          * terminal suggest widget.
          */
-        readonly flagForeground?: Hwb;
+        flagForeground?: Hwb;
         /**
          * The foreground color for a folder icon. These icons will appear in the
          * terminal suggest widget.
          */
-        readonly folderForeground?: Hwb;
+        folderForeground?: Hwb;
         /**
          * The foreground color for an inline suggestion icon. These icons will
          * appear in the terminal suggest widget.
          */
-        readonly inlineSuggestionForeground?: Hwb;
+        inlineSuggestionForeground?: Hwb;
         /**
          * The foreground color for a method icon. These icons will appear in the
          * terminal suggest widget.
          */
-        readonly methodForeground?: Hwb;
+        methodForeground?: Hwb;
         /**
          * The foreground color for an option icon. These icons will appear in the
          * terminal suggest widget.
          */
-        readonly optionForeground?: Hwb;
+        optionForeground?: Hwb;
         /**
          * The foreground color for an enum member icon. These icons will appear in
          * the terminal suggest widget.
          */
-        readonly optionValueForeground?: Hwb;
+        optionValueForeground?: Hwb;
         /**
          * The foreground color for a completed pull request icon. These icons will
          * appear in the terminal suggest widget.
          */
-        readonly pullRequestDoneForeground?: Hwb;
+        pullRequestDoneForeground?: Hwb;
         /**
          * The foreground color for a pull request icon. These icons will appear in
          * the terminal suggest widget.
          */
-        readonly pullRequestForeground?: Hwb;
+        pullRequestForeground?: Hwb;
         /**
          * The foreground color for a remote icon. These icons will appear in the
          * terminal suggest widget.
          */
-        readonly remoteForeground?: Hwb;
+        remoteForeground?: Hwb;
         /**
          * The foreground color for a stash icon. These icons will appear in the
          * terminal suggest widget.
          */
-        readonly stashForeground?: Hwb;
+        stashForeground?: Hwb;
         /**
          * The foreground color for a symbolic link file icon. These icons will
          * appear in the terminal suggest widget.
          */
-        readonly symbolicLinkFileForeground?: Hwb;
+        symbolicLinkFileForeground?: Hwb;
         /**
          * The foreground color for a symbolic link folder icon. These icons will
          * appear in the terminal suggest widget.
          */
-        readonly symbolicLinkFolderForeground?: Hwb;
+        symbolicLinkFolderForeground?: Hwb;
         /**
          * The foreground color for a plaintext suggestion. These icons will appear
          * in the terminal suggest widget.
          */
-        readonly symbolText?: Hwb;
+        symbolText?: Hwb;
         /**
          * The foreground color for a tag icon. These icons will appear in the
          * terminal suggest widget.
          */
-        readonly tagForeground?: Hwb;
-    };
-    readonly testing?: {
+        tagForeground?: Hwb;
+    }>;
+    testing?: Readonly<{
         /**
          * Background for the badge indicating execution count.
          */
-        readonly coverCountBadgeBackground?: Hwb;
+        coverCountBadgeBackground?: Hwb;
         /**
          * Foreground for the badge indicating execution count.
          */
-        readonly coverCountBadgeForeground?: Hwb;
+        coverCountBadgeForeground?: Hwb;
         /**
          * Background color of text that was covered.
          */
-        readonly coveredBackground?: Hwb;
+        coveredBackground?: Hwb;
         /**
          * Border color of text that was covered.
          */
-        readonly coveredBorder?: Hwb;
+        coveredBorder?: Hwb;
         /**
          * Gutter color of regions where code was covered.
          */
-        readonly coveredGutterBackground?: Hwb;
+        coveredGutterBackground?: Hwb;
         /**
          * Minimap color of regions where code was covered.
          */
-        readonly coveredMinimapBackground?: Hwb;
+        coveredMinimapBackground?: Hwb;
         /**
          * Color for the 'Errored' icon in the test explorer.
          */
-        readonly iconErrored?: Hwb;
+        iconErrored?: Hwb;
         /**
          * Retired color for the 'Errored' icon in the test explorer.
          */
-        readonly 'iconErrored.retired'?: Hwb;
+        'iconErrored.retired'?: Hwb;
         /**
          * Color for the 'failed' icon in the test explorer.
          */
-        readonly iconFailed?: Hwb;
+        iconFailed?: Hwb;
         /**
          * Retired color for the 'failed' icon in the test explorer.
          */
-        readonly 'iconFailed.retired'?: Hwb;
+        'iconFailed.retired'?: Hwb;
         /**
          * Color for the 'passed' icon in the test explorer.
          */
-        readonly iconPassed?: Hwb;
+        iconPassed?: Hwb;
         /**
          * Retired color for the 'passed' icon in the test explorer.
          */
-        readonly 'iconPassed.retired'?: Hwb;
+        'iconPassed.retired'?: Hwb;
         /**
          * Color for the 'Queued' icon in the test explorer.
          */
-        readonly iconQueued?: Hwb;
+        iconQueued?: Hwb;
         /**
          * Retired color for the 'Queued' icon in the test explorer.
          */
-        readonly 'iconQueued.retired'?: Hwb;
+        'iconQueued.retired'?: Hwb;
         /**
          * Color for the 'Skipped' icon in the test explorer.
          */
-        readonly iconSkipped?: Hwb;
+        iconSkipped?: Hwb;
         /**
          * Retired color for the 'Skipped' icon in the test explorer.
          */
-        readonly 'iconSkipped.retired'?: Hwb;
+        'iconSkipped.retired'?: Hwb;
         /**
          * Color for the 'Unset' icon in the test explorer.
          */
-        readonly iconUnset?: Hwb;
+        iconUnset?: Hwb;
         /**
          * Retired color for the 'Unset' icon in the test explorer.
          */
-        readonly 'iconUnset.retired'?: Hwb;
+        'iconUnset.retired'?: Hwb;
         /**
          * Background color of test error messages shown inline in the editor.
          */
-        readonly 'message.error.badgeBackground'?: Hwb;
+        'message.error.badgeBackground'?: Hwb;
         /**
          * Border color of test error messages shown inline in the editor.
          */
-        readonly 'message.error.badgeBorder'?: Hwb;
+        'message.error.badgeBorder'?: Hwb;
         /**
          * Text color of test error messages shown inline in the editor.
          */
-        readonly 'message.error.badgeForeground'?: Hwb;
+        'message.error.badgeForeground'?: Hwb;
         /**
          * Margin color beside error messages shown inline in the editor.
          */
-        readonly 'message.error.lineBackground'?: Hwb;
+        'message.error.lineBackground'?: Hwb;
         /**
          * Text color of test info messages shown inline in the editor.
          */
-        readonly 'message.info.decorationForeground'?: Hwb;
+        'message.info.decorationForeground'?: Hwb;
         /**
          * Margin color beside info messages shown inline in the editor.
          */
-        readonly 'message.info.lineBackground'?: Hwb;
+        'message.info.lineBackground'?: Hwb;
         /**
          * Color of the peek view borders and arrow when peeking a logged message.
          */
-        readonly messagePeekBorder?: Hwb;
+        messagePeekBorder?: Hwb;
         /**
          * Color of the peek view borders and arrow when peeking a logged message.
          */
-        readonly messagePeekHeaderBackground?: Hwb;
+        messagePeekHeaderBackground?: Hwb;
         /**
          * Color of the peek view borders and arrow.
          */
-        readonly peekBorder?: Hwb;
+        peekBorder?: Hwb;
         /**
          * Color of the peek view borders and arrow.
          */
-        readonly peekHeaderBackground?: Hwb;
+        peekHeaderBackground?: Hwb;
         /**
          * Color for 'run' icons in the editor.
          */
-        readonly runAction?: Hwb;
+        runAction?: Hwb;
         /**
          * Background color of text that was not covered.
          */
-        readonly uncoveredBackground?: Hwb;
+        uncoveredBackground?: Hwb;
         /**
          * Border color of text that was not covered.
          */
-        readonly uncoveredBorder?: Hwb;
+        uncoveredBorder?: Hwb;
         /**
          * Background of the widget shown for an uncovered branch.
          */
-        readonly uncoveredBranchBackground?: Hwb;
+        uncoveredBranchBackground?: Hwb;
         /**
          * Gutter color of regions where code not covered.
          */
-        readonly uncoveredGutterBackground?: Hwb;
+        uncoveredGutterBackground?: Hwb;
         /**
          * Minimap color of regions where code was not covered.
          */
-        readonly uncoveredMinimapBackground?: Hwb;
-    };
-    readonly textBlockQuote?: {
+        uncoveredMinimapBackground?: Hwb;
+    }>;
+    textBlockQuote?: Readonly<{
         /**
          * Background color for block quotes in text.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color for block quotes in text.
          */
-        readonly border?: Hwb;
-    };
-    readonly textCodeBlock?: {
+        border?: Hwb;
+    }>;
+    textCodeBlock?: Readonly<{
         /**
          * Background color for code blocks in text.
          */
-        readonly background?: Hwb;
-    };
-    readonly textLink?: {
+        background?: Hwb;
+    }>;
+    textLink?: Readonly<{
         /**
          * Foreground color for links in text when clicked on and on mouse hover.
          */
-        readonly activeForeground?: Hwb;
+        activeForeground?: Hwb;
         /**
          * Foreground color for links in text.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly textPreformat?: {
+        foreground?: Hwb;
+    }>;
+    textPreformat?: Readonly<{
         /**
          * Background color for preformatted text segments.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Border color for preformatted text segments.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Foreground color for preformatted text segments.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly textSeparator?: {
+        foreground?: Hwb;
+    }>;
+    textSeparator?: Readonly<{
         /**
          * Color for text separators.
          */
-        readonly foreground?: Hwb;
-    };
-    readonly titleBar?: {
+        foreground?: Hwb;
+    }>;
+    titleBar?: Readonly<{
         /**
          * Title bar background when the window is active.
          */
-        readonly activeBackground?: Hwb;
+        activeBackground?: Hwb;
         /**
          * Title bar foreground when the window is active.
          */
-        readonly activeForeground?: Hwb;
+        activeForeground?: Hwb;
         /**
          * Title bar border color.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Title bar background when the window is inactive.
          */
-        readonly inactiveBackground?: Hwb;
+        inactiveBackground?: Hwb;
         /**
          * Title bar foreground when the window is inactive.
          */
-        readonly inactiveForeground?: Hwb;
-    };
-    readonly toolbar?: {
+        inactiveForeground?: Hwb;
+    }>;
+    toolbar?: Readonly<{
         /**
          * Toolbar background when holding the mouse over actions.
          */
-        readonly activeBackground?: Hwb;
+        activeBackground?: Hwb;
         /**
          * Toolbar background when hovering over actions using the mouse.
          */
-        readonly hoverBackground?: Hwb;
+        hoverBackground?: Hwb;
         /**
          * Toolbar outline when hovering over actions using the mouse.
          */
-        readonly hoverOutline?: Hwb;
-    };
-    readonly tree?: {
+        hoverOutline?: Hwb;
+    }>;
+    tree?: Readonly<{
         /**
          * Tree stroke color for the indentation guides that are not active.
          */
-        readonly inactiveIndentGuidesStroke?: Hwb;
+        inactiveIndentGuidesStroke?: Hwb;
         /**
          * Tree stroke color for the indentation guides.
          */
-        readonly indentGuidesStroke?: Hwb;
+        indentGuidesStroke?: Hwb;
         /**
          * Table border color between columns.
          */
-        readonly tableColumnsBorder?: Hwb;
+        tableColumnsBorder?: Hwb;
         /**
          * Background color for odd table rows.
          */
-        readonly tableOddRowsBackground?: Hwb;
-    };
-    readonly walkthrough?: {
+        tableOddRowsBackground?: Hwb;
+    }>;
+    walkthrough?: Readonly<{
         /**
          * Foreground color of the heading of each walkthrough step.
          */
-        readonly 'stepTitle.foreground'?: Hwb;
-    };
-    readonly walkThrough?: {
+        'stepTitle.foreground'?: Hwb;
+    }>;
+    walkThrough?: Readonly<{
         /**
          * Background color for the embedded editors on the Interactive Playground.
          */
-        readonly embeddedEditorBackground?: Hwb;
-    };
-    readonly welcomePage?: {
+        embeddedEditorBackground?: Hwb;
+    }>;
+    welcomePage?: Readonly<{
         /**
          * Background color for the Welcome page.
          */
-        readonly background?: Hwb;
+        background?: Hwb;
         /**
          * Foreground color for the Welcome page progress bars.
          */
-        readonly 'progress.background'?: Hwb;
+        'progress.background'?: Hwb;
         /**
          * Background color for the Welcome page progress bars.
          */
-        readonly 'progress.foreground'?: Hwb;
+        'progress.foreground'?: Hwb;
         /**
          * Background color for the tiles on the Welcome page.
          */
-        readonly tileBackground?: Hwb;
+        tileBackground?: Hwb;
         /**
          * Border color for the tiles on the Welcome page.
          */
-        readonly tileBorder?: Hwb;
+        tileBorder?: Hwb;
         /**
          * Hover background color for the tiles on the Welcome.
          */
-        readonly tileHoverBackground?: Hwb;
-    };
-    readonly widget?: {
+        tileHoverBackground?: Hwb;
+    }>;
+    widget?: Readonly<{
         /**
          * Border color of widgets such as find/replace inside the editor.
          */
-        readonly border?: Hwb;
+        border?: Hwb;
         /**
          * Shadow color of widgets such as find/replace inside the editor.
          */
-        readonly shadow?: Hwb;
-    };
-    readonly window?: {
+        shadow?: Hwb;
+    }>;
+    window?: Readonly<{
         /**
          * The color used for the border of the window when it is active on macOS or
          * Linux. Requires custom title bar style and custom or hidden window
          * controls on Linux.
          */
-        readonly activeBorder?: Hwb;
+        activeBorder?: Hwb;
         /**
          * The color used for the border of the window when it is inactive on macOS
          * or Linux. Requires custom title bar style and custom or hidden window
          * controls on Linux.
          */
-        readonly inactiveBorder?: Hwb;
-    };
-};
+        inactiveBorder?: Hwb;
+    }>;
+}>;

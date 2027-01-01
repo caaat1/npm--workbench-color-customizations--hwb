@@ -1,7 +1,7 @@
-type CallSplitOptions = {
-  readonly open: number
-  readonly text: string
-}
+type CallSplitOptions = Readonly<{
+  open: number
+  text: string
+}>
 
 const bracketOpening = '([{'
 const bracketClosing = ')]}'

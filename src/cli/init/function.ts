@@ -8,14 +8,14 @@ import { readSettings } from '../../settings/read/function.ts'
 import { writeCount } from '../../text/count/write/function.ts'
 import type { CliRun } from '../run/type.ts'
 
-type CliInitOptions = {
-  readonly cwd: string
-  readonly palette: string
-}
+type CliInitOptions = Readonly<{
+  cwd: string
+  palette: string
+}>
 
-type CliInitWrite = {
-  readonly isWritten: boolean
-}
+type CliInitWrite = Readonly<{
+  isWritten: boolean
+}>
 
 async function writeNew(file: string, text: string): Promise<CliInitWrite> {
   /* eslint-disable-next-line security/detect-non-literal-fs-filename --

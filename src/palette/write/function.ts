@@ -5,10 +5,10 @@ import { writeCount } from '../../text/count/write/function.ts'
 import { writeTypescriptKey } from '../../typescript/key/write/function.ts'
 import { WorkbenchColorCustomizations } from '../../workbench/colorCustomizations/class.ts'
 
-type PaletteWriteOptions = {
-  readonly settings: Readonly<Record<string, unknown>>
-  readonly specifier: string
-}
+type PaletteWriteOptions = Readonly<{
+  settings: Readonly<Record<string, unknown>>
+  specifier: string
+}>
 
 type PaletteColour = readonly [string, Hwb]
 

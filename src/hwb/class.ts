@@ -14,28 +14,29 @@ const precisionPercent = 2
 const precisionAlpha = 3
 const patternHexDigit = /^[\da-f]+$/iv
 
-type Channel = {
-  readonly decimals: number
-  readonly label: string
-  readonly max: number
-  readonly value: number
-}
+type Channel = Readonly<{
+  decimals: number
+  label: string
+  max: number
+  value: number
+}>
 
-type Rgb = {
-  readonly blue: number
-  readonly green: number
-  readonly red: number
-}
+type Rgb = Readonly<{
+  blue: number
+  green: number
+  red: number
+}>
 
-type Rgba = Rgb & {
-  readonly alpha: number
-}
+type Rgba = Readonly<{
+  alpha: number
+}> &
+  Rgb
 
-type HwbChannels = {
-  readonly blackness: number
-  readonly hue: number
-  readonly whiteness: number
-}
+type HwbChannels = Readonly<{
+  blackness: number
+  hue: number
+  whiteness: number
+}>
 
 function roundTo(value: number, decimals: number): number {
   return Number(value.toFixed(decimals))

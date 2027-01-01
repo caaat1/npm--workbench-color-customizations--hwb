@@ -1,7 +1,7 @@
-export type RegistryEntry = {
-  readonly defaultAlpha?: string | undefined
-  readonly deprecationMessage?: string | undefined
-  readonly description?: string | undefined
-  readonly name: string
-  readonly requiresTransparency: boolean
-}
+export type RegistryEntry = Readonly<{
+  defaultAlpha?: string | undefined
+  deprecationMessage?: string | undefined
+  description?: string | undefined
+  name: string
+  requiresTransparency: boolean
+}>

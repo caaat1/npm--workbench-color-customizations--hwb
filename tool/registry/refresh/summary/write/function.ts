@@ -1,10 +1,10 @@
 import type { VscodeInstall } from '../../../../vscode/install/type.ts'
 import type { RegistryRefresh } from '../../type.ts'
 
-type RefreshSummaryWriteOptions = {
-  readonly install: Pick<VscodeInstall, 'commit' | 'version'>
-  readonly refresh: RegistryRefresh
-}
+type RefreshSummaryWriteOptions = Readonly<{
+  install: Pick<VscodeInstall, 'commit' | 'version'>
+  refresh: RegistryRefresh
+}>
 
 const commitShortLength = 8
 

@@ -20,7 +20,7 @@ const disableKeywordPrefix =
 const header = [
   "import type { Hwb } from '../../../hwb/class.ts'",
   '',
-  'export type WorkbenchColorCustomizationsInit = {',
+  'export type WorkbenchColorCustomizationsInit = Readonly<{',
 ]
 
 function wrap(text: string, width: number): readonly string[] {
@@ -121,7 +121,7 @@ function writeMembers(
       .map((entry) => [
         ...writeJsdoc(entry, indent),
         ...writeDisable(entry, indent),
-        `${indent}readonly ${writeTypescriptKey(entry.name)}?: Hwb`,
+        `${indent}${writeTypescriptKey(entry.name)}?: Hwb`,
       ])
   )
 }
@@ -129,9 +129,9 @@ function writeMembers(
 function writeGroup([group, entries]: RegistryGroup): string[] {
   const indent = writeIndent(depthGroup)
   return [
-    `${indent}readonly ${writeTypescriptKey(group)}?: {`,
+    `${indent}${writeTypescriptKey(group)}?: Readonly<{`,
     ...writeMembers(entries, depthMember),
-    `${indent}}`,
+    `${indent}}>`,
   ]
 }
 
@@ -152,5 +152,5 @@ export function generateRegistryType(registry: Registry): string {
     writeMembers(findBase(registry), depthGroup),
     ...groups.map((group) => writeGroup(group)),
   ].filter((block) => block.length > 0)
-  return [...header, ...separate(blocks), '}', ''].join('\n')
+  return [...header, ...separate(blocks), '}>', ''].join('\n')
 }

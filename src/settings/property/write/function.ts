@@ -1,12 +1,12 @@
 import type { SettingsLayout } from '../../layout/type.ts'
 import { writeSettingsValue } from '../../value/write/function.ts'
 
-type SettingsPropertyWriteOptions = {
-  readonly indent: string
-  readonly key: string
-  readonly layout: SettingsLayout
-  readonly value: unknown
-}
+type SettingsPropertyWriteOptions = Readonly<{
+  indent: string
+  key: string
+  layout: SettingsLayout
+  value: unknown
+}>
 
 export function writeSettingsProperty({
   indent,

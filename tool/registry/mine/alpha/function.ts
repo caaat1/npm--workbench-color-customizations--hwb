@@ -2,15 +2,16 @@ import { findCall } from '../../../vscode/call/find/function.ts'
 import { splitCall } from '../../../vscode/call/split/function.ts'
 import { vscodeRegisterArgument } from '../../../vscode/register/argument/const.ts'
 
-type RegistryAlphaMineOptions = {
-  readonly bundle: string
-  readonly defaults: string | undefined
-  readonly registerColor: string
-}
+type RegistryAlphaMineOptions = Readonly<{
+  bundle: string
+  defaults: string | undefined
+  registerColor: string
+}>
 
-type AliasFindOptions = RegistryAlphaMineOptions & {
-  readonly alias: string
-}
+type AliasFindOptions = Readonly<{
+  alias: string
+}> &
+  RegistryAlphaMineOptions
 
 const aliasHopMax = 3
 const themeOrder = ['dark', 'light', 'hcDark', 'hcLight']

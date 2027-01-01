@@ -5,10 +5,10 @@ import { isRegistryId } from '../../registry/id/check/function.ts'
 import { startSlideServer } from '../../slide/server/start/function.ts'
 import type { CliRun } from '../run/type.ts'
 
-type CliSlideOptions = {
-  readonly cwd: string
-  readonly id: string
-}
+type CliSlideOptions = Readonly<{
+  cwd: string
+  id: string
+}>
 
 export async function runSlide({ cwd, id }: CliSlideOptions): Promise<CliRun> {
   if (!isRegistryId(id)) {

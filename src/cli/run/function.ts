@@ -12,16 +12,16 @@ import { writeSettings } from '../../settings/write/function.ts'
 
 import type { CliRun } from './type.ts'
 
-type CliRunOptions = {
-  readonly argv: readonly string[]
-  readonly cwd: string
-}
+type CliRunOptions = Readonly<{
+  argv: readonly string[]
+  cwd: string
+}>
 
-type CliCommandRunOptions = {
-  readonly command: 'check' | 'init' | 'write'
-  readonly cwd: string
-  readonly palette: string
-}
+type CliCommandRunOptions = Readonly<{
+  command: 'check' | 'init' | 'write'
+  cwd: string
+  palette: string
+}>
 
 const paletteDefault = palettePath
 const slideIdDefault = 'sideBar.background'

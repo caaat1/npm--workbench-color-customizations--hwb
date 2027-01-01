@@ -3,9 +3,9 @@ import path from 'node:path'
 
 import type { VscodeInstall } from '../type.ts'
 
-type VscodeInstallReadOptions = {
-  readonly root: string
-}
+type VscodeInstallReadOptions = Readonly<{
+  root: string
+}>
 
 async function hasApp(folder: string): Promise<boolean> {
   try {

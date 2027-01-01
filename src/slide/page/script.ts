@@ -4,13 +4,13 @@ import { message } from '../../message.ts'
 import type { SlidePageChannel } from './channel/type.ts'
 import { moveSlide } from './move/function.ts'
 
-type SlidePageRow = {
-  readonly channel: SlidePageChannel
-  readonly output: HTMLElement
-  readonly read: (colour: Hwb) => number
-  readonly slider: HTMLInputElement
-  readonly unit: string
-}
+type SlidePageRow = Readonly<{
+  channel: SlidePageChannel
+  output: HTMLElement
+  read: (colour: Hwb) => number
+  slider: HTMLInputElement
+  unit: string
+}>
 
 const saveInterval = 100
 const { page } = message

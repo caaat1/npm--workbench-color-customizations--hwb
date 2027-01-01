@@ -2,10 +2,10 @@ import { compareText } from '../../text/compare/function.ts'
 
 import type { SettingsCompare } from './type.ts'
 
-type SettingsCompareOptions = {
-  readonly actual: Readonly<Record<string, unknown>>
-  readonly expected: Readonly<Record<string, string>>
-}
+type SettingsCompareOptions = Readonly<{
+  actual: Readonly<Record<string, unknown>>
+  expected: Readonly<Record<string, string>>
+}>
 
 function listSorted(ids: readonly string[]): string[] {
   return ids.toSorted((left, right) => compareText(left, right))

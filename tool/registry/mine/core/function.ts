@@ -6,11 +6,11 @@ import { readVscodeText } from '../../../vscode/text/read/function.ts'
 import { mineRegistryAlpha } from '../alpha/function.ts'
 import type { RegistryMined } from '../../mined/type.ts'
 
-type RegistryCoreMineOptions = {
-  readonly bundle: string
-  readonly name: VscodeName
-  readonly nls: readonly unknown[]
-}
+type RegistryCoreMineOptions = Readonly<{
+  bundle: string
+  name: VscodeName
+  nls: readonly unknown[]
+}>
 
 const transparencyMarker = {
   absent: ['', 'void 0', '!1'],

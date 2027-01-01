@@ -1,9 +1,9 @@
-type MessageIdOption = {
-    readonly id: string;
-};
-type MessageStartOption = MessageIdOption & {
-    readonly url: string;
-};
+type MessageIdOption = Readonly<{
+    id: string;
+}>;
+type MessageStartOption = MessageIdOption & Readonly<{
+    url: string;
+}>;
 export declare const message: {
     readonly cli: {
         readonly slideIdUnknown: ({ id }: MessageIdOption) => string;

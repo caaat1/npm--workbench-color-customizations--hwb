@@ -1,11 +1,11 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
-type SettingsFileWriteOptions = {
-  readonly file: string
-  readonly flag?: 'r+' | 'w'
-  readonly text: string
-}
+type SettingsFileWriteOptions = Readonly<{
+  file: string
+  flag?: 'r+' | 'w'
+  text: string
+}>
 
 export async function writeSettingsFile({
   file,

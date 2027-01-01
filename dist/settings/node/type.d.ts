@@ -1,6 +1,6 @@
-export type SettingsNode = {
-    readonly children?: readonly SettingsNode[];
-    readonly length: number;
-    readonly offset: number;
-    readonly value?: unknown;
-};
+export type SettingsNode = Readonly<{
+    children?: readonly SettingsNode[];
+    length: number;
+    offset: number;
+    value?: unknown;
+}>;

@@ -8,9 +8,9 @@ import { generateRegistryType } from './function.ts'
 const header = [
   "import type { Hwb } from '../../../hwb/class.ts'",
   '',
-  'export type WorkbenchColorCustomizationsInit = {',
+  'export type WorkbenchColorCustomizationsInit = Readonly<{',
 ]
-const footer = ['}', '']
+const footer = ['}>', '']
 
 function generateBody(data: unknown): string[] {
   const lines = generateRegistryType(readRegistry(data)).split('\n')
@@ -28,25 +28,25 @@ await test('base IDs come first, then groups, each sorted', () => {
     ])
   )
   assert.deepEqual(body, [
-    '  readonly alpha?: Hwb',
+    '  alpha?: Hwb',
     '',
-    '  readonly zeta?: Hwb',
+    '  zeta?: Hwb',
     '',
-    '  readonly activityBar?: {',
-    '    readonly border?: Hwb',
-    '  }',
+    '  activityBar?: Readonly<{',
+    '    border?: Hwb',
+    '  }>',
     '',
-    '  readonly button?: {',
-    '    readonly background?: Hwb',
+    '  button?: Readonly<{',
+    '    background?: Hwb',
     '',
-    '    readonly foreground?: Hwb',
-    '  }',
+    '    foreground?: Hwb',
+    '  }>',
   ])
 })
 
 await test('a key that is no identifier is quoted', () => {
   const body = generateBody({ checkbox: [{ name: 'disabled.background' }] })
-  assert.ok(body.includes("    readonly 'disabled.background'?: Hwb"))
+  assert.ok(body.includes("    'disabled.background'?: Hwb"))
 })
 
 await test('the transparency note and the deprecation follow the text', () => {
@@ -68,7 +68,7 @@ await test('the transparency note and the deprecation follow the text', () => {
     '   *',
     '   * @deprecated Use other instead.',
     '   */',
-    '  readonly some?: Hwb',
+    '  some?: Hwb',
   ])
 })
 
@@ -92,7 +92,7 @@ await test('whitespace runs and padding collapse to single spaces', () => {
     '  /**',
     '   * Some colour, padded.',
     '   */',
-    '  readonly some?: Hwb',
+    '  some?: Hwb',
   ])
 })
 
@@ -108,17 +108,17 @@ await test('a text starts with a capital and ends a sentence', () => {
     '  /**',
     '   * Shows Unicode, not unicodes.',
     '   */',
-    '  readonly a?: Hwb',
+    '  a?: Hwb',
     '',
     '  /**',
     '   * Asks why?',
     '   */',
-    '  readonly b?: Hwb',
+    '  b?: Hwb',
     '',
     '  /**',
     '   * Says so!',
     '   */',
-    '  readonly c?: Hwb',
+    '  c?: Hwb',
   ])
 })
 
@@ -132,7 +132,7 @@ await test('a deprecation without a text says the text is missing', () => {
     '   *',
     '   * @deprecated Use other instead.',
     '   */',
-    '  readonly old?: Hwb',
+    '  old?: Hwb',
   ])
 })
 
@@ -149,27 +149,27 @@ await test('a key starting with a keyword gets its one-line disable', () => {
     "  // eslint-disable-next-line unicorn/no-keyword-prefix -- VS Code's ID"
   assert.deepEqual(body, [
     disable,
-    '  readonly classForeground?: Hwb',
+    '  classForeground?: Hwb',
     '',
-    '  readonly classic?: Hwb',
+    '  classic?: Hwb',
     '',
-    '  readonly new?: Hwb',
+    '  new?: Hwb',
     '',
     disable,
-    '  readonly newFile?: Hwb',
+    '  newFile?: Hwb',
   ])
 })
 
 await test('an entry with nothing to say gets no comment', () => {
   assert.deepEqual(generateBody({ '(base)': [{ name: 'bare' }] }), [
-    '  readonly bare?: Hwb',
+    '  bare?: Hwb',
   ])
 })
 
 await test('without base IDs the groups start the type', () => {
   assert.deepEqual(generateBody({ group: [{ name: 'leaf' }] }), [
-    '  readonly group?: {',
-    '    readonly leaf?: Hwb',
-    '  }',
+    '  group?: Readonly<{',
+    '    leaf?: Hwb',
+    '  }>',
   ])
 })

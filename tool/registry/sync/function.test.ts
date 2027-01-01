@@ -7,14 +7,16 @@ import { registryGenerateTarget } from '../generate/target/const.ts'
 
 import { syncRegistryType } from './function.ts'
 
-type SyncSeen = {
-  readonly isStale: boolean
-  readonly text: string
-}
+type SyncSeen = Readonly<{
+  isStale: boolean
+  text: string
+}>
 
-async function syncAndRead(options: {
-  readonly isDryRun: boolean
-}): Promise<SyncSeen> {
+async function syncAndRead(
+  options: Readonly<{
+    isDryRun: boolean
+  }>
+): Promise<SyncSeen> {
   const { isStale, pathType } = await syncRegistryType(options)
   return { isStale, text: await readFile(pathType, 'utf8') }
 }

@@ -4,10 +4,10 @@ import type { Registry } from '../../../src/registry/type.ts'
 
 import type { RegistryCompare } from './type.ts'
 
-type RegistryCompareOptions = {
-  readonly after: Registry
-  readonly before: Registry
-}
+type RegistryCompareOptions = Readonly<{
+  after: Registry
+  before: Registry
+}>
 
 function listEntry(registry: Registry): ReadonlyMap<string, string> {
   return new Map(

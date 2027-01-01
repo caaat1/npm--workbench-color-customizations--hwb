@@ -1,10 +1,11 @@
-type MessageIdOption = {
-  readonly id: string
-}
+type MessageIdOption = Readonly<{
+  id: string
+}>
 
-type MessageStartOption = MessageIdOption & {
-  readonly url: string
-}
+type MessageStartOption = MessageIdOption &
+  Readonly<{
+    url: string
+  }>
 
 export const message = {
   cli: {

@@ -8,17 +8,17 @@ import { addSettingsProperty } from '../../property/add/function.ts'
 import { findSettingsPropertyBefore } from '../../property/before/find/function.ts'
 import { readSettings } from '../../read/function.ts'
 
-type SettingsColourWriteOptions = {
-  readonly colour: Hwb
-  readonly id: string
-  readonly text: string
-}
+type SettingsColourWriteOptions = Readonly<{
+  colour: Hwb
+  id: string
+  text: string
+}>
 
-type SettingsColourAddOptions = {
-  readonly hex: string
-  readonly id: string
-  readonly text: string
-}
+type SettingsColourAddOptions = Readonly<{
+  hex: string
+  id: string
+  text: string
+}>
 
 function addColour({ hex, id, text }: SettingsColourAddOptions): string {
   const block = findSettingsNode(text, [settingsKey])

@@ -4,10 +4,10 @@ import { message } from '../../../message.ts'
 import { readSettingsFile } from '../../../settings/file/read/function.ts'
 import { readSettings } from '../../../settings/read/function.ts'
 
-type SlideColourReadOptions = {
-  readonly file: string
-  readonly id: string
-}
+type SlideColourReadOptions = Readonly<{
+  file: string
+  id: string
+}>
 
 export async function readSlideColour({
   file,

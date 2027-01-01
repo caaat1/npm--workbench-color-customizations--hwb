@@ -8,9 +8,9 @@ import {
 
 import { palettePath } from '../../path/const.ts'
 
-type PaletteDecisionBuildOptions = {
-  readonly files?: readonly string[]
-}
+type PaletteDecisionBuildOptions = Readonly<{
+  files?: readonly string[]
+}>
 
 const decided = '2026-11-25'
 const ruleExtraneous = 'import-x/no-extraneous-dependencies'
