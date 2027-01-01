@@ -1,6 +1,6 @@
-type RegistryIdWriteOptions = {
-    readonly group: string;
-    readonly name: string;
-};
+type RegistryIdWriteOptions = Readonly<{
+    group: string;
+    name: string;
+}>;
 export declare function writeRegistryId({ group, name, }: RegistryIdWriteOptions): string;
 export {};

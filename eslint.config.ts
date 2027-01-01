@@ -4,7 +4,6 @@ import {
   buildLayerList,
   buildProject,
   extendRuleEntry,
-  pluginJsonLayer,
   pluginNNamespace,
   pluginTypescriptEslintFile,
   pluginTypescriptEslintLayer,
@@ -27,17 +26,6 @@ function readReadonlyParameterEntry(): Linter.RuleEntry {
     throw new Error(`${ruleReadonlyParameter}: taut decides no relaxation`)
   }
   return found.entry
-}
-
-function readKeyNameCasingEntry(): Linter.RuleEntry {
-  const [, value] =
-    pluginJsonLayer.baseline
-      .flatMap(({ rules }) => Object.entries(rules ?? {}))
-      .find(([name]) => name === ruleKeyNameCasing) ?? []
-  if (value === undefined) {
-    throw new Error(`${ruleKeyNameCasing}: not in the JSON baseline`)
-  }
-  return value
 }
 
 const decision: Decision[] = [
@@ -154,17 +142,6 @@ const decision: Decision[] = [
       'every key in the registry is a group name VS Code chose (modernUI ' +
       'among them), and the one the house added, (base), is set apart ' +
       'by its parentheses',
-    rule: ruleKeyNameCasing,
-  },
-  {
-    decided,
-    entry: extendRuleEntry(readKeyNameCasingEntry(), {
-      ignore: [String.raw`^\$schema$`],
-    }),
-    files: ['registry/schema.json'],
-    kind: 'relaxation',
-    lesson: 'exempt the one name the format reserves, not the file',
-    reason: '$schema is a JSON Schema keyword; the spec fixes its spelling',
     rule: ruleKeyNameCasing,
   },
   {

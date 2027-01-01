@@ -12,22 +12,22 @@ import { readSlideColour } from '../../colour/read/function.ts'
 import type { Slide } from '../../type.ts'
 import { readSlideServerReply } from '../reply/read/function.ts'
 
-type SlideServerStartOptions = {
-  readonly file: string
-  readonly id: string
-}
+type SlideServerStartOptions = Readonly<{
+  file: string
+  id: string
+}>
 
-type SlideServerServeOptions = {
-  readonly authority: string
-  readonly listEvent: () => AsyncIterable<readonly unknown[]>
-  readonly slide: Slide
-}
+type SlideServerServeOptions = Readonly<{
+  authority: string
+  listEvent: () => AsyncIterable<readonly unknown[]>
+  slide: Slide
+}>
 
-type SlideServer = {
-  readonly done: Promise<undefined>
-  readonly server: Server
-  readonly url: string
-}
+type SlideServer = Readonly<{
+  done: Promise<undefined>
+  server: Server
+  url: string
+}>
 
 const host = '127.0.0.1'
 const policy = "default-src 'self'; img-src data:"

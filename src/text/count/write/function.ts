@@ -1,7 +1,7 @@
-type CountWriteOptions = {
-  readonly count: number
-  readonly noun: string
-}
+type CountWriteOptions = Readonly<{
+  count: number
+  noun: string
+}>
 
 export function writeCount({ count, noun }: CountWriteOptions): string {
   if (count === 1) {

@@ -2,21 +2,21 @@ import type { Hwb } from '../../../hwb/class.ts'
 import { message } from '../../../message.ts'
 import type { SlidePageChannel } from '../channel/type.ts'
 
-type SlidePageWriteOptions = {
-  readonly colour: Hwb
-  readonly id: string
-  readonly original: Hwb
-}
+type SlidePageWriteOptions = Readonly<{
+  colour: Hwb
+  id: string
+  original: Hwb
+}>
 
 const percentStep = 0.5
 const percentMax = 100
 
-type SlidePageRowWriteOptions = {
-  readonly channel: SlidePageChannel
-  readonly label: string
-  readonly max?: number
-  readonly step?: number
-}
+type SlidePageRowWriteOptions = Readonly<{
+  channel: SlidePageChannel
+  label: string
+  max?: number
+  step?: number
+}>
 
 const { page } = message
 

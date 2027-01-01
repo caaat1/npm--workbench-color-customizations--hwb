@@ -1,5 +1,5 @@
-export type CliRun = {
-  readonly code: number
-  readonly done?: Promise<undefined>
-  readonly output: string
-}
+export type CliRun = Readonly<{
+  code: number
+  done?: Promise<undefined>
+  output: string
+}>

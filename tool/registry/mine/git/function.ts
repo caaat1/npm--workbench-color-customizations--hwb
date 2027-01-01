@@ -1,9 +1,9 @@
 import type { RegistryMined } from '../../mined/type.ts'
 
-type RegistryGitMineOptions = {
-  readonly gitNls: unknown
-  readonly gitPackage: unknown
-}
+type RegistryGitMineOptions = Readonly<{
+  gitNls: unknown
+  gitPackage: unknown
+}>
 
 const patternNlsKey = /^%(?<key>.+)%$/v
 

@@ -8,10 +8,10 @@ import { palettePath } from '../../path/const.ts'
 
 import { buildPaletteDecision } from './function.ts'
 
-type RulesReadOptions = {
-  readonly file: string
-  readonly files: readonly string[]
-}
+type RulesReadOptions = Readonly<{
+  file: string
+  files: readonly string[]
+}>
 
 const extraneous = 'import-x/no-extraneous-dependencies'
 const filesDefault = [`**/${palettePath}`]

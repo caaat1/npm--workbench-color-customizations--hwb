@@ -1,7 +1,7 @@
-export type RegistryMined = {
-  readonly defaultAlpha: string | undefined
-  readonly deprecationMessage: string | undefined
-  readonly description: string | undefined
-  readonly id: string
-  readonly requiresTransparency: boolean
-}
+export type RegistryMined = Readonly<{
+  defaultAlpha: string | undefined
+  deprecationMessage: string | undefined
+  description: string | undefined
+  id: string
+  requiresTransparency: boolean
+}>

@@ -1,8 +1,8 @@
-export type VscodeInstall = {
-  readonly bundle: string
-  readonly commit: string
-  readonly gitNls: unknown
-  readonly gitPackage: unknown
-  readonly nls: unknown
-  readonly version: string
-}
+export type VscodeInstall = Readonly<{
+  bundle: string
+  commit: string
+  gitNls: unknown
+  gitPackage: unknown
+  nls: unknown
+  version: string
+}>

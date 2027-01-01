@@ -8,10 +8,10 @@ import type { SlideServerRequest } from '../../request/type.ts'
 import { readSlideServerScript } from '../../script/read/function.ts'
 import type { SlideServerReply } from '../type.ts'
 
-type SlideServerReplyReadOptions = {
-  readonly request: SlideServerRequest
-  readonly slide: Slide
-}
+type SlideServerReplyReadOptions = Readonly<{
+  request: SlideServerRequest
+  slide: Slide
+}>
 
 const codeOk = 200
 const codeForbidden = 403

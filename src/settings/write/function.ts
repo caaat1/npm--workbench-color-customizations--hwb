@@ -8,10 +8,10 @@ import { findSettingsNode } from '../node/find/function.ts'
 import { readSettings } from '../read/function.ts'
 import { writeSettingsValue } from '../value/write/function.ts'
 
-type SettingsWriteOptions = {
-  readonly settings: Readonly<Record<string, string>>
-  readonly text: string
-}
+type SettingsWriteOptions = Readonly<{
+  settings: Readonly<Record<string, string>>
+  text: string
+}>
 
 export function writeSettings({
   settings,

@@ -1,9 +1,9 @@
 import { registryGroupBase } from '../../group/base/const.ts'
 
-type RegistryIdWriteOptions = {
-  readonly group: string
-  readonly name: string
-}
+type RegistryIdWriteOptions = Readonly<{
+  group: string
+  name: string
+}>
 
 export function writeRegistryId({
   group,

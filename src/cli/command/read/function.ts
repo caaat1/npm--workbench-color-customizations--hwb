@@ -7,10 +7,10 @@ import { readSettings } from '../../../settings/read/function.ts'
 import { writeCount } from '../../../text/count/write/function.ts'
 import type { CliCommand } from '../type.ts'
 
-type CliCommandReadOptions = {
-  readonly cwd: string
-  readonly palette: string
-}
+type CliCommandReadOptions = Readonly<{
+  cwd: string
+  palette: string
+}>
 
 export async function readCliCommand({
   cwd,

@@ -1,4 +1,4 @@
-export type TextSpan = {
-    readonly length: number;
-    readonly offset: number;
-};
+export type TextSpan = Readonly<{
+    length: number;
+    offset: number;
+}>;

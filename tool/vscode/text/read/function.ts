@@ -1,10 +1,10 @@
 import { splitCall } from '../../call/split/function.ts'
 
-type VscodeTextReadOptions = {
-  readonly argument: string | undefined
-  readonly localize: string
-  readonly nls: readonly unknown[]
-}
+type VscodeTextReadOptions = Readonly<{
+  argument: string | undefined
+  localize: string
+  nls: readonly unknown[]
+}>
 
 const argumentVoid = 'void 0'
 const patternIndex = /^\d+$/v

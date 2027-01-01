@@ -4,17 +4,17 @@ import type { VscodeName } from '../../../vscode/name/type.ts'
 import { vscodeRegisterArgument } from '../../../vscode/register/argument/const.ts'
 import type { RegistryMined } from '../../mined/type.ts'
 
-type RegistryAnsiMineOptions = {
-  readonly bundle: string
-  readonly name: VscodeName
-  readonly nls: readonly unknown[]
-}
+type RegistryAnsiMineOptions = Readonly<{
+  bundle: string
+  name: VscodeName
+  nls: readonly unknown[]
+}>
 
-type AnsiLoop = {
-  readonly description: string
-  readonly open: number
-  readonly variable: string
-}
+type AnsiLoop = Readonly<{
+  description: string
+  open: number
+  variable: string
+}>
 
 const loopPrefix = 'for(let '
 const loopInfix = ' in '

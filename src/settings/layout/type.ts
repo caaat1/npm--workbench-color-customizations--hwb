@@ -1,4 +1,4 @@
-export type SettingsLayout = {
-  readonly eol: string
-  readonly unit: string
-}
+export type SettingsLayout = Readonly<{
+  eol: string
+  unit: string
+}>

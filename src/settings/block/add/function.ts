@@ -2,10 +2,10 @@ import { settingsKey } from '../../key/const.ts'
 import { findSettingsNode } from '../../node/find/function.ts'
 import { addSettingsProperty } from '../../property/add/function.ts'
 
-type SettingsBlockAddOptions = {
-  readonly settings: Readonly<Record<string, string>>
-  readonly text: string
-}
+type SettingsBlockAddOptions = Readonly<{
+  settings: Readonly<Record<string, string>>
+  text: string
+}>
 
 export function addSettingsBlock({
   settings,

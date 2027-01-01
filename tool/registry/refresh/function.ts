@@ -10,11 +10,11 @@ import { writeRegistryData } from '../write/function.ts'
 
 import type { RegistryRefresh } from './type.ts'
 
-type RegistryRefreshOptions = {
-  readonly install: VscodeInstall
-  readonly isDryRun: boolean
-  readonly today: string
-}
+type RegistryRefreshOptions = Readonly<{
+  install: VscodeInstall
+  isDryRun: boolean
+  today: string
+}>
 
 const jsonIndent = 2
 

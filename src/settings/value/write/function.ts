@@ -1,10 +1,10 @@
 import type { SettingsLayout } from '../../layout/type.ts'
 
-type SettingsValueWriteOptions = {
-  readonly indent: string
-  readonly layout: SettingsLayout
-  readonly value: unknown
-}
+type SettingsValueWriteOptions = Readonly<{
+  indent: string
+  layout: SettingsLayout
+  value: unknown
+}>
 
 export function writeSettingsValue({
   indent,

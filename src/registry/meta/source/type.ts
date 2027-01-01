@@ -1,5 +1,5 @@
-export type RegistryMetaSource = {
-  readonly commit: string
-  readonly product: string
-  readonly version: string
-}
+export type RegistryMetaSource = Readonly<{
+  commit: string
+  product: string
+  version: string
+}>
